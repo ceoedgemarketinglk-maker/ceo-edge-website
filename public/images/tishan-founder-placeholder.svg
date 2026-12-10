@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" role="img" aria-label="Tishan Samaranayake — Founder &amp; Lead Strategist portrait placeholder">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3EDE2"/>
+      <stop offset="55%" stop-color="#E8DFD0"/>
+      <stop offset="100%" stop-color="#DCE8E6"/>
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E4D4B"/>
+      <stop offset="100%" stop-color="#162032"/>
+    </linearGradient>
+    <linearGradient id="accentGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C86D2D" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1E4D4B" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="760" fill="url(#bgGrad)"/>
+
+  <!-- Soft editorial arch and warm sun glow -->
+  <circle cx="480" cy="175" r="145" fill="url(#accentGlow)"/>
+  <circle cx="155" cy="590" r="180" fill="#FFFFFF" fill-opacity="0.35"/>
+  <rect x="44" y="44" width="552" height="672" rx="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="2"/>
+
+  <!-- Subtle architectural lines -->
+  <path d="M90 610 Q320 530 550 610" fill="none" stroke="#C86D2D" stroke-opacity="0.22" stroke-width="2"/>
+
+  <!-- Shoulders & blazer (warm, approachable advisory silhouette) -->
+  <path d="M126 760 C130 595 202 528 320 528 C438 528 510 595 514 760 Z" fill="url(#suitGrad)"/>
+  <!-- Open-collar crisp shirt -->
+  <path d="M266 532 L320 628 L374 532 C355 524 285 524 266 532 Z" fill="#FAF9F6"/>
+  <path d="M266 532 L292 595 L320 568 L348 595 L374 532" fill="none" stroke="#D7CFC2" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Lapels -->
+  <path d="M266 532 L236 602 L288 648 L320 628 Z" fill="#183D3B"/>
+  <path d="M374 532 L404 602 L352 648 L320 628 Z" fill="#183D3B"/>
+  <!-- Warm amber pocket square accent -->
+  <path d="M388 656 L422 642 L430 664 L392 668 Z" fill="#C86D2D"/>
+
+  <!-- Neck & warm face silhouette -->
+  <path d="M286 452 L286 534 C286 552 354 552 354 534 L354 452 Z" fill="#C78A62"/>
+  <path d="M286 462 C298 482 342 482 354 462 L354 450 L286 450 Z" fill="#B2744D"/>
+
+  <!-- Ears -->
+  <ellipse cx="222" cy="348" rx="14" ry="26" fill="#C78A62"/>
+  <ellipse cx="418" cy="348" rx="14" ry="26" fill="#C78A62"/>
+
+  <!-- Head -->
+  <path d="M226 322 C226 244 266 206 320 206 C374 206 414 244 414 322 C414 408 372 470 320 470 C268 470 226 408 226 322 Z" fill="#D59870"/>
+
+  <!-- Hair (neat, modern South Asian executive style) -->
+  <path d="M222 320 C216 258 248 188 324 184 C392 181 424 242 418 320 C414 282 396 254 366 246 C332 238 296 252 256 266 C236 273 227 296 222 320 Z" fill="#162032"/>
+  <path d="M244 244 C280 210 348 206 390 236" fill="none" stroke="#2B394F" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Eyebrows & friendly eyes -->
+  <path d="M258 310 Q278 302 298 310" fill="none" stroke="#162032" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M342 310 Q362 302 382 310" fill="none" stroke="#162032" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="278" cy="332" r="7" fill="#162032"/>
+  <circle cx="362" cy="332" r="7" fill="#162032"/>
+  <circle cx="280" cy="330" r="2" fill="#FFFFFF"/>
+  <circle cx="364" cy="330" r="2" fill="#FFFFFF"/>
+
+  <!-- Nose & warm smile -->
+  <path d="M320 330 L314 374 Q320 380 328 375" fill="none" stroke="#AC6E49" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M286 404 Q320 428 354 404" fill="none" stroke="#8C4E32" stroke-width="5" stroke-linecap="round"/>
+  <path d="M294 408 Q320 422 346 408" fill="#FAF9F6" fill-opacity="0.85"/>
+
+  <!-- Subtle editorial monogram badge -->
+  <g transform="translate(64, 68)">
+    <rect width="128" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.88"/>
+    <circle cx="20" cy="18" r="6" fill="#C86D2D"/>
+    <text x="34" y="22.5" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#162032">Colombo • Global</text>
+  </g>
+</svg>

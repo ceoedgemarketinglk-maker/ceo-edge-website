@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAF9F6;
+  --foreground: #162032;
+  --surface: #FFFFFF;
+  --surface-muted: #F3EFE7;
+  --border-warm: #E6DFD3;
+  --accent-amber: #C86D2D;
+  --accent-amber-dark: #AD5B22;
+  --accent-teal: #1E4D4B;
+  --accent-teal-light: #EAF2F1;
+  --text-muted: #4A5568;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border-warm: var(--border-warm);
+  --color-amber-brand: var(--accent-amber);
+  --color-amber-brand-dark: var(--accent-amber-dark);
+  --color-teal-brand: var(--accent-teal);
+  --color-teal-light: var(--accent-teal-light);
+  --color-ink-muted: var(--text-muted);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF9F6;
+  color: #162032;
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+}

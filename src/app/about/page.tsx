@@ -8,13 +8,14 @@ import {
   Briefcase,
   CheckCircle2,
   Compass,
-  Globe,
   GraduationCap,
   ShieldCheck,
   Target,
 } from "lucide-react";
 import FounderPortrait from "@/components/FounderPortrait";
+import MarketingLeakAudit from "@/components/MarketingLeakAudit";
 import InquirySection from "@/components/InquirySection";
+import { CLIENT_STORIES } from "@/data/stories";
 import { SITE_CONFIG } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -22,7 +23,7 @@ export const metadata: Metadata = createPageMetadata({
   title:
     "About Tishan Samaranayake | Founder of CEO Edge Marketing | Sri Lanka",
   description:
-    "Meet Tishan Samaranayake (MBA, CIM, SLIM), founder of CEO Edge Marketing and Visiting Lecturer in Digital Marketing, helping Sri Lankan SMEs and global businesses grow with clarity.",
+    "Meet Tishan Samaranayake (MBA, CIM, SLIM), founder of CEO Edge Marketing and Visiting Lecturer in Digital Marketing. Strategy before spending, clarity before scaling.",
   path: "/about/",
 });
 
@@ -41,21 +42,21 @@ const CREDENTIALS = [
     label: "Academic & Industry Teaching",
     title: "Visiting Lecturer at IMBS Campus",
     detail:
-      "Guiding Diploma in Business Management students through practical digital marketing strategy. I bring real Sri Lankan and international campaign examples into the classroom, helping students understand customer journeys, paid media, SEO, and how digital funnels turn attention into real business growth.",
+      "Guiding Diploma in Business Management students through practical digital marketing strategy. I bring real Sri Lankan and international campaign examples into the classroom so students learn how customer journeys, paid media, SEO, and funnels turn attention into business growth.",
     icon: Briefcase,
   },
   {
     label: "Postgraduate Leadership",
     title: "Master of Business Administration (MBA)",
     detail:
-      "University of Colombo. Grounding every marketing decision in real commercial margins, unit economics, and sustainable business growth.",
+      "University of Colombo. Grounding every marketing decision in commercial margins, unit economics, and sustainable business growth.",
     icon: GraduationCap,
   },
   {
     label: "Academic Foundation",
     title: "Bachelor's Degree in Management & Marketing",
     detail:
-      "University of Sri Jayewardenepura. Building a strong foundation in consumer behavior, brand positioning, and structured market research.",
+      "University of Sri Jayewardenepura. Building a strong foundation in consumer behaviour, brand positioning, and structured market research.",
     icon: BookOpen,
   },
   {
@@ -67,66 +68,63 @@ const CREDENTIALS = [
   },
 ];
 
-const CORE_PILLARS = [
+const OUTCOME_CAPABILITIES = [
   {
-    tag: "01 • Strategy First",
-    title: "Customer Journey & Positioning",
+    step: "01",
+    title: "Understand Why Customers Choose or Hesitate",
     description:
-      "Before spending a rupee or dollar on ads, we clarify who your ideal buyer is, what makes them hesitate, and how to make your offer the obvious, trusted choice.",
+      "Positioning, customer research, offer development, and customer journey strategy before you scale ad spend.",
+    outcome: "A clearer reason for customers to choose you.",
     points: [
-      "Clear value propositions written in everyday customer language",
-      "Offer structuring that filters out low intent price shoppers",
-      "Aligned messaging across your website, ads, and WhatsApp follow up",
+      "Messaging written in everyday buyer language",
+      "Offer structure that filters out low-intent price shoppers",
+      "Aligned journey from first ad click to WhatsApp reply",
     ],
   },
   {
-    tag: "02 • Precision Channels",
-    title: "Google, Meta, LinkedIn & TikTok Ads",
+    step: "02",
+    title: "Attract the Right People",
     description:
-      "Focused campaign structure built around real buyer intent. We capture active search demand on Google, build everyday trust on Meta and TikTok, and reach business decision makers on LinkedIn.",
+      "Focused campaigns across Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads, and SEO built around real buyer intent.",
+    outcome: "More relevant visibility and qualified opportunities.",
     points: [
-      "Google Search, Performance Max & App Campaigns built for real leads",
-      "Meta & TikTok creative direction focused on trust and conversion",
-      "LinkedIn targeting tailored for high value B2B and service contracts",
+      "Google Search and Performance Max for active demand",
+      "Meta and TikTok creative direction built for trust",
+      "LinkedIn targeting for B2B and high-value services",
     ],
   },
   {
-    tag: "03 • Measurable Systems",
-    title: "SEO, Analytics & Conversion Flow",
+    step: "03",
+    title: "Turn Interest Into Business Opportunities",
     description:
-      "Traffic means nothing if leads slip through the cracks. We connect search visibility, clean conversion tracking, and practical CRM habits so inquiries turn into revenue.",
+      "Website optimization, conversion tracking, analytics, and practical lead management so enquiries do not slip away.",
+    outcome: "Better visibility into what generates enquiries and sales.",
     points: [
-      "Technical & on page SEO with Google Search Console visibility",
-      "Accurate conversion tracking via Google Tag Manager & GA4",
-      "Simple lead handling workflows so serious inquiries get fast replies",
+      "Clean conversion tracking via Google Tag Manager and GA4",
+      "Landing page refinements that remove friction for buyers",
+      "Simple lead-handling habits so warm enquiries get fast replies",
     ],
   },
 ];
 
-const WORKING_PRINCIPLES = [
+const COMMITMENTS = [
   {
-    title: "Direct Founder Guidance, Never Passed Down",
+    title: "Direct access to the strategist",
     description:
-      "When you work with CEO Edge Marketing, you speak directly with Tishan from your first call through strategy, execution, and weekly reviews. Your account is never handed off to junior staff.",
+      "You work directly with Tishan from your first conversation through strategy, execution, and reviews. Your business is never handed off to junior account staff.",
     icon: ShieldCheck,
   },
   {
-    title: "Local Roots With International Standards",
+    title: "Strategy before execution",
     description:
-      "Based in Colombo and actively managing digital growth across both Sri Lankan SMEs and international businesses, bringing proven global practices to local market realities.",
-    icon: Globe,
-  },
-  {
-    title: "Plain English Reporting Over Vanity Metrics",
-    description:
-      "You receive clear updates focused on inquiry quality, customer acquisition cost, and real sales progress rather than confusing spreadsheets padded with impressions.",
-    icon: Target,
-  },
-  {
-    title: "Calm, Step by Step Momentum",
-    description:
-      "No bloated retainers or rushed ad launches. We start with what moves the needle fastest for your current business stage and scale cleanly as results prove themselves.",
+      "We identify what is actually holding back conversions before recommending ad channels, budgets, or new campaigns.",
     icon: Compass,
+  },
+  {
+    title: "Business-focused measurement",
+    description:
+      "We look beyond impressions and clicks to enquiry quality, customer acquisition cost, and real commercial outcomes.",
+    icon: Target,
   },
 ];
 
@@ -144,6 +142,8 @@ export default function AboutPage() {
       hasImage: fs.existsSync(logoPath),
     };
   });
+
+  const featuredStories = CLIENT_STORIES.slice(0, 2);
 
   return (
     <>
@@ -166,29 +166,35 @@ export default function AboutPage() {
         }
       `}</style>
 
-      {/* SECTION 1: HERO */}
+      {/* SECTION 1: PROBLEM-FIRST HERO */}
       <section className="bg-[#FFFFFF] pb-16 pt-12 sm:pb-24 sm:pt-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <h1 className="font-editorial text-3xl font-semibold leading-[1.12] tracking-tight text-[#1D1D1F] sm:text-5xl">
-                Honest marketing strategy, built around how real people
-                actually buy.
+                Your business doesn&apos;t always need more marketing.
+                Sometimes, it needs better marketing decisions.
               </h1>
 
               <p className="mt-6 text-lg leading-relaxed text-[#6E6E73]">
-                Hi, I&apos;m{" "}
+                If you&apos;re investing in advertising, generating enquiries, or
+                driving website traffic but still struggling to turn that
+                activity into customers, there may be something in your
+                marketing journey that needs attention.
+              </p>
+
+              <p className="mt-4 text-base leading-relaxed text-[#1D1D1F]/90">
+                I&apos;m{" "}
                 <span className="font-semibold text-[#1D1D1F]">
                   {SITE_CONFIG.founderName}
                 </span>
-                . I started{" "}
+                , founder of{" "}
                 <span className="font-semibold text-[#1D1D1F]">
                   {SITE_CONFIG.brandName}
-                </span>{" "}
-                to give business owners a direct, honest partner who
-                understands both business numbers and day to day digital
-                marketing. When we work together, you deal directly with me
-                from day one, with clear thinking and zero wasted ad spend.
+                </span>
+                . I help business owners identify what&apos;s holding their
+                growth back and build practical marketing strategies that
+                connect the right customers with their business.
               </p>
 
               <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
@@ -196,25 +202,23 @@ export default function AboutPage() {
                   href="#lets-talk"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0071E3] px-7 py-4 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#005BB5]"
                 >
-                  Start a Conversation With Tishan
+                  Start a Conversation
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
-                  href={SITE_CONFIG.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#marketing-leak-audit"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D2D2D7] bg-[#F5F5F7] px-6 py-4 text-sm font-semibold text-[#1D1D1F] transition-colors hover:bg-[#E8E8ED]"
                 >
-                  Connect on LinkedIn
+                  Explore How I Work
                 </a>
               </div>
 
               <div className="mt-8 flex flex-wrap gap-2">
                 {[
                   "MBA (University of Colombo)",
+                  "BSc Marketing",
                   "CIM & SLIM Member",
                   "Visiting Lecturer • IMBS Campus",
-                  "Sri Lanka & Global Markets",
                 ].map((badge) => (
                   <span
                     key={badge}
@@ -233,78 +237,37 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 2: HORIZONTAL CLIENT LOGOS STRIP */}
-      <section className="border-t border-[#D2D2D7] bg-[#FFFFFF] py-10">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">
-            Experience Across Growing SMEs &amp; Recognized Brands
-          </p>
-
-          <div className="relative mt-6 overflow-hidden">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#FFFFFF] to-transparent"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#FFFFFF] to-transparent"
-            />
-
-            <div className="animate-client-logos items-center gap-6">
-              {[...logosWithStatus, ...logosWithStatus].map((client, idx) => (
-                <div
-                  key={`${client.name}-${idx}`}
-                  className="flex h-16 min-w-[175px] items-center justify-center rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] px-6 transition-colors hover:border-[#0071E3]/40 hover:bg-[#FFFFFF]"
-                >
-                  {client.hasImage ? (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      src={`/images/logos/${client.file}`}
-                      alt={client.name}
-                      className="max-h-9 w-auto object-contain grayscale opacity-80 transition-all hover:grayscale-0 hover:opacity-100"
-                    />
-                  ) : (
-                    <span className="font-editorial text-sm font-semibold tracking-tight text-[#1D1D1F]/80">
-                      {client.name}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: FOUNDER STORY & AD SPEND MILESTONES */}
+      {/* SECTION 2: THE STORY BEHIND CEO EDGE & AD SPEND PROOF */}
       <section className="border-y border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <span className="inline-block rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
-            My Story
+            The Story Behind CEO Edge
           </span>
           <h2 className="font-editorial mt-4 text-3xl font-semibold leading-snug text-[#1D1D1F] sm:text-4xl">
-            Good businesses shouldn&apos;t lose customers because of confusing
-            marketing.
+            I started noticing a pattern. Good businesses were working hard,
+            but their marketing wasn&apos;t working together.
           </h2>
 
           <div className="mt-6 space-y-5 text-base leading-relaxed text-[#6E6E73] sm:text-lg">
             <p>
-              Over the past several years working with business owners in Sri
-              Lanka and overseas, I kept seeing the same problem. Great
-              businesses with genuinely good products were spending money on
-              boosted posts, disconnected ads, and agencies that sent colourful
-              reports instead of bringing real customers through the door.
+              A business owner would invest in advertising. Someone else would
+              manage social media. A website would be built. Reports would
+              arrive every month. Yet when you asked a simple question, &ldquo;How
+              many customers did all this actually bring into the
+              business?&rdquo;, the answer wasn&apos;t always clear.
             </p>
             <p>
-              Most marketing fails because people jump straight into running ads
-              without stopping to understand the buyer. What question are they
-              asking? What makes them hesitate? What proof helps them trust you
-              enough to buy?
+              I realised the problem was often bigger than a single ad
+              campaign. Often the offer wasn&apos;t clear, the website
+              wasn&apos;t helping visitors decide, or the right people saw the
+              ads but the follow-up process didn&apos;t turn interest into
+              customers.
             </p>
             <p className="font-medium text-[#1D1D1F]">
-              I built CEO Edge Marketing to bridge that gap. I combine practical
-              business strategy with hands on campaign management across
-              Google, Meta, LinkedIn, TikTok, and SEO, explained in plain
-              language that makes sense for your bottom line.
+              I founded CEO Edge Marketing around a simple belief: strategy
+              before spending, and clarity before scaling. Businesses deserve to
+              understand their marketing, know where their money is going, and
+              make decisions based on what actually moves growth forward.
             </p>
           </div>
 
@@ -376,24 +339,148 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 4: CREDENTIALS, LECTURING & ACADEMIC LEADERSHIP */}
-      <section className="bg-[#FFFFFF] py-16 sm:py-24">
+      {/* SECTION 3: INTERACTIVE MARKETING LEAK AUDIT */}
+      <section
+        id="marketing-leak-audit"
+        className="scroll-mt-20 bg-[#FFFFFF] py-16 sm:py-24"
+      >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <span className="inline-block rounded-full bg-[#1D1D1F]/8 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1D1D1F]">
-              Background, Lecturing &amp; Credentials
+          <div className="max-w-3xl">
+            <span className="inline-block rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+              Interactive Self-Check
             </span>
             <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
-              Academic depth, classroom teaching, and everyday commercial
-              practice.
+              The Marketing Leak Audit
             </h2>
-            <p className="mt-3 text-base text-[#6E6E73]">
-              Strategy works best when proven marketing principles are both
-              taught to future business leaders and tested daily in live ad
-              accounts and real customer funnels.
+            <p className="mt-3 text-base leading-relaxed text-[#6E6E73] sm:text-lg">
+              Before spending more on ads, click the stage below that sounds
+              most like your business right now to see where enquiries usually
+              slip away.
             </p>
           </div>
 
+          <MarketingLeakAudit />
+        </div>
+      </section>
+
+      {/* SECTION 4: HOW I HELP BUSINESSES (OUTCOME-FOCUSED) */}
+      <section className="border-t border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <span className="inline-block rounded-full bg-[#1D1D1F]/8 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1D1D1F]">
+                How I Help Businesses
+              </span>
+              <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
+                Three problems we solve together.
+              </h2>
+            </div>
+            <a
+              href="/solutions/customer-journey-strategy/"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071E3] hover:text-[#005BB5]"
+            >
+              Explore all solutions
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {OUTCOME_CAPABILITIES.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="flex flex-col justify-between rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-7"
+              >
+                <div>
+                  <span className="inline-block rounded-full bg-[#F5F5F7] px-3 py-1 text-xs font-semibold text-[#1D1D1F]">
+                    Step {pillar.step}
+                  </span>
+                  <h3 className="font-editorial mt-4 text-2xl font-semibold text-[#1D1D1F]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#6E6E73]">
+                    {pillar.description}
+                  </p>
+
+                  <div className="mt-5 rounded-2xl border border-[#0071E3]/20 bg-[#0071E3]/6 p-3.5">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#0071E3]">
+                      Business Outcome
+                    </div>
+                    <p className="mt-1 text-sm font-medium text-[#1D1D1F]">
+                      {pillar.outcome}
+                    </p>
+                  </div>
+
+                  <ul className="mt-5 space-y-2.5 border-t border-[#D2D2D7] pt-5">
+                    {pillar.points.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2.5 text-sm text-[#1D1D1F]"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5: BEHIND THE STRATEGY — CREDENTIALS & CLIENT LOGOS */}
+      <section className="border-t border-[#D2D2D7] bg-[#FFFFFF] py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="inline-block rounded-full bg-[#1D1D1F]/8 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1D1D1F]">
+              Background &amp; Industry Experience
+            </span>
+            <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
+              Behind the strategy is a person who understands the business.
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#6E6E73]">
+              From established brands to growing businesses, my work has
+              involved understanding different industries, customer
+              behaviours, and the practical challenges owners face when trying to
+              grow.
+            </p>
+          </div>
+
+          {/* Horizontal Client Logos Strip */}
+          <div className="relative mt-10 overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#FFFFFF] to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#FFFFFF] to-transparent"
+            />
+
+            <div className="animate-client-logos items-center gap-6">
+              {[...logosWithStatus, ...logosWithStatus].map((client, idx) => (
+                <div
+                  key={`${client.name}-${idx}`}
+                  className="flex h-16 min-w-[175px] items-center justify-center rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] px-6 transition-colors hover:border-[#0071E3]/40 hover:bg-[#FFFFFF]"
+                >
+                  {client.hasImage ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={`/images/logos/${client.file}`}
+                      alt={client.name}
+                      className="max-h-9 w-auto object-contain grayscale opacity-80 transition-all hover:grayscale-0 hover:opacity-100"
+                    />
+                  ) : (
+                    <span className="font-editorial text-sm font-semibold tracking-tight text-[#1D1D1F]/80">
+                      {client.name}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Credentials & Lecturing Grid */}
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {CREDENTIALS.map((item) => {
               const Icon = item.icon;
@@ -423,76 +510,97 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 5: WHAT WE FOCUS ON */}
+      {/* SECTION 6: REAL BUSINESS STORIES (EVIDENCE, NOT PROMISES) */}
       <section className="border-t border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <span className="inline-block rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
-                Core Capabilities
+                Real Business Stories
               </span>
               <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
-                Three connected parts of a healthy customer engine.
+                What happens when we fix the customer journey first.
               </h2>
             </div>
             <a
-              href="/solutions/customer-journey-strategy/"
+              href="/stories/"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071E3] hover:text-[#005BB5]"
             >
-              Explore all solutions
+              Read all client stories
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {CORE_PILLARS.map((pillar) => (
-              <div
-                key={pillar.title}
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            {featuredStories.map((story) => (
+              <article
+                key={story.id}
                 className="flex flex-col justify-between rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-7"
               >
                 <div>
-                  <span className="inline-block rounded-full bg-[#F5F5F7] px-3 py-1 text-xs font-semibold text-[#1D1D1F]">
-                    {pillar.tag}
+                  <span className="inline-block rounded-full border border-[#D2D2D7] bg-[#F5F5F7] px-3 py-1 text-xs font-semibold text-[#1D1D1F]">
+                    {story.category}
                   </span>
                   <h3 className="font-editorial mt-4 text-2xl font-semibold text-[#1D1D1F]">
-                    {pillar.title}
+                    {story.clientName}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#6E6E73]">
-                    {pillar.description}
-                  </p>
 
-                  <ul className="mt-6 space-y-3 border-t border-[#D2D2D7] pt-5">
-                    {pillar.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-2.5 text-sm text-[#1D1D1F]"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="mt-5 space-y-4 text-sm">
+                    <div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">
+                        The Challenge
+                      </div>
+                      <p className="mt-1 leading-relaxed text-[#6E6E73]">
+                        {story.challenge}
+                      </p>
+                    </div>
+
+                    <div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#1D1D1F]">
+                        Strategy &amp; Approach
+                      </div>
+                      <p className="mt-1 leading-relaxed text-[#6E6E73]">
+                        {story.approach}
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-4">
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#1D1D1F]">
+                        What Changed
+                      </div>
+                      <p className="mt-1 leading-relaxed text-[#1D1D1F]/90">
+                        {story.outcome}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 6: HOW WORKING TOGETHER FEELS */}
+      {/* SECTION 7: WHY WORK DIRECTLY WITH ME */}
       <section className="border-t border-[#D2D2D7] bg-[#FFFFFF] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <span className="inline-block rounded-full bg-[#1D1D1F]/8 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1D1D1F]">
-              Our Commitment
+              Why Work Directly With Me
             </span>
             <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
-              What you can expect when we work together.
+              Not another agency telling you to spend more.
             </h2>
+            <p className="mt-3 text-base leading-relaxed text-[#6E6E73] sm:text-lg">
+              At CEO Edge Marketing, the first conversation isn&apos;t about how
+              much you should spend on advertising. It&apos;s about
+              understanding your business, your customers, and what&apos;s
+              currently preventing your marketing from delivering the value you
+              expect.
+            </p>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            {WORKING_PRINCIPLES.map((item) => {
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {COMMITMENTS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
@@ -515,7 +623,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 7: DIRECT CONVERSATION CTA */}
+      {/* SECTION 8: LET'S TALK */}
       <InquirySection />
     </>
   );

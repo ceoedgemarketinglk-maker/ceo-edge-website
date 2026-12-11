@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -7,15 +7,9 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE_CONFIG, SITE_URL } from "@/config/site";
 import { getOrganizationAndPersonJsonLd } from "@/lib/seo";
 
-const fraunces = Fraunces({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -44,10 +38,7 @@ export default function RootLayout({
   const jsonLd = getOrganizationAndPersonJsonLd();
 
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${plusJakarta.variable} h-full`}
-    >
+    <html lang="en" className={`${inter.variable} h-full`}>
       <head>
         {/*
           ============================================================
@@ -99,7 +90,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="flex min-h-full flex-col bg-[#FAF9F6] text-[#162032] antialiased">
+      <body className="flex min-h-full flex-col bg-[#FFFFFF] text-[#1D1D1F] antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

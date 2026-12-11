@@ -6,7 +6,7 @@ import { SOLUTIONS_LIST } from "@/data/solutions";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#E6DFD3] bg-[#162032] text-[#FAF9F6]">
+    <footer className="border-t border-[#D2D2D7] bg-[#F5F5F7] text-[#1D1D1F]">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand & Founder Positioning */}
@@ -14,21 +14,21 @@ export default function Footer() {
             <div className="flex items-center gap-2.5">
               <span
                 aria-hidden="true"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C86D2D] text-sm font-bold text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1D1D1F] text-sm font-bold text-[#FFFFFF]"
               >
                 CE
               </span>
-              <span className="font-editorial text-xl font-semibold text-white">
+              <span className="font-editorial text-xl font-semibold text-[#1D1D1F]">
                 {SITE_CONFIG.brandName}
               </span>
             </div>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#FAF9F6]/80">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#6E6E73]">
               A founder-led marketing strategy and customer-acquisition
               consultancy helping Sri Lankan SMEs and global businesses attract
               the right buyers with clarity, honesty, and care.
             </p>
-            <div className="mt-5 inline-flex items-start gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs text-[#FAF9F6]/85">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C86D2D]" />
+            <div className="mt-5 inline-flex items-start gap-2 rounded-xl border border-[#D2D2D7] bg-[#FFFFFF] px-3.5 py-2.5 text-xs text-[#6E6E73]">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" />
               <span>{SITE_CONFIG.locationLabel}</span>
             </div>
           </div>
@@ -36,59 +36,59 @@ export default function Footer() {
           {/* Explore & Solutions */}
           <div className="grid grid-cols-2 gap-8 md:col-span-4">
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#FAF9F6]/60">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#1D1D1F]">
                 Solutions
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {SOLUTIONS_LIST.map((item) => (
                   <li key={item.slug}>
-                    <Link
+                    <a
                       href={`/solutions/${item.slug}/`}
-                      className="text-[#FAF9F6]/80 transition-colors hover:text-[#C86D2D]"
+                      className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                     >
                       {item.navLabel}
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#FAF9F6]/60">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#1D1D1F]">
                 Explore
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
                   <Link
                     href="/#how-we-work"
-                    className="text-[#FAF9F6]/80 transition-colors hover:text-[#C86D2D]"
+                    className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                   >
                     How We Work
                   </Link>
                 </li>
                 <li>
-                  <Link
+                  <a
                     href="/stories/"
-                    className="text-[#FAF9F6]/80 transition-colors hover:text-[#C86D2D]"
+                    className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                   >
                     Client Stories
-                  </Link>
+                  </a>
                 </li>
                 <li>
-                  <Link
+                  <a
                     href="/about/"
-                    className="text-[#FAF9F6]/80 transition-colors hover:text-[#C86D2D]"
+                    className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                   >
                     About Tishan
-                  </Link>
+                  </a>
                 </li>
                 <li>
-                  <Link
+                  <a
                     href="/guides/"
-                    className="text-[#FAF9F6]/80 transition-colors hover:text-[#C86D2D]"
+                    className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                   >
                     Simple Guides
-                  </Link>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -96,7 +96,7 @@ export default function Footer() {
 
           {/* Direct Contact */}
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#FAF9F6]/60">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#1D1D1F]">
               Speak Directly With Tishan
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
@@ -105,27 +105,27 @@ export default function Footer() {
                   href={SITE_CONFIG.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-[#FAF9F6]/90 transition-colors hover:text-[#C86D2D]"
+                  className="inline-flex items-center gap-2.5 font-medium text-[#1D1D1F] transition-colors hover:text-[#0071E3]"
                 >
-                  <MessageCircle className="h-4 w-4 shrink-0 text-[#4ADE80]" />
+                  <MessageCircle className="h-4 w-4 shrink-0 text-[#0071E3]" />
                   <span>WhatsApp: {SITE_CONFIG.phoneDisplay}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={SITE_CONFIG.phoneHref}
-                  className="inline-flex items-center gap-2.5 text-[#FAF9F6]/80 transition-colors hover:text-[#C86D2D]"
+                  className="inline-flex items-center gap-2.5 text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-[#C86D2D]" />
+                  <Phone className="h-4 w-4 shrink-0 text-[#0071E3]" />
                   <span>{SITE_CONFIG.phoneDisplay}</span>
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="inline-flex items-center gap-2.5 break-all text-[#FAF9F6]/80 transition-colors hover:text-[#C86D2D]"
+                  className="inline-flex items-center gap-2.5 break-all text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-[#C86D2D]" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#0071E3]" />
                   <span>{SITE_CONFIG.email}</span>
                 </a>
               </li>
@@ -134,9 +134,9 @@ export default function Footer() {
                   href={SITE_CONFIG.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-[#FAF9F6]/80 transition-colors hover:text-[#C86D2D]"
+                  className="inline-flex items-center gap-2.5 text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                 >
-                  <LinkedInIcon className="h-4 w-4 shrink-0 text-[#C86D2D]" />
+                  <LinkedInIcon className="h-4 w-4 shrink-0 text-[#0071E3]" />
                   <span>Connect on LinkedIn</span>
                 </a>
               </li>
@@ -144,7 +144,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#FAF9F6]/60 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#D2D2D7] pt-6 text-xs text-[#86868B] sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {SITE_CONFIG.brandName}. Led by{" "}
             {SITE_CONFIG.founderName} ({SITE_CONFIG.founderCredentials}).

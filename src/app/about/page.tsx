@@ -454,8 +454,8 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* Horizontal Client Logos Strip */}
-          <div className="relative mt-10 overflow-hidden">
+          {/* Horizontal Client Logos Strip (Full Color, Borderless) */}
+          <div className="relative mt-12 overflow-hidden py-2">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#FFFFFF] to-transparent"
@@ -465,21 +465,21 @@ export default function AboutPage() {
               className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#FFFFFF] to-transparent"
             />
 
-            <div className="animate-client-logos items-center gap-6">
+            <div className="animate-client-logos items-center gap-12">
               {[...logosWithStatus, ...logosWithStatus].map((client, idx) => (
                 <div
                   key={`${client.name}-${idx}`}
-                  className="flex h-16 min-w-[190px] items-center justify-center rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] px-6 transition-colors hover:border-[#0071E3]/40 hover:bg-[#FFFFFF]"
+                  className="flex h-20 shrink-0 items-center justify-center px-2"
                 >
                   {client.logoSrc ? (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
                       src={client.logoSrc}
                       alt={`${client.name} logo`}
-                      className="max-h-9 w-auto object-contain grayscale opacity-80 transition-all hover:grayscale-0 hover:opacity-100"
+                      className="max-h-14 w-auto max-w-[165px] rounded-lg object-contain transition-transform duration-200 hover:scale-105"
                     />
                   ) : (
-                    <span className="font-editorial text-sm font-semibold tracking-tight text-[#1D1D1F]/80">
+                    <span className="font-editorial text-base font-semibold tracking-tight text-[#1D1D1F]/80">
                       {client.name}
                     </span>
                   )}

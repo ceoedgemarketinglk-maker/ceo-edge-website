@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import type { Metadata } from "next";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import FounderPortrait from "@/components/FounderPortrait";
 import CustomerCheck from "@/components/CustomerCheck";
 import ClientStoriesCarousel from "@/components/ClientStoriesCarousel";
@@ -361,19 +361,6 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-
-          {/* Independent Closed Disclosure Control */}
-          <details className="group mt-8 max-w-3xl rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] px-5 py-4">
-            <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[#1D1D1F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] [&::-webkit-details-marker]:hidden">
-              <span>Behind the Strategy</span>
-              <ChevronDown className="h-4 w-4 text-[#6E6E73] transition-transform duration-200 group-open:rotate-180" />
-            </summary>
-            <p className="mt-3 border-t border-[#D2D2D7]/70 pt-3 text-sm leading-relaxed text-[#6E6E73]">
-              I use Google Analytics 4 and Google Tag Manager to track actions
-              such as completed forms. Then I compare enquiries with sales
-              records to see which marketing brought in paying customers.
-            </p>
-          </details>
         </div>
       </section>
 

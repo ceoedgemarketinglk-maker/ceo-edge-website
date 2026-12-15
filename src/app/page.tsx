@@ -1,7 +1,10 @@
+import fs from "fs";
+import path from "path";
 import type { Metadata } from "next";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import FounderPortrait from "@/components/FounderPortrait";
 import CustomerCheck from "@/components/CustomerCheck";
+import ClientStoriesCarousel from "@/components/ClientStoriesCarousel";
 import InquirySection from "@/components/InquirySection";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -70,63 +73,72 @@ const SOLUTIONS_CARDS = [
 const CLIENT_STORY_PROMPTS = [
   {
     client: "KeepUp Elevators",
-    industry: "Elevators & Vertical Mobility",
+    slug: "keepup-elevators",
     question:
       "How do homeowners and builders compare safety, shaft space, and maintenance before requesting an elevator site inspection?",
-    focus:
-      "Clear capacity comparisons and application guides that turn early research into qualified site visits.",
   },
   {
     client: "CEO Global",
-    industry: "Accounting & Tax Advisory",
+    slug: "ceo-global",
     question:
       "What reassures a business owner to trust an external firm with tax compliance, bookkeeping, and statutory filings?",
-    focus:
-      "Authority led positioning and structured service clarity that attract serious SME and corporate retainers.",
   },
   {
     client: "Matha Land Solutions",
-    industry: "Land & Property Investment",
+    slug: "matha-land-solutions",
     question:
       "What does a land buyer need to verify about location, clear deeds, and neighborhood growth before booking a site visit?",
-    focus:
-      "Transparent plot details and location highlights that filter out casual browsers and bring serious buyers.",
   },
   {
     client: "Senodha Foods",
-    industry: "B2B Beverage & Pantry Supply",
+    slug: "senodha-foods",
     question:
       "How do hotels, offices, and distributors evaluate bulk creamer, sugar packets, and mango or guava drink mixes before placing recurring orders?",
-    focus:
-      "B2B product range clarity, quality assurance, and fast wholesale ordering channels across Sri Lanka.",
   },
   {
     client: "Dilcia Homemade Sweet Bakes",
-    industry: "Custom Cakes & Artisanal Bakes",
+    slug: "dilcia-homemade-sweet-bakes",
     question:
       "How do you turn social media browsers into confirmed celebration cake orders without endless back and forth on prices?",
-    focus:
-      "Visual showcase storytelling and simple flavour and sizing guides that make ordering effortless.",
   },
   {
     client: "Aparakka Products",
-    industry: "Ceylon Spices & Household Staples",
+    slug: "aparakka-products",
     question:
       "How do you help a household choose the right spice packs and place their first repeat order directly through WhatsApp?",
-    focus:
-      "Everyday cooking trust signals and friction free WhatsApp ordering bundles for busy families.",
   },
   {
     client: "Nenasala Peradeniya",
-    industry: "Education & Skill Training",
+    slug: "nenasala-peradeniya",
     question:
       "What helps students and parents choose the right course intake with confidence when comparing local training institutes?",
-    focus:
-      "Clear course outcomes, intake timelines, and straightforward admissions guidance.",
   },
 ];
 
+function findLogoFile(slug: string): string | null {
+  const extensions = ["png", "webp", "jpg", "jpeg", "svg"];
+  for (const ext of extensions) {
+    const filePath = path.join(
+      process.cwd(),
+      "public",
+      "images",
+      "logos",
+      `${slug}.${ext}`
+    );
+    if (fs.existsSync(filePath)) {
+      return `/images/logos/${slug}.${ext}`;
+    }
+  }
+  return null;
+}
+
 export default function HomePage() {
+  const storiesWithLogos = CLIENT_STORY_PROMPTS.map((item) => ({
+    client: item.client,
+    question: item.question,
+    logoSrc: findLogoFile(item.slug),
+  }));
+
   return (
     <>
       {/* 01 · HERO */}
@@ -420,30 +432,8 @@ export default function HomePage() {
             </a>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {CLIENT_STORY_PROMPTS.map((item) => (
-              <div
-                key={item.client}
-                className="flex flex-col justify-between rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-7"
-              >
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
-                    {item.client}
-                  </div>
-                  <div className="mt-1 text-xs font-medium text-[#6E6E73]">
-                    {item.industry}
-                  </div>
-                  <p className="font-editorial mt-4 text-lg font-medium leading-snug text-[#1D1D1F]">
-                    {item.question}
-                  </p>
-                </div>
-
-                <p className="mt-5 border-t border-[#D2D2D7]/70 pt-4 text-sm leading-relaxed text-[#6E6E73]">
-                  {item.focus}
-                </p>
-              </div>
-            ))}
-          </div>
+          {/* 3-Card Horizontal Scroll Carousel */}
+          <ClientStoriesCarousel items={storiesWithLogos} />
 
           {/* Direct Founder Commitment Block */}
           <div className="mt-12 flex flex-col justify-between gap-6 rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-8 sm:flex-row sm:items-center sm:p-10">

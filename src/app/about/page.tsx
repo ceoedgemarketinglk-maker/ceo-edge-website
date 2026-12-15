@@ -28,13 +28,13 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 const CLIENT_LOGOS = [
-  { name: "OPPO", file: "oppo.png" },
-  { name: "New Anthony's Farms", file: "new-anthonys-farms.png" },
-  { name: "Edinborough", file: "edinborough.png" },
-  { name: "Aparakka Products", file: "aparakka-products.png" },
-  { name: "Salon Rich", file: "salon-rich.png" },
-  { name: "AutoProMax", file: "autopromax.png" },
-  { name: "Matha Land Solutions", file: "matha-land-solutions.png" },
+  { name: "KeepUp Elevators", slug: "keepup-elevators" },
+  { name: "CEO Global", slug: "ceo-global" },
+  { name: "Matha Land Solutions", slug: "matha-land-solutions" },
+  { name: "Senodha Foods", slug: "senodha-foods" },
+  { name: "Dilcia Homemade Sweet Bakes", slug: "dilcia-homemade-sweet-bakes" },
+  { name: "Aparakka Products", slug: "aparakka-products" },
+  { name: "Nenasala Peradeniya", slug: "nenasala-peradeniya" },
 ];
 
 const CREDENTIALS = [
@@ -77,7 +77,7 @@ const OUTCOME_CAPABILITIES = [
     outcome: "A clearer reason for customers to choose you.",
     points: [
       "Messaging written in everyday buyer language",
-      "Offer structure that filters out low-intent price shoppers",
+      "Offer structure that filters out low intent price shoppers",
       "Aligned journey from first ad click to WhatsApp reply",
     ],
   },
@@ -90,7 +90,7 @@ const OUTCOME_CAPABILITIES = [
     points: [
       "Google Search and Performance Max for active demand",
       "Meta and TikTok creative direction built for trust",
-      "LinkedIn targeting for B2B and high-value services",
+      "LinkedIn targeting for B2B and high value services",
     ],
   },
   {
@@ -102,7 +102,7 @@ const OUTCOME_CAPABILITIES = [
     points: [
       "Clean conversion tracking via Google Tag Manager and GA4",
       "Landing page refinements that remove friction for buyers",
-      "Simple lead-handling habits so warm enquiries get fast replies",
+      "Simple lead handling habits so warm enquiries get fast replies",
     ],
   },
 ];
@@ -121,27 +121,35 @@ const COMMITMENTS = [
     icon: Compass,
   },
   {
-    title: "Business-focused measurement",
+    title: "Business focused measurement",
     description:
       "We look beyond impressions and clicks to enquiry quality, customer acquisition cost, and real commercial outcomes.",
     icon: Target,
   },
 ];
 
-export default function AboutPage() {
-  const logosWithStatus = CLIENT_LOGOS.map((client) => {
-    const logoPath = path.join(
+function findLogoFile(slug: string): string | null {
+  const extensions = ["png", "webp", "jpg", "jpeg", "svg"];
+  for (const ext of extensions) {
+    const filePath = path.join(
       process.cwd(),
       "public",
       "images",
       "logos",
-      client.file
+      `${slug}.${ext}`
     );
-    return {
-      ...client,
-      hasImage: fs.existsSync(logoPath),
-    };
-  });
+    if (fs.existsSync(filePath)) {
+      return `/images/logos/${slug}.${ext}`;
+    }
+  }
+  return null;
+}
+
+export default function AboutPage() {
+  const logosWithStatus = CLIENT_LOGOS.map((client) => ({
+    ...client,
+    logoSrc: findLogoFile(client.slug),
+  }));
 
   const featuredStories = CLIENT_STORIES.slice(0, 2);
 
@@ -166,7 +174,7 @@ export default function AboutPage() {
         }
       `}</style>
 
-      {/* SECTION 1: PROBLEM-FIRST HERO */}
+      {/* SECTION 1: PROBLEM FIRST HERO */}
       <section className="bg-[#FFFFFF] pb-16 pt-12 sm:pb-24 sm:pt-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -260,7 +268,7 @@ export default function AboutPage() {
               I realised the problem was often bigger than a single ad
               campaign. Often the offer wasn&apos;t clear, the website
               wasn&apos;t helping visitors decide, or the right people saw the
-              ads but the follow-up process didn&apos;t turn interest into
+              ads but the follow up process didn&apos;t turn interest into
               customers.
             </p>
             <p className="font-medium text-[#1D1D1F]">
@@ -271,7 +279,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          {/* Hands-On Ad Spend Strip */}
+          {/* Hands On Ad Spend Strip */}
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {/* Meta / Facebook */}
             <div className="flex items-center gap-4 rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-6">
@@ -347,7 +355,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="inline-block rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
-              Interactive Self-Check
+              Interactive Self Check
             </span>
             <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
               The Marketing Leak Audit
@@ -363,7 +371,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 4: HOW I HELP BUSINESSES (OUTCOME-FOCUSED) */}
+      {/* SECTION 4: HOW I HELP BUSINESSES (OUTCOME FOCUSED) */}
       <section className="border-t border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -461,13 +469,13 @@ export default function AboutPage() {
               {[...logosWithStatus, ...logosWithStatus].map((client, idx) => (
                 <div
                   key={`${client.name}-${idx}`}
-                  className="flex h-16 min-w-[175px] items-center justify-center rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] px-6 transition-colors hover:border-[#0071E3]/40 hover:bg-[#FFFFFF]"
+                  className="flex h-16 min-w-[190px] items-center justify-center rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] px-6 transition-colors hover:border-[#0071E3]/40 hover:bg-[#FFFFFF]"
                 >
-                  {client.hasImage ? (
+                  {client.logoSrc ? (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
-                      src={`/images/logos/${client.file}`}
-                      alt={client.name}
+                      src={client.logoSrc}
+                      alt={`${client.name} logo`}
                       className="max-h-9 w-auto object-contain grayscale opacity-80 transition-all hover:grayscale-0 hover:opacity-100"
                     />
                   ) : (
@@ -510,7 +518,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 6: REAL BUSINESS STORIES (EVIDENCE, NOT PROMISES) */}
+      {/* SECTION 6: REAL BUSINESS STORIES */}
       <section className="border-t border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

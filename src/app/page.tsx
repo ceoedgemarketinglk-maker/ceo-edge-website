@@ -1,155 +1,137 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  Quote,
-  Sparkles,
-  Users,
-  Compass,
-  ShieldCheck,
-  TrendingUp,
+  ChevronDown,
+  Smartphone,
 } from "lucide-react";
 import FounderPortrait from "@/components/FounderPortrait";
 import CustomerCheck from "@/components/CustomerCheck";
 import InquirySection from "@/components/InquirySection";
-import {
-  CLIENT_QUOTES,
-  CLIENT_STORIES,
-  CREDIBILITY_BRANDS,
-} from "@/data/stories";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title:
-    "CEO Edge Marketing | Human-First Marketing Strategy by Tishan Samaranayake",
+  title: "CEO Edge Marketing | Marketing Strategy with Tishan Samaranayake",
   description:
-    "Founder-led marketing strategy and customer-acquisition consultancy in Sri Lanka serving local SMEs and global businesses via Google, Meta, and LinkedIn.",
+    "Find out why customers hesitate and what to improve in your ads, website and follow-up. Talk to Tishan Samaranayake at CEO Edge Marketing.",
   path: "/",
 });
 
-const JOURNEY_STEPS = [
+const HOW_I_WORK_STEPS = [
   {
     step: "01",
-    title: "Understand Your Customer",
-    description:
-      "Who buys from you, why they hesitate, and what genuinely makes them feel confident saying yes.",
-    icon: Users,
+    title: "Understand",
+    description: "Find out what customers need and why they choose you.",
   },
   {
     step: "02",
-    title: "Meet Them Where They Already Are",
-    description:
-      "Google when they are actively searching, Meta for everyday discovery, and LinkedIn for business decision-makers.",
-    icon: Compass,
+    title: "Attract",
+    description: "Reach the right people when your offer is relevant to them.",
   },
   {
     step: "03",
-    title: "Build Trust Before Asking for the Sale",
-    description:
-      "Clear messaging, honest offers, and a smooth website and WhatsApp experience that respects their intelligence.",
-    icon: ShieldCheck,
+    title: "Convert",
+    description: "Make it easy to ask a question, request a quote or book.",
   },
   {
     step: "04",
-    title: "Bring Them Onboard & Keep Growing",
+    title: "Improve",
     description:
-      "Simple, human follow-up habits so genuine inquiries turn into paying, repeat customers.",
-    icon: TrendingUp,
+      "See which enquiries turn into paid work and use that to guide your next move.",
   },
 ];
 
-const START_OPTIONS = [
+const SOLUTIONS_CARDS = [
   {
-    badge: "Step 1",
-    title: "Free 15-Minute Intro Chat",
-    summary:
-      "Tell me about your business, what you've tried so far, and where things feel stuck—zero sales pressure.",
-    points: [
-      "Friendly 1-on-1 call or WhatsApp chat directly with Tishan",
-      "Honest feedback on whether we're even the right fit",
-      "Leave with clarity on your next move, even if we don't work together",
-    ],
-    ctaLabel: "Book a Friendly Intro Chat",
-    highlighted: false,
+    title: "Customer Journey Strategy",
+    description:
+      "Find out why people hesitate and decide what to change first in your offer, website or follow-up.",
+    technicalLine: "Customer research · Positioning · Marketing strategy",
+    href: "/solutions/customer-journey-strategy/",
   },
   {
-    badge: "Step 2 • Most Popular Start",
-    title: "Paid Customer Journey Strategy Session",
-    summary:
-      "A focused 60–75 minute working session where we map your buyers, spot where you're losing sales, and build a plain-English 90-day plan.",
-    points: [
-      "Deep review of your messaging, website, ads, and WhatsApp flow",
-      "Clear 90-day priority plan written in everyday business English",
-      "100% credited if we work together monthly afterward",
-    ],
-    ctaLabel: "Ask About a Strategy Session",
-    highlighted: true,
+    title: "Google Growth",
+    description:
+      "Help people find your business when they search for the products or services you offer.",
+    technicalLine: "Google Ads · SEO · Conversion tracking",
+    href: "/solutions/google-growth/",
   },
   {
-    badge: "Step 3",
-    title: "Ongoing Growth Partnership",
-    summary:
-      "Hands-on strategy and execution across Google, Meta, and LinkedIn tailored cleanly to your business stage and pace.",
-    points: [
-      "Direct personal guidance from Tishan—never passed to junior staff",
-      "Clear weekly & monthly progress in real business terms",
-      "Flexible scope built around your real margins and capacity",
-    ],
-    ctaLabel: "Explore Ongoing Partnership",
-    highlighted: false,
+    title: "Meta Growth",
+    description:
+      "Show people how your product or service fits their lives and give them a reason to come back.",
+    technicalLine: "Facebook Ads · Instagram Ads · Retargeting",
+    href: "/solutions/meta-growth/",
+  },
+  {
+    title: "LinkedIn B2B",
+    description:
+      "Build credibility with the people who research, recommend and approve purchases for their business.",
+    technicalLine: "LinkedIn Ads · B2B lead generation · Personal branding",
+    href: "/solutions/linkedin-b2b/",
+  },
+];
+
+const CLIENT_STORY_PROMPTS = [
+  {
+    client: "Salon Rich",
+    question:
+      "What does someone need to know between asking for a price and booking a salon appointment?",
+  },
+  {
+    client: "Aparakka Products",
+    question:
+      "How do you help a family choose the right pack and place their first order through WhatsApp?",
+  },
+  {
+    client: "Matha Land Solutions",
+    question:
+      "What would a buyer want to know about a property before arranging a site visit?",
   },
 ];
 
 export default function HomePage() {
   return (
     <>
-      {/* CHAPTER 1: HERO */}
-      <section className="relative overflow-hidden bg-[#FFFFFF] pb-16 pt-10 sm:pb-24 sm:pt-16">
+      {/* 01 · HERO */}
+      <section className="bg-[#FFFFFF] pb-16 pt-10 sm:pb-24 sm:pt-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            {/* Left Copy */}
+            {/* Left Copy (First on Mobile) */}
             <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#D2D2D7] bg-[#F5F5F7] px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#1D1D1F]">
-                <span className="h-2 w-2 rounded-full bg-[#0071E3]" />
-                CEO EDGE MARKETING • LED BY TISHAN SAMARANAYAKE
-              </p>
-
-              <h1 className="font-editorial mt-5 text-3xl font-semibold leading-[1.14] tracking-tight text-[#1D1D1F] sm:text-5xl">
-                Running ads is easy. Getting the right customers to trust you
-                and buy is where strategy matters.
+              <h1 className="font-editorial text-3xl font-semibold leading-[1.12] tracking-tight text-[#1D1D1F] sm:text-5xl">
+                Running ads is easy. What makes customers choose you?
               </h1>
 
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#6E6E73]">
-                Hi, I&apos;m Tishan. I work directly with growing businesses in
-                Sri Lanka and worldwide to understand your customers, map their
-                buying journey, and bring them onboard—using Google, Meta, and
-                LinkedIn the right way.
+                Hi, I’m Tishan Samaranayake. I help business owners understand
+                their customers and turn those insights into effective marketing
+                strategies across Google, Meta and LinkedIn.
+              </p>
+
+              <p className="mt-4 text-sm font-medium text-[#1D1D1F]">
+                Tishan Samaranayake &nbsp;|&nbsp; Founder &amp; Marketing
+                Strategist
               </p>
 
               <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
                 <a
-                  href="#lets-talk"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0071E3] px-7 py-4 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#005BB5]"
+                  href="/#lets-talk"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0071E3] px-7 py-4 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#005BB5]"
                 >
-                  Start a Friendly Conversation
+                  Let’s Talk About Your Business
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
-                  href="#customer-check"
+                  href="/#customer-check"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D2D2D7] bg-[#F5F5F7] px-6 py-4 text-sm font-semibold text-[#1D1D1F] transition-colors hover:bg-[#E8E8ED]"
                 >
                   Take the 60-Second Customer Check
                 </a>
               </div>
-
-              <p className="mt-5 text-xs font-medium text-[#6E6E73]">
-                Colombo, Sri Lanka — Partnering with local SMEs &amp; global
-                businesses worldwide.
-              </p>
             </div>
 
-            {/* Right Visual: Founder Portrait */}
+            {/* Right Visual: Desktop & Mobile Portrait */}
             <div className="lg:col-span-5">
               <FounderPortrait />
             </div>
@@ -157,50 +139,113 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CHAPTER 2: THE HONEST TRUTH (EMPATHY SECTION) */}
-      <section className="border-y border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-block rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
-            The Honest Truth
-          </span>
-          <h2 className="font-editorial mt-4 text-3xl font-semibold leading-snug text-[#1D1D1F] sm:text-4xl">
-            You already know your business is good. So why isn&apos;t marketing
-            bringing steady customers?
-          </h2>
-          <div className="mt-6 space-y-4 text-base leading-relaxed text-[#6E6E73] sm:text-lg">
-            <p>
-              Most business owners I speak with have already tried boosting
-              posts on Facebook, hiring an agency that sends colourful monthly
-              reports, or paying for ads that bring plenty of likes and random
-              &ldquo;price?&rdquo; messages—yet very few real customers.
-            </p>
-            <p>
-              It happens because almost everyone jumps straight to buying ads
-              while skipping the real step: understanding how your buyers
-              actually think, what makes them hesitate, and what builds enough
-              trust for them to buy from you.
-            </p>
+      {/* 02 · THE CUSTOMER'S POINT OF VIEW */}
+      <section className="border-y border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            {/* Story Copy */}
+            <div className="lg:col-span-7">
+              <div className="space-y-1 text-lg font-medium text-[#6E6E73] sm:text-xl">
+                <p>They saw your ad.</p>
+                <p>They visited your website.</p>
+                <p>They even asked for the price.</p>
+              </div>
+
+              <h2 className="font-editorial mt-5 text-3xl font-semibold leading-tight text-[#1D1D1F] sm:text-4xl">
+                So, why didn’t they buy?
+              </h2>
+
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-[#6E6E73] sm:text-lg">
+                <p>
+                  Imagine you’re the customer. You’ve asked two businesses for a
+                  price. One sends a number. The other explains what’s
+                  included, shows you similar work and tells you when they can
+                  start.
+                </p>
+                <p className="font-semibold text-[#1D1D1F]">
+                  Which one would you feel more comfortable choosing?
+                </p>
+                <p>
+                  That’s where my work begins. I look at what your customer saw,
+                  what they asked and what might still be stopping them from
+                  saying yes.
+                </p>
+              </div>
+            </div>
+
+            {/* Visual Pairing: Customer Comparing Two Options on a Phone */}
+            <div className="lg:col-span-5">
+              <div
+                aria-label="Illustration of a customer comparing two business quotes on a phone"
+                className="mx-auto max-w-sm rounded-[2.25rem] border border-[#D2D2D7] bg-[#FFFFFF] p-5 shadow-md"
+              >
+                <div className="flex items-center justify-between border-b border-[#D2D2D7]/70 pb-3">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#6E6E73]">
+                    <Smartphone className="h-4 w-4 text-[#0071E3]" />
+                    <span>Customer Comparing Quotes</span>
+                  </div>
+                  <span className="h-1.5 w-10 rounded-full bg-[#D2D2D7]" />
+                </div>
+
+                <div className="mt-4 space-y-3.5">
+                  {/* Option A: Bare Number */}
+                  <div className="rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-4">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">
+                      Business A
+                    </div>
+                    <p className="mt-1.5 text-sm font-medium text-[#1D1D1F]/75">
+                      &ldquo;Rs. 45,000.&rdquo;
+                    </p>
+                    <p className="mt-1 text-xs text-[#86868B]">
+                      No details on what is included or next steps.
+                    </p>
+                  </div>
+
+                  {/* Option B: Clear Explanation & Proof */}
+                  <div className="rounded-2xl border border-[#0071E3] bg-[#FFFFFF] p-4 shadow-xs ring-1 ring-[#0071E3]/15">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0071E3]">
+                        Business B
+                      </span>
+                      <span className="rounded-full bg-[#0071E3]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0071E3]">
+                        Clear &amp; Trusted
+                      </span>
+                    </div>
+                    <ul className="mt-2.5 space-y-1.5 text-xs text-[#1D1D1F]">
+                      <li className="flex items-center gap-2">
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
+                        <span>Explains everything included in the price</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
+                        <span>Shares similar completed work</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#0071E3]" />
+                        <span>Confirms exact start date</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CHAPTER 3: INTERACTIVE 60-SECOND CHECK */}
+      {/* 03 · 60-SECOND CUSTOMER CHECK */}
       <section
         id="customer-check"
         className="scroll-mt-20 bg-[#FFFFFF] py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1D1D1F]/8 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1D1D1F]">
-              <Sparkles className="h-3.5 w-3.5 text-[#0071E3]" />
-              60-Second Self Check
-            </span>
-            <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
-              Where are you losing customers right now?
+            <h2 className="font-editorial text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
+              What’s happening in your business?
             </h2>
-            <p className="mt-3 text-base text-[#6E6E73]">
-              Pick the statement that sounds most like your business today for a
-              clear, plain-English recommendation.
+            <p className="mt-3 text-base leading-relaxed text-[#6E6E73] sm:text-lg">
+              Choose the situation that sounds most familiar. I’ll show you what
+              I’d check first.
             </p>
           </div>
 
@@ -208,7 +253,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CHAPTER 4: 4-STEP CUSTOMER JOURNEY APPROACH */}
+      {/* 04 · HOW I WORK */}
       <section
         id="how-we-work"
         className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24"
@@ -216,238 +261,154 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <span className="inline-block rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
-                How We Work
-              </span>
-              <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
-                Our 4-step customer journey approach
+              <h2 className="font-editorial text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
+                Good marketing starts with understanding people.
               </h2>
-              <p className="mt-3 text-base text-[#6E6E73]">
-                Calm, practical steps built around how real people decide to
-                trust a business and spend their money.
+              <p className="mt-3 text-base leading-relaxed text-[#6E6E73] sm:text-lg">
+                Every business is different. So is the way its customers make
+                decisions.
               </p>
             </div>
-            <Link
+            <a
               href="/solutions/customer-journey-strategy/"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071E3] hover:text-[#005BB5]"
             >
-              See our full strategy process
+              Explore How I Work
               <ArrowRight className="h-4 w-4" />
-            </Link>
+            </a>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {JOURNEY_STEPS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.step}
-                  className="relative flex flex-col rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-6"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5F5F7] text-[#0071E3] ring-1 ring-[#D2D2D7]">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="font-editorial text-2xl font-semibold text-[#1D1D1F]/25">
-                      {item.step}
-                    </span>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {HOW_I_WORK_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-6"
+              >
+                <div className="font-editorial text-sm font-semibold text-[#0071E3]">
+                  {item.step}
+                </div>
+                <h3 className="font-editorial mt-2 text-xl font-semibold text-[#1D1D1F]">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#6E6E73]">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Independent Closed Disclosure Control */}
+          <details className="group mt-8 max-w-3xl rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] px-5 py-4">
+            <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[#1D1D1F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] [&::-webkit-details-marker]:hidden">
+              <span>Behind the Strategy</span>
+              <ChevronDown className="h-4 w-4 text-[#6E6E73] transition-transform duration-200 group-open:rotate-180" />
+            </summary>
+            <p className="mt-3 border-t border-[#D2D2D7]/70 pt-3 text-sm leading-relaxed text-[#6E6E73]">
+              I use Google Analytics 4 and Google Tag Manager to track actions
+              such as completed forms. Then I compare enquiries with sales
+              records to see which marketing brought in paying customers.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      {/* 05 · SOLUTIONS */}
+      <section className="border-t border-[#D2D2D7] bg-[#FFFFFF] py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <h2 className="font-editorial text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
+              How I can help your business grow.
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            {SOLUTIONS_CARDS.map((card) => (
+              <a
+                key={card.title}
+                href={card.href}
+                className="group flex flex-col justify-between rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-7 transition-all hover:border-[#0071E3] hover:bg-[#FFFFFF] hover:shadow-sm"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4">
+                    <h3 className="font-editorial text-2xl font-semibold text-[#1D1D1F] group-hover:text-[#0071E3]">
+                      {card.title}
+                    </h3>
+                    <ArrowRight className="h-5 w-5 shrink-0 text-[#6E6E73] transition-transform group-hover:translate-x-1 group-hover:text-[#0071E3]" />
                   </div>
-                  <h3 className="font-editorial mt-5 text-xl font-semibold text-[#1D1D1F]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#6E6E73]">
-                    {item.description}
+                  <p className="mt-3 text-base leading-relaxed text-[#1D1D1F]/85">
+                    {card.description}
                   </p>
                 </div>
-              );
-            })}
+
+                <p className="mt-6 border-t border-[#D2D2D7]/80 pt-4 text-xs font-medium text-[#86868B]">
+                  {card.technicalLine}
+                </p>
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CHAPTER 5: REAL BUSINESSES & FOUNDER CREDIBILITY */}
-      <section className="border-t border-[#D2D2D7] bg-[#FFFFFF] py-16 sm:py-24">
+      {/* 06 · CLIENT STORIES AND FOUNDER */}
+      <section className="border-t border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          {/* Credibility Strip */}
-          <div className="rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-6 text-center sm:p-8">
-            <p className="text-sm leading-relaxed text-[#6E6E73]">
-              Strategic experience across growing Sri Lankan SMEs &amp;
-              recognized brands including{" "}
-              <span className="font-semibold text-[#1D1D1F]">
-                {CREDIBILITY_BRANDS.slice(0, -1).join(", ")}, and{" "}
-                {CREDIBILITY_BRANDS[CREDIBILITY_BRANDS.length - 1]}
-              </span>
-              .
-            </p>
-          </div>
-
-          <div className="mt-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <span className="inline-block rounded-full bg-[#1D1D1F]/8 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1D1D1F]">
-                Client Stories
-              </span>
-              <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
-                Real businesses. Practical shifts.
+              <h2 className="font-editorial text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
+                Real businesses. Real customer challenges.
               </h2>
             </div>
             <a
               href="/stories/"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071E3] hover:text-[#005BB5]"
             >
-              Read all client stories
+              Explore Client Stories
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
 
-          {/* 3 Customer Journey Story Cards */}
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
-            {CLIENT_STORIES.map((story) => (
-              <article
-                key={story.id}
-                className="flex flex-col rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-6"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full border border-[#D2D2D7] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold text-[#1D1D1F]">
-                    {story.category}
-                  </span>
-                </div>
-                <h3 className="font-editorial mt-4 text-2xl font-semibold text-[#1D1D1F]">
-                  {story.clientName}
-                </h3>
-
-                <div className="mt-5 space-y-4 text-sm">
-                  <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">
-                      The Challenge
-                    </div>
-                    <p className="mt-1 leading-relaxed text-[#6E6E73]">
-                      {story.challenge}
-                    </p>
-                  </div>
-
-                  <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#1D1D1F]">
-                      How We Approached the Customer
-                    </div>
-                    <p className="mt-1 leading-relaxed text-[#6E6E73]">
-                      {story.approach}
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl border border-[#D2D2D7]/70 bg-[#FFFFFF] p-3.5">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#1D1D1F]">
-                      What Changed
-                    </div>
-                    <p className="mt-1 leading-relaxed text-[#1D1D1F]/90">
-                      {story.outcome}
-                    </p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {/* Real Client Quotes */}
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {CLIENT_QUOTES.map((item) => (
-              <blockquote
-                key={item.id}
-                className="relative flex flex-col justify-between rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-7"
-              >
-                <div>
-                  <Quote className="h-8 w-8 text-[#0071E3]/40" />
-                  <p className="mt-3 text-base leading-relaxed text-[#1D1D1F]">
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
-                </div>
-                <footer className="mt-5 border-t border-[#D2D2D7] pt-4">
-                  <div className="font-editorial text-base font-semibold text-[#1D1D1F]">
-                    {item.clientName}
-                  </div>
-                  <div className="text-xs text-[#6E6E73]">
-                    {item.businessType} • {item.attribution}
-                  </div>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CHAPTER 6: APPROACHABLE WAYS TO START */}
-      <section className="border-t border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-block rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
-              Clear, Honest Starting Points
-            </span>
-            <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
-              No heavy agency ego. Start at the stage your business is in.
-            </h2>
-            <p className="mt-3 text-base text-[#6E6E73]">
-              You never have to sign a complicated long-term contract just to
-              get sensible advice.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {START_OPTIONS.map((option) => (
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {CLIENT_STORY_PROMPTS.map((item) => (
               <div
-                key={option.title}
-                className={`flex flex-col justify-between rounded-3xl border p-7 transition-shadow ${
-                  option.highlighted
-                    ? "border-[#0071E3] bg-[#FFFFFF] shadow-md ring-1 ring-[#0071E3]/20"
-                    : "border-[#D2D2D7] bg-[#FFFFFF]"
-                }`}
+                key={item.client}
+                className="flex flex-col justify-between rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-7"
               >
                 <div>
-                  <span
-                    className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
-                      option.highlighted
-                        ? "bg-[#0071E3] text-white"
-                        : "bg-[#F5F5F7] text-[#1D1D1F]"
-                    }`}
-                  >
-                    {option.badge}
-                  </span>
-                  <h3 className="font-editorial mt-4 text-2xl font-semibold text-[#1D1D1F]">
-                    {option.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#6E6E73]">
-                    {option.summary}
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+                    {item.client}
+                  </div>
+                  <p className="font-editorial mt-3 text-xl font-medium leading-snug text-[#1D1D1F]">
+                    {item.question}
                   </p>
-
-                  <ul className="mt-6 space-y-3">
-                    {option.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-2.5 text-sm text-[#1D1D1F]"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
-
-                <a
-                  href="#lets-talk"
-                  className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors ${
-                    option.highlighted
-                      ? "bg-[#0071E3] text-white hover:bg-[#005BB5]"
-                      : "border border-[#D2D2D7] bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED]"
-                  }`}
-                >
-                  {option.ctaLabel}
-                  <ArrowRight className="h-4 w-4" />
-                </a>
               </div>
             ))}
           </div>
+
+          {/* Direct Founder Commitment Block */}
+          <div className="mt-12 flex flex-col justify-between gap-6 rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-8 sm:flex-row sm:items-center sm:p-10">
+            <div className="max-w-2xl">
+              <h3 className="font-editorial text-2xl font-semibold text-[#1D1D1F] sm:text-3xl">
+                You’ll work directly with me.
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-[#6E6E73]">
+                I’ll take the time to understand your business, guide your
+                marketing strategy and explain what the results mean for your
+                next decision.
+              </p>
+            </div>
+            <a
+              href="/about/"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-[#D2D2D7] bg-[#F5F5F7] px-6 py-3.5 text-sm font-semibold text-[#1D1D1F] transition-colors hover:border-[#0071E3] hover:bg-[#FFFFFF] hover:text-[#0071E3]"
+            >
+              Get to Know Me
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* CHAPTER 7: ZERO-PRESSURE INQUIRY SECTION */}
+      {/* 07 · CONTACT */}
       <InquirySection />
     </>
   );

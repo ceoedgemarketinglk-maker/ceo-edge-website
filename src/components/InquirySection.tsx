@@ -2,13 +2,12 @@
 
 import { useState, useEffect, type FormEvent } from "react";
 import {
-  Mail,
   MessageCircle,
   CheckCircle2,
   Send,
   AlertCircle,
+  ChevronDown,
 } from "lucide-react";
-import { LinkedInIcon } from "@/components/Icons";
 import {
   SITE_CONFIG,
   WEB3FORMS_ACCESS_KEY,
@@ -30,12 +29,20 @@ export default function InquirySection() {
   useEffect(() => {
     function handleSelectChallenge(event: Event) {
       const customEvent = event as CustomEvent<string>;
-      if (customEvent.detail) {
-        setChallenge(customEvent.detail);
-        setStatus("idle");
-        setHighlighted(true);
-        setTimeout(() => setHighlighted(false), 1800);
-      }
+      const chosenSentence = customEvent.detail?.trim();
+      if (!chosenSentence) return;
+
+      setChallenge((prev) => {
+        const existing = prev.trim();
+        if (!existing) return chosenSentence;
+        if (existing.includes(chosenSentence)) return prev;
+        return `${chosenSentence}\n\n${existing}`;
+      });
+
+      setStatus("idle");
+      setErrorMessage("");
+      setHighlighted(true);
+      setTimeout(() => setHighlighted(false), 1800);
     }
 
     window.addEventListener("ceoedge:select-challenge", handleSelectChallenge);
@@ -59,11 +66,13 @@ export default function InquirySection() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "submitting") return;
+
     setErrorMessage("");
 
     if (!name.trim() || !challenge.trim() || !contact.trim()) {
       setErrorMessage(
-        "Please share your name, your main challenge, and an email or WhatsApp number so Tishan can reply."
+        "Please enter your name, your biggest challenge, and an email address or WhatsApp number."
       );
       setStatus("error");
       return;
@@ -85,7 +94,9 @@ export default function InquirySection() {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `New Inquiry from ${name} (${business || "Website Visitor"})`,
+          subject: `New Conversation Request from ${name} (${
+            business || "Website Visitor"
+          })`,
           from_name: "CEO Edge Marketing Website",
           name,
           business,
@@ -99,13 +110,13 @@ export default function InquirySection() {
         setStatus("submitted");
       } else {
         setErrorMessage(
-          "Something went wrong sending the form. You can also send this directly to Tishan on WhatsApp or email below."
+          "Your request didn’t go through. Please try again or message me on WhatsApp."
         );
         setStatus("error");
       }
     } catch {
       setErrorMessage(
-        "Could not reach the form service right now. Please send your note directly via WhatsApp or email below."
+        "Your request didn’t go through. Please try again or message me on WhatsApp."
       );
       setStatus("error");
     }
@@ -118,95 +129,57 @@ export default function InquirySection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Left Column: Personal Note & Direct Links */}
+          {/* Left Column: Heading, Direct WhatsApp & Other Ways to Work Together */}
           <div className="lg:col-span-5">
-            <span className="inline-block rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
-              Zero Pressure Conversation
-            </span>
-            <h2 className="font-editorial mt-4 text-3xl font-semibold leading-tight text-[#1D1D1F] sm:text-4xl">
-              Let&apos;s talk about your business like two real people, not a
-              sales pitch.
+            <h2 className="font-editorial text-3xl font-semibold leading-tight text-[#1D1D1F] sm:text-4xl">
+              Let’s look at your business through your customers’ eyes.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#6E6E73]">
-              Tell me briefly where your business stands and what feels stuck.
-              I read every message personally and reply with honest thoughts,
-              even if that simply means pointing you in the right direction.
+              Tell me what you’ve tried and where things feel stuck. We’ll use
+              the first call to talk about your business and see how I can
+              help.
             </p>
 
-            <div className="mt-8 space-y-3.5">
+            {/* WhatsApp Action Kept Clear of Form */}
+            <div className="mt-8">
               <a
                 href={SITE_CONFIG.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3.5 rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-4 transition-all hover:border-[#0071E3]/50 hover:shadow-sm"
+                className="inline-flex items-center gap-2.5 rounded-full border border-[#D2D2D7] bg-[#FFFFFF] px-5 py-3 text-sm font-semibold text-[#1D1D1F] shadow-2xs transition-colors hover:border-[#0071E3] hover:text-[#0071E3]"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0071E3]/10 text-[#0071E3]">
-                  <MessageCircle className="h-5 w-5" />
-                </span>
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wide text-[#6E6E73]">
-                    WhatsApp / Call Directly
-                  </div>
-                  <div className="text-base font-semibold text-[#1D1D1F]">
-                    {SITE_CONFIG.phoneDisplay}
-                  </div>
-                </div>
-              </a>
-
-              <a
-                href={`mailto:${SITE_CONFIG.email}`}
-                className="flex items-center gap-3.5 rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-4 transition-all hover:border-[#0071E3]/50 hover:shadow-sm"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0071E3]/10 text-[#0071E3]">
-                  <Mail className="h-5 w-5" />
-                </span>
-                <div className="min-w-0">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-[#6E6E73]">
-                    Email Tishan
-                  </div>
-                  <div className="truncate text-base font-semibold text-[#1D1D1F]">
-                    {SITE_CONFIG.email}
-                  </div>
-                </div>
-              </a>
-
-              <a
-                href={SITE_CONFIG.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3.5 rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-4 transition-all hover:border-[#0071E3]/50 hover:shadow-sm"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0071E3]/10 text-[#0071E3]">
-                  <LinkedInIcon className="h-5 w-5" />
-                </span>
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wide text-[#6E6E73]">
-                    LinkedIn
-                  </div>
-                  <div className="text-base font-semibold text-[#1D1D1F]">
-                    Tishan Samaranayake
-                  </div>
-                </div>
+                <MessageCircle className="h-4 w-4 text-[#0071E3]" />
+                <span>Chat with me on WhatsApp</span>
               </a>
             </div>
+
+            {/* Expandable Other Ways to Work Together */}
+            <details className="group mt-6 rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[#1D1D1F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] [&::-webkit-details-marker]:hidden">
+                <span>Other ways to work together</span>
+                <ChevronDown className="h-4 w-4 text-[#6E6E73] transition-transform duration-200 group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 border-t border-[#D2D2D7]/70 pt-3 text-sm leading-relaxed text-[#6E6E73]">
+                A paid strategy session lasts 60–75 minutes and includes a
+                written 90-day plan. If you want help putting it into practice,
+                we can discuss ongoing support. I’ll confirm the scope and fee
+                before you decide.
+              </p>
+            </details>
           </div>
 
-          {/* Right Column: Simple 4-Field Inquiry Form */}
+          {/* Right Column: 4-Field Request Form */}
           <div className="lg:col-span-7">
             <div className="rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-6 shadow-sm sm:p-8">
               {status === "submitted" ? (
-                <div className="py-8 text-center">
+                <div className="py-8 text-center" role="status">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0071E3]/10 text-[#0071E3]">
                     <CheckCircle2 className="h-7 w-7" />
                   </div>
-                  <h3 className="font-editorial mt-4 text-2xl font-semibold text-[#1D1D1F]">
-                    Thank you, {name}. Tishan has your note.
+                  <h3 className="font-editorial mt-4 text-xl font-semibold text-[#1D1D1F] sm:text-2xl">
+                    Thanks for your request. I’ll be in touch to agree a time
+                    for our call.
                   </h3>
-                  <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#6E6E73]">
-                    I&apos;ll look over what you shared and reply personally
-                    within one business day. If you&apos;d like to chat sooner,
-                    feel free to send a quick WhatsApp message.
-                  </p>
                   <button
                     type="button"
                     onClick={() => {
@@ -218,7 +191,7 @@ export default function InquirySection() {
                     }}
                     className="mt-6 rounded-full border border-[#D2D2D7] px-5 py-2.5 text-sm font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
                   >
-                    Send another note
+                    Send another request
                   </button>
                 </div>
               ) : status === "fallback" ? (
@@ -227,20 +200,15 @@ export default function InquirySection() {
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0071E3]" />
                     <div>
                       <h3 className="font-editorial text-lg font-semibold text-[#1D1D1F]">
-                        Your note is ready to send!
+                        Your request is ready to send
                       </h3>
                       <p className="mt-1 text-sm leading-relaxed text-[#6E6E73]">
-                        The instant web form key isn&apos;t connected yet in{" "}
-                        <code className="rounded bg-[#FFFFFF] px-1.5 py-0.5 text-xs text-[#1D1D1F]">
-                          src/config/site.ts
-                        </code>
-                        , so you can send your exact message straight to Tishan
-                        in one tap below:
+                        Send your message directly to Tishan on WhatsApp below:
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-4 rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-4 text-sm text-[#1D1D1F]">
+                  <div className="mt-4 rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-4 text-sm whitespace-pre-line text-[#1D1D1F]">
                     {compiledMessage}
                   </div>
 
@@ -252,16 +220,7 @@ export default function InquirySection() {
                       className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#0071E3] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#005BB5]"
                     >
                       <MessageCircle className="h-4 w-4" />
-                      Send via WhatsApp
-                    </a>
-                    <a
-                      href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
-                        `Website Inquiry from ${name || "Business Owner"}`
-                      )}&body=${encodeURIComponent(compiledMessage)}`}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#1D1D1F] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#333336]"
-                    >
-                      <Mail className="h-4 w-4" />
-                      Send via Email
+                      Chat with me on WhatsApp
                     </a>
                   </div>
 
@@ -270,27 +229,30 @@ export default function InquirySection() {
                     onClick={() => setStatus("idle")}
                     className="mt-4 text-xs font-medium text-[#6E6E73] underline underline-offset-4 hover:text-[#1D1D1F]"
                   >
-                    Edit my message
+                    Edit my details
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                  <div>
-                    <h3 className="font-editorial text-2xl font-semibold text-[#1D1D1F]">
-                      Start a Friendly Conversation
-                    </h3>
-                    <p className="mt-1 text-sm text-[#6E6E73]">
-                      Four quick details, no long questionnaires.
-                    </p>
-                  </div>
-
                   {status === "error" && errorMessage && (
                     <div
                       role="alert"
-                      className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-[#1D1D1F]"
+                      className="flex flex-col gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-[#1D1D1F]"
                     >
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
-                      <span>{errorMessage}</span>
+                      <div className="flex items-start gap-2.5">
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+                        <span>{errorMessage}</span>
+                      </div>
+                      <div className="pl-6">
+                        <a
+                          href={SITE_CONFIG.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-[#0071E3] underline underline-offset-4 hover:text-[#005BB5]"
+                        >
+                          Chat with me on WhatsApp
+                        </a>
+                      </div>
                     </div>
                   )}
 
@@ -300,7 +262,7 @@ export default function InquirySection() {
                         htmlFor="inquiry-name"
                         className="block text-sm font-semibold text-[#1D1D1F]"
                       >
-                        Your Name
+                        Your name
                       </label>
                       <input
                         id="inquiry-name"
@@ -308,7 +270,7 @@ export default function InquirySection() {
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="e.g., Kasun Perera"
+                        placeholder="Your name"
                         className="mt-1.5 w-full rounded-xl border border-[#D2D2D7] bg-[#F5F5F7] px-4 py-3 text-sm text-[#1D1D1F] placeholder:text-[#86868B] focus:border-[#0071E3] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/20"
                       />
                     </div>
@@ -318,14 +280,14 @@ export default function InquirySection() {
                         htmlFor="inquiry-business"
                         className="block text-sm font-semibold text-[#1D1D1F]"
                       >
-                        Business Name / Website
+                        Business name or website
                       </label>
                       <input
                         id="inquiry-business"
                         type="text"
                         value={business}
                         onChange={(e) => setBusiness(e.target.value)}
-                        placeholder="e.g., Ceylon Spice Co. or website link"
+                        placeholder="Business name or website"
                         className="mt-1.5 w-full rounded-xl border border-[#D2D2D7] bg-[#F5F5F7] px-4 py-3 text-sm text-[#1D1D1F] placeholder:text-[#86868B] focus:border-[#0071E3] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/20"
                       />
                     </div>
@@ -336,8 +298,7 @@ export default function InquirySection() {
                       htmlFor="inquiry-challenge"
                       className="block text-sm font-semibold text-[#1D1D1F]"
                     >
-                      What&apos;s your biggest challenge getting customers right
-                      now?
+                      What’s your biggest challenge getting customers?
                     </label>
                     <textarea
                       id="inquiry-challenge"
@@ -345,7 +306,7 @@ export default function InquirySection() {
                       required
                       value={challenge}
                       onChange={(e) => setChallenge(e.target.value)}
-                      placeholder="Tell me briefly what you've tried and where things feel stuck..."
+                      placeholder="Tell me what you’ve tried and where things feel stuck..."
                       className={`mt-1.5 w-full rounded-xl border px-4 py-3 text-sm text-[#1D1D1F] placeholder:text-[#86868B] transition-all focus:border-[#0071E3] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/20 ${
                         highlighted
                           ? "border-[#0071E3] bg-[#0071E3]/5 ring-2 ring-[#0071E3]/20"
@@ -359,7 +320,7 @@ export default function InquirySection() {
                       htmlFor="inquiry-contact"
                       className="block text-sm font-semibold text-[#1D1D1F]"
                     >
-                      Email or WhatsApp Number
+                      Email address or WhatsApp number
                     </label>
                     <input
                       id="inquiry-contact"
@@ -367,7 +328,7 @@ export default function InquirySection() {
                       required
                       value={contact}
                       onChange={(e) => setContact(e.target.value)}
-                      placeholder="e.g., +94 77 ... or you@company.com"
+                      placeholder="Email address or WhatsApp number"
                       className="mt-1.5 w-full rounded-xl border border-[#D2D2D7] bg-[#F5F5F7] px-4 py-3 text-sm text-[#1D1D1F] placeholder:text-[#86868B] focus:border-[#0071E3] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/20"
                     />
                   </div>
@@ -375,13 +336,18 @@ export default function InquirySection() {
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-6 py-3.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#005BB5] disabled:opacity-60"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-6 py-4 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#005BB5] disabled:opacity-60"
                   >
                     <Send className="h-4 w-4" />
                     {status === "submitting"
-                      ? "Sending your note..."
-                      : "Send Note to Tishan"}
+                      ? "Sending your request..."
+                      : "Request a Free 15-Minute Conversation"}
                   </button>
+
+                  <p className="text-center text-xs text-[#6E6E73]">
+                    Your details are sent directly to Tishan and used only to
+                    reply to your enquiry.
+                  </p>
                 </form>
               )}
             </div>

@@ -7,7 +7,7 @@ import { SOLUTIONS_LIST } from "@/data/solutions";
 export default function Footer() {
   return (
     <footer className="border-t border-[#D2D2D7] bg-[#F5F5F7] text-[#1D1D1F]">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 pb-24 pt-14 sm:px-6 lg:px-8 lg:pb-14">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand & Founder Positioning */}
           <div className="md:col-span-5">
@@ -59,19 +59,19 @@ export default function Footer() {
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
-                  <Link
-                    href="/#how-we-work"
-                    className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
-                  >
-                    How We Work
-                  </Link>
-                </li>
-                <li>
                   <a
                     href="/stories/"
                     className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                   >
                     Client Stories
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/guides/"
+                    className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
+                  >
+                    Guides &amp; Tools
                   </a>
                 </li>
                 <li>
@@ -83,12 +83,12 @@ export default function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="/guides/"
+                  <Link
+                    href="/#lets-talk"
                     className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                   >
-                    Simple Guides
-                  </a>
+                    Let&apos;s Talk
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -149,7 +149,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {SITE_CONFIG.brandName}. Led by{" "}
             {SITE_CONFIG.founderName} ({SITE_CONFIG.founderCredentials}).
           </p>
-          <p>Built on honest strategy—never empty buzzwords.</p>
+          <p>Built on honest strategy, never empty buzzwords.</p>
         </div>
       </div>
     </footer>

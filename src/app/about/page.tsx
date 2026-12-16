@@ -15,7 +15,6 @@ import {
 import FounderPortrait from "@/components/FounderPortrait";
 import MarketingLeakAudit from "@/components/MarketingLeakAudit";
 import InquirySection from "@/components/InquirySection";
-import { CLIENT_STORIES } from "@/data/stories";
 import { SITE_CONFIG } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -35,6 +34,38 @@ const CLIENT_LOGOS = [
   { name: "Dilcia Homemade Sweet Bakes", slug: "dilcia-homemade-sweet-bakes" },
   { name: "Aparakka Products", slug: "aparakka-products" },
   { name: "Nenasala Peradeniya", slug: "nenasala-peradeniya" },
+  { name: "SupplementShop", slug: "supplementshop" },
+];
+
+const FEATURED_ABOUT_STORIES = [
+  {
+    id: "aparakka-products",
+    slug: "aparakka-products",
+    category: "Food & Consumer Products",
+    clientName: "Aparakka Products",
+    challenge:
+      "Shoppers browsing crowded spice shelves hesitate over mass-produced packets because they cannot tell which brand uses genuine homemade ingredients.",
+    approach:
+      "We centered positioning around authentic homemade purity and connected everyday recipe storytelling directly to a smooth WhatsApp ordering flow.",
+    outcome:
+      "Clear differentiation around homemade quality that builds household trust and drives repeat direct orders.",
+    imageAlt:
+      "A home cook checks her phone while preparing curry beside a packet of Aparakka spices.",
+  },
+  {
+    id: "keepup-elevators",
+    slug: "keepup-elevators",
+    category: "Elevators & Engineering",
+    clientName: "KeepUp Elevators",
+    challenge:
+      "When homeowners enquire from basic ads, vague lead forms leave the sales team guessing about space and feasibility, turning calls into price debates.",
+    approach:
+      "We introduced qualifying questions on Meta lead forms and landing pages so the team can educate homeowners and prepare accurate quotes before site visits.",
+    outcome:
+      "Better informed enquiries where the team can guide families early and deliver accurate quotations.",
+    imageAlt:
+      "A man and his mother look towards the staircase as they discuss installing a home lift.",
+  },
 ];
 
 const CREDENTIALS = [
@@ -128,18 +159,18 @@ const COMMITMENTS = [
   },
 ];
 
-function findLogoFile(slug: string): string | null {
-  const extensions = ["png", "webp", "jpg", "jpeg", "svg"];
+function findAssetFile(folder: "logos" | "stories", slug: string): string | null {
+  const extensions = ["webp", "png", "jpg", "jpeg", "svg"];
   for (const ext of extensions) {
     const filePath = path.join(
       process.cwd(),
       "public",
       "images",
-      "logos",
+      folder,
       `${slug}.${ext}`
     );
     if (fs.existsSync(filePath)) {
-      return `/images/logos/${slug}.${ext}`;
+      return `/images/${folder}/${slug}.${ext}`;
     }
   }
   return null;
@@ -148,10 +179,13 @@ function findLogoFile(slug: string): string | null {
 export default function AboutPage() {
   const logosWithStatus = CLIENT_LOGOS.map((client) => ({
     ...client,
-    logoSrc: findLogoFile(client.slug),
+    logoSrc: findAssetFile("logos", client.slug),
   }));
 
-  const featuredStories = CLIENT_STORIES.slice(0, 2);
+  const featuredStories = FEATURED_ABOUT_STORIES.map((story) => ({
+    ...story,
+    imageSrc: findAssetFile("stories", story.slug),
+  }));
 
   return (
     <>
@@ -518,7 +552,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 6: REAL BUSINESS STORIES */}
+      {/* SECTION 6: REAL BUSINESS STORIES (CONCISE COPY + BOTTOM IMAGE) */}
       <section className="border-t border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -582,6 +616,18 @@ export default function AboutPage() {
                     </div>
                   </div>
                 </div>
+
+                {/* Bottom Visual Anchor */}
+                {story.imageSrc && (
+                  <div className="mt-5 overflow-hidden rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={story.imageSrc}
+                      alt={story.imageAlt}
+                      className="aspect-[16/10] w-full object-cover"
+                    />
+                  </div>
+                )}
               </article>
             ))}
           </div>

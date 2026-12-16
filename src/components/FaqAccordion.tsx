@@ -14,25 +14,25 @@ export default function FaqAccordion({ faqs }: { faqs: SolutionFaq[] }) {
         return (
           <div
             key={faq.question}
-            className="rounded-2xl border border-[#E6DFD3] bg-white transition-shadow hover:shadow-xs"
+            className="rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] transition-all hover:border-[#0071E3]/60"
           >
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none"
             >
-              <span className="text-base font-semibold text-[#162032]">
+              <span className="text-base font-semibold text-[#1D1D1F]">
                 {faq.question}
               </span>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-[#C86D2D] transition-transform duration-200 ${
+                className={`h-5 w-5 shrink-0 text-[#0071E3] transition-transform duration-200 ${
                   isOpen ? "rotate-180" : ""
                 }`}
               />
             </button>
             {isOpen && (
-              <div className="border-t border-[#E6DFD3]/70 px-5 pb-4 pt-3 text-sm leading-relaxed text-[#4A5568]">
+              <div className="border-t border-[#D2D2D7]/80 px-5 pb-4 pt-3 text-sm leading-relaxed text-[#6E6E73]">
                 {faq.answer}
               </div>
             )}

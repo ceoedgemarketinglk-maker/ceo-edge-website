@@ -46,7 +46,7 @@ function HeroServiceVisual({
   const asset = HERO_IMAGES[kind];
 
   return (
-    <figure className="overflow-hidden rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-3 shadow-xs sm:p-4">
+    <div>
       <img
         src={asset.src}
         alt={alt}
@@ -54,13 +54,12 @@ function HeroServiceVisual({
         height={600}
         loading="eager"
         decoding="async"
-        className="aspect-[4/3] w-full rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] object-cover"
+        className="aspect-[4/3] w-full rounded-2xl object-cover"
       />
-      <figcaption className="mt-3 flex items-center justify-between gap-2 px-1 text-xs text-[#6E6E73]">
-        <span>{label || asset.badge}</span>
-        <span>4:3 preview</span>
-      </figcaption>
-    </figure>
+      <p className="mt-2.5 text-xs font-medium text-[#6E6E73]">
+        {label || asset.badge}
+      </p>
+    </div>
   );
 }
 
@@ -94,16 +93,16 @@ export default function SolutionPageTemplate({
                 {solution.eyebrow}
               </span>
 
-              <h1 className="font-editorial mt-4 text-3xl font-semibold leading-[1.15] tracking-tight text-[#1D1D1F] sm:text-5xl">
+              <h1 className="font-editorial mt-4 text-[34px] font-bold leading-[1.18] tracking-tight text-[#1D1D1F] sm:text-[52px] sm:leading-[1.15]">
                 {solution.headline}
               </h1>
 
-              <p className="mt-4 text-base leading-relaxed text-[#6E6E73] sm:text-lg">
+              <p className="mt-4 text-[17px] leading-[1.6] text-[#6E6E73] sm:text-[18px]">
                 {solution.intro}
               </p>
 
               {solution.supportingLine && (
-                <p className="mt-3 text-base leading-relaxed text-[#1D1D1F]">
+                <p className="mt-3 text-base leading-[1.6] text-[#1D1D1F] sm:text-[17px]">
                   {solution.supportingLine}
                 </p>
               )}
@@ -111,7 +110,7 @@ export default function SolutionPageTemplate({
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
                   href="/#lets-talk"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#0071E3] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#005BB5]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#0071E3] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#005BB5]"
                 >
                   {PRIMARY_CTA_LABEL}
                   <ArrowRight className="h-4 w-4" />
@@ -119,13 +118,13 @@ export default function SolutionPageTemplate({
 
                 <a
                   href="#what-you-receive"
-                  className="inline-flex min-h-[44px] items-center justify-center px-3 py-2 text-sm font-semibold text-[#0071E3] transition-colors hover:text-[#005BB5]"
+                  className="inline-flex min-h-[44px] items-center justify-center px-3 py-2 text-base font-semibold text-[#0071E3] transition-colors hover:text-[#005BB5]"
                 >
                   Explore what we manage
                 </a>
               </div>
 
-              <p className="mt-4 text-xs font-medium text-[#6E6E73]">
+              <p className="mt-4 text-sm leading-[1.55] text-[#6E6E73]">
                 {solution.heroFootnote}
               </p>
             </div>
@@ -140,7 +139,7 @@ export default function SolutionPageTemplate({
           </div>
 
           <div className="mt-10 rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] px-5 py-4">
-            <p className="text-sm leading-relaxed text-[#1D1D1F] sm:text-base">
+            <p className="text-base leading-[1.6] text-[#1D1D1F] sm:text-[17px]">
               {solution.fitStatement}
             </p>
           </div>
@@ -154,13 +153,13 @@ export default function SolutionPageTemplate({
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="inline-block rounded-full bg-[#FFFFFF] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3] border border-[#D2D2D7]">
+            <span className="inline-block rounded-full border border-[#D2D2D7] bg-[#FFFFFF] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
               {solution.cardsSectionEyebrow}
             </span>
-            <h2 className="font-editorial mt-3 text-2xl font-semibold text-[#1D1D1F] sm:text-4xl">
+            <h2 className="font-editorial mt-3 text-[28px] font-bold leading-[1.25] text-[#1D1D1F] sm:text-[36px]">
               {solution.cardsSectionHeading}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#6E6E73]">
+            <p className="mt-3 text-base leading-[1.6] text-[#6E6E73] sm:text-[17px]">
               {solution.cardsSectionIntro}
             </p>
           </div>
@@ -176,20 +175,20 @@ export default function SolutionPageTemplate({
                     <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0071E3]/10 text-xs font-bold text-[#0071E3]">
                       {card.number}
                     </span>
-                    <h3 className="font-editorial text-lg font-semibold text-[#1D1D1F]">
+                    <h3 className="font-editorial text-[19px] font-semibold leading-[1.35] text-[#1D1D1F] sm:text-[20px]">
                       {card.title}
                     </h3>
                   </div>
-                  <p className="mt-3.5 text-sm leading-relaxed text-[#6E6E73]">
+                  <p className="mt-3.5 text-base leading-[1.625] text-[#6E6E73]">
                     {card.description}
                   </p>
                 </div>
 
-                <div className="mt-5 border-t border-[#D2D2D7] pt-3.5">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">
+                <div className="mt-5 border-t border-[#D2D2D7] pt-4">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
                     {card.outcomeLabel}
                   </div>
-                  <p className="mt-1 text-sm leading-relaxed text-[#1D1D1F]">
+                  <p className="mt-1.5 text-[15px] font-medium leading-[1.6] text-[#1D1D1F]">
                     {card.outcomeText}
                   </p>
                 </div>
@@ -199,7 +198,7 @@ export default function SolutionPageTemplate({
 
           {solution.relationshipNote && (
             <div className="mt-8 rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-5 sm:p-6">
-              <p className="text-sm leading-relaxed text-[#6E6E73] sm:text-base">
+              <p className="text-base leading-[1.6] text-[#6E6E73] sm:text-[17px]">
                 {solution.relationshipNote}
               </p>
             </div>
@@ -226,12 +225,12 @@ export default function SolutionPageTemplate({
                   {solution.proofExample.annotations.map((note) => (
                     <div
                       key={note.label}
-                      className="rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-3.5"
+                      className="rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-4"
                     >
-                      <div className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">
+                      <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
                         {note.label}
                       </div>
-                      <p className="mt-1 text-sm leading-relaxed text-[#1D1D1F]">
+                      <p className="mt-1.5 text-[15px] leading-[1.6] text-[#1D1D1F]">
                         {note.detail}
                       </p>
                     </div>
@@ -244,10 +243,10 @@ export default function SolutionPageTemplate({
               <span className="inline-block rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
                 Example in Practice
               </span>
-              <h2 className="font-editorial mt-3 text-2xl font-semibold text-[#1D1D1F] sm:text-3xl">
+              <h2 className="font-editorial mt-3 text-[28px] font-bold leading-[1.25] text-[#1D1D1F] sm:text-[36px]">
                 {solution.proofExample.heading}
               </h2>
-              <p className="mt-3.5 text-base leading-relaxed text-[#6E6E73]">
+              <p className="mt-3.5 text-base leading-[1.6] text-[#6E6E73] sm:text-[17px]">
                 {solution.proofExample.summary}
               </p>
 
@@ -255,7 +254,7 @@ export default function SolutionPageTemplate({
                 <div className="mt-6">
                   <Link
                     href={solution.proofExample.ctaHref}
-                    className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#0071E3] transition-colors hover:text-[#005BB5]"
+                    className="inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-[#0071E3] transition-colors hover:text-[#005BB5]"
                   >
                     {solution.proofExample.ctaLabel}
                     <ArrowRight className="h-4 w-4" />
@@ -274,11 +273,11 @@ export default function SolutionPageTemplate({
             <span className="inline-block rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
               {solution.scopeBlock.eyebrow}
             </span>
-            <h2 className="font-editorial mt-3 text-2xl font-semibold text-[#1D1D1F] sm:text-4xl">
+            <h2 className="font-editorial mt-3 text-[28px] font-bold leading-[1.25] text-[#1D1D1F] sm:text-[36px]">
               {solution.scopeBlock.heading}
             </h2>
 
-            <div className="mt-4 max-w-4xl space-y-3.5 text-base leading-relaxed text-[#6E6E73]">
+            <div className="mt-4 max-w-4xl space-y-3.5 text-base leading-[1.6] text-[#6E6E73] sm:text-[17px]">
               {solution.scopeBlock.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -287,11 +286,11 @@ export default function SolutionPageTemplate({
             {solution.scopeBlock.mode === "strategy" && solution.planPhases && (
               <div className="mt-8 rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-5 sm:p-7">
                 <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
-                  <h3 className="font-editorial text-xl font-semibold text-[#1D1D1F]">
+                  <h3 className="font-editorial text-[19px] font-semibold text-[#1D1D1F] sm:text-[20px]">
                     Inside a 90-Day Priority Plan
                   </h3>
                   {solution.planDisclaimer && (
-                    <p className="text-xs font-medium text-[#6E6E73]">
+                    <p className="text-sm text-[#6E6E73]">
                       {solution.planDisclaimer}
                     </p>
                   )}
@@ -301,24 +300,24 @@ export default function SolutionPageTemplate({
                   {solution.planPhases.map((phase) => (
                     <div
                       key={phase.timeframe}
-                      className="rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-5"
+                      className="rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-6"
                     >
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
                         {phase.timeframe}
                       </span>
-                      <h4 className="font-editorial mt-2 text-lg font-semibold text-[#1D1D1F]">
+                      <h4 className="font-editorial mt-2 text-[19px] font-semibold text-[#1D1D1F] sm:text-[20px]">
                         {phase.title}
                       </h4>
-                      <div className="mt-3 text-xs font-bold uppercase tracking-wider text-[#6E6E73]">
+                      <div className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">
                         Priority and practical action
                       </div>
-                      <p className="mt-1 text-sm leading-relaxed text-[#1D1D1F]">
+                      <p className="mt-1.5 text-base leading-[1.6] text-[#1D1D1F]">
                         {phase.action}
                       </p>
-                      <div className="mt-3.5 border-t border-[#D2D2D7] pt-3 text-xs font-bold uppercase tracking-wider text-[#0071E3]">
+                      <div className="mt-3.5 border-t border-[#D2D2D7] pt-3 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
                         How progress is assessed
                       </div>
-                      <p className="mt-1 text-sm leading-relaxed text-[#6E6E73]">
+                      <p className="mt-1.5 text-[15px] leading-[1.6] text-[#6E6E73]">
                         {phase.assessment}
                       </p>
                     </div>
@@ -330,22 +329,22 @@ export default function SolutionPageTemplate({
             {solution.scopeBlock.mode === "strategy" &&
               solution.scopeBlock.howToStartSteps && (
                 <div className="mt-8">
-                  <h3 className="font-editorial text-xl font-semibold text-[#1D1D1F]">
+                  <h3 className="font-editorial text-[19px] font-semibold text-[#1D1D1F] sm:text-[20px]">
                     How to start
                   </h3>
                   <div className="mt-4 grid gap-4 md:grid-cols-3">
                     {solution.scopeBlock.howToStartSteps.map((item) => (
                       <div
                         key={item.step}
-                        className="rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-5"
+                        className="rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-6"
                       >
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
                           {item.step}
                         </span>
-                        <h4 className="font-editorial mt-1.5 text-base font-semibold text-[#1D1D1F]">
+                        <h4 className="font-editorial mt-1.5 text-[19px] font-semibold text-[#1D1D1F] sm:text-[20px]">
                           {item.title}
                         </h4>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#6E6E73]">
+                        <p className="mt-1.5 text-base leading-[1.6] text-[#6E6E73]">
                           {item.detail}
                         </p>
                       </div>
@@ -360,12 +359,12 @@ export default function SolutionPageTemplate({
                   {solution.scopeBlock.metaOptions.map((opt) => (
                     <div
                       key={opt.title}
-                      className="rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-5"
+                      className="rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-6"
                     >
-                      <h3 className="font-editorial text-lg font-semibold text-[#1D1D1F]">
+                      <h3 className="font-editorial text-[19px] font-semibold text-[#1D1D1F] sm:text-[20px]">
                         {opt.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#6E6E73]">
+                      <p className="mt-2 text-base leading-[1.6] text-[#6E6E73]">
                         {opt.description}
                       </p>
                     </div>
@@ -375,34 +374,34 @@ export default function SolutionPageTemplate({
 
             {solution.scopeBlock.twoColumn && (
               <div className="mt-7 grid gap-5 md:grid-cols-2">
-                <div className="rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-5">
-                  <h3 className="font-editorial text-lg font-semibold text-[#1D1D1F]">
+                <div className="rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-6">
+                  <h3 className="font-editorial text-[19px] font-semibold text-[#1D1D1F] sm:text-[20px]">
                     {solution.scopeBlock.twoColumn.leftHeading}
                   </h3>
                   <ul className="mt-3 space-y-2.5">
                     {solution.scopeBlock.twoColumn.leftPoints.map((pt) => (
                       <li
                         key={pt}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#1D1D1F]"
+                        className="flex items-start gap-2.5 text-base leading-[1.6] text-[#1D1D1F]"
                       >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" />
+                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#0071E3]" />
                         <span>{pt}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-5">
-                  <h3 className="font-editorial text-lg font-semibold text-[#1D1D1F]">
+                <div className="rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-6">
+                  <h3 className="font-editorial text-[19px] font-semibold text-[#1D1D1F] sm:text-[20px]">
                     {solution.scopeBlock.twoColumn.rightHeading}
                   </h3>
                   <ul className="mt-3 space-y-2.5">
                     {solution.scopeBlock.twoColumn.rightPoints.map((pt) => (
                       <li
                         key={pt}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#1D1D1F]"
+                        className="flex items-start gap-2.5 text-base leading-[1.6] text-[#1D1D1F]"
                       >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" />
+                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#0071E3]" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -413,17 +412,17 @@ export default function SolutionPageTemplate({
 
             {solution.scopeBlock.reviewFocus && (
               <div className="mt-6 rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-5">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
                   What the review focuses on
                 </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#1D1D1F]">
+                <p className="mt-1.5 text-base leading-[1.6] text-[#1D1D1F]">
                   {solution.scopeBlock.reviewFocus}
                 </p>
               </div>
             )}
 
             {solution.scopeBlock.ownershipNote && (
-              <p className="mt-6 text-sm leading-relaxed text-[#6E6E73]">
+              <p className="mt-6 text-base leading-[1.6] text-[#6E6E73]">
                 {solution.scopeBlock.ownershipNote}
               </p>
             )}
@@ -438,7 +437,7 @@ export default function SolutionPageTemplate({
             <span className="inline-block rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
               Common Questions
             </span>
-            <h2 className="font-editorial mt-3 text-2xl font-semibold text-[#1D1D1F] sm:text-3xl">
+            <h2 className="font-editorial mt-3 text-[28px] font-bold leading-[1.25] text-[#1D1D1F] sm:text-[36px]">
               {solution.faqHeading}
             </h2>
           </div>
@@ -449,20 +448,20 @@ export default function SolutionPageTemplate({
 
           {/* Closing CTA Panel */}
           <div className="mt-14 rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-7 text-center sm:p-10">
-            <div className="mx-auto inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0071E3]">
+            <div className="mx-auto inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
               <CalendarCheck className="h-4 w-4" />
               Next Step
             </div>
-            <h2 className="font-editorial mt-2 text-2xl font-semibold text-[#1D1D1F] sm:text-3xl">
+            <h2 className="font-editorial mt-2 text-[28px] font-bold leading-[1.25] text-[#1D1D1F] sm:text-[36px]">
               {solution.closingHeading}
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#6E6E73] sm:text-base">
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-[1.6] text-[#6E6E73] sm:text-[17px]">
               {solution.closingBody}
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 href="/#lets-talk"
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#005BB5] sm:w-auto"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-7 py-3 text-base font-semibold text-white transition-colors hover:bg-[#005BB5] sm:w-auto"
               >
                 {PRIMARY_CTA_LABEL}
                 <ArrowRight className="h-4 w-4" />
@@ -471,7 +470,7 @@ export default function SolutionPageTemplate({
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#D2D2D7] bg-[#FFFFFF] px-6 py-3 text-sm font-semibold text-[#1D1D1F] transition-colors hover:border-[#0071E3] hover:text-[#0071E3] sm:w-auto"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#D2D2D7] bg-[#FFFFFF] px-6 py-3 text-base font-semibold text-[#1D1D1F] transition-colors hover:border-[#0071E3] hover:text-[#0071E3] sm:w-auto"
               >
                 <MessageCircle className="h-4 w-4 text-[#0071E3]" />
                 Message on WhatsApp
@@ -481,7 +480,7 @@ export default function SolutionPageTemplate({
 
           {/* Compact Related Services Strip */}
           <div className="mt-12 border-t border-[#D2D2D7] pt-8">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">
               Other solutions
             </h3>
             <div className="mt-4 grid gap-3.5 sm:grid-cols-3">
@@ -489,12 +488,12 @@ export default function SolutionPageTemplate({
                 <Link
                   key={other.slug}
                   href={`/solutions/${other.slug}/`}
-                  className="group rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-4 transition-colors hover:border-[#0071E3] hover:bg-[#FFFFFF]"
+                  className="group rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-5 transition-colors hover:border-[#0071E3] hover:bg-[#FFFFFF]"
                 >
-                  <div className="text-sm font-semibold text-[#1D1D1F] group-hover:text-[#0071E3]">
+                  <div className="text-base font-semibold text-[#1D1D1F] group-hover:text-[#0071E3]">
                     {other.navLabel}
                   </div>
-                  <div className="mt-1 text-xs leading-relaxed text-[#6E6E73]">
+                  <div className="mt-1 text-sm leading-[1.55] text-[#6E6E73]">
                     {other.shortTagline}
                   </div>
                 </Link>

@@ -23,10 +23,10 @@ export const SITE_CONFIG = {
     "https://wa.me/94771509042?text=Hi%20Tishan%2C%20I%20visited%20the%20CEO%20Edge%20Marketing%20website%20and%20would%20like%20to%20discuss%20growing%20my%20business.",
   linkedinUrl: "https://www.linkedin.com/in/tishansamaranayake/",
   locationLabel:
-    "Colombo, Sri Lanka — Partnering with businesses locally & worldwide.",
+    "Colombo, Sri Lanka · Partnering with businesses locally and worldwide.",
   shortLocation: "Colombo, Sri Lanka",
   description:
-    "Warm, strategy-first customer acquisition and marketing advisory led by Tishan Samaranayake—helping growing businesses in Sri Lanka and worldwide attract the right customers through Google, Meta, and LinkedIn.",
+    "Strategy-first customer acquisition and marketing advisory led by Tishan Samaranayake, helping growing businesses in Sri Lanka and worldwide attract the right customers through Google, Meta, and LinkedIn.",
 } as const;
 
 export function buildWhatsAppLink(customMessage?: string): string {

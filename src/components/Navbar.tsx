@@ -36,15 +36,15 @@ export default function Navbar() {
         >
           <span
             aria-hidden="true"
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1D1D1F] text-sm font-bold text-[#FFFFFF] shadow-xs transition-colors group-hover:bg-[#0071E3]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1D1D1F] text-sm font-bold text-[#FFFFFF] shadow-xs transition-colors group-hover:bg-[#0071E3]"
           >
             CE
           </span>
           <div className="flex flex-col">
-            <span className="font-editorial text-lg font-semibold tracking-tight text-[#1D1D1F] leading-tight">
+            <span className="font-editorial text-lg font-semibold leading-tight tracking-tight text-[#1D1D1F]">
               {SITE_CONFIG.brandName}
             </span>
-            <span className="text-[11px] font-medium text-[#6E6E73] leading-tight">
+            <span className="text-[11px] font-medium leading-tight text-[#6E6E73]">
               Led by {SITE_CONFIG.founderName}
             </span>
           </div>
@@ -55,13 +55,6 @@ export default function Navbar() {
           aria-label="Primary navigation"
           className="hidden items-center gap-6 lg:flex"
         >
-          <Link
-            href="/#how-we-work"
-            className="text-sm font-medium text-[#1D1D1F]/85 transition-colors hover:text-[#0071E3]"
-          >
-            How We Work
-          </Link>
-
           {/* Solutions Dropdown */}
           <div
             ref={dropdownRef}
@@ -73,7 +66,7 @@ export default function Navbar() {
               type="button"
               aria-expanded={solutionsOpen}
               aria-haspopup="true"
-              onClick={() => setSolutionsOpen(true)}
+              onClick={() => setSolutionsOpen((prev) => !prev)}
               onKeyDown={(e) => {
                 if (e.key === "Escape") setSolutionsOpen(false);
                 if (e.key === "Enter" || e.key === " ") {
@@ -81,7 +74,7 @@ export default function Navbar() {
                   setSolutionsOpen((prev) => !prev);
                 }
               }}
-              className="flex items-center gap-1 py-1.5 text-sm font-medium text-[#1D1D1F]/85 transition-colors hover:text-[#0071E3]"
+              className="flex items-center gap-1 whitespace-nowrap py-1.5 text-sm font-medium text-[#1D1D1F]/85 transition-colors hover:text-[#0071E3]"
             >
               Solutions
               <ChevronDown
@@ -116,28 +109,28 @@ export default function Navbar() {
 
           <a
             href="/stories/"
-            className="text-sm font-medium text-[#1D1D1F]/85 transition-colors hover:text-[#0071E3]"
+            className="whitespace-nowrap text-sm font-medium text-[#1D1D1F]/85 transition-colors hover:text-[#0071E3]"
           >
             Client Stories
           </a>
 
           <a
+            href="/guides/"
+            className="whitespace-nowrap text-sm font-medium text-[#1D1D1F]/85 transition-colors hover:text-[#0071E3]"
+          >
+            Guides &amp; Tools
+          </a>
+
+          <a
             href="/about/"
-            className="text-sm font-medium text-[#1D1D1F]/85 transition-colors hover:text-[#0071E3]"
+            className="whitespace-nowrap text-sm font-medium text-[#1D1D1F]/85 transition-colors hover:text-[#0071E3]"
           >
             About Tishan
           </a>
 
-          <a
-            href="/guides/"
-            className="text-sm font-medium text-[#1D1D1F]/85 transition-colors hover:text-[#0071E3]"
-          >
-            Simple Guides
-          </a>
-
           <Link
             href="/#lets-talk"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#005BB5]"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#005BB5]"
           >
             Let&apos;s Talk
             <ArrowRight className="h-3.5 w-3.5" />
@@ -175,13 +168,13 @@ export default function Navbar() {
             aria-label="Mobile navigation"
             className="flex flex-col space-y-1"
           >
-            <Link
-              href="/#how-we-work"
+            <a
+              href="/"
               onClick={() => setMobileOpen(false)}
               className="rounded-xl px-3 py-2.5 text-base font-medium text-[#1D1D1F] hover:bg-[#FFFFFF]"
             >
-              How We Work
-            </Link>
+              Home
+            </a>
 
             <div>
               <button
@@ -197,7 +190,7 @@ export default function Navbar() {
                 />
               </button>
               {mobileSolutionsOpen && (
-                <div className="mt-1 ml-3 flex flex-col space-y-1 border-l-2 border-[#D2D2D7] pl-3">
+                <div className="ml-3 mt-1 flex flex-col space-y-1 border-l-2 border-[#D2D2D7] pl-3">
                   {SOLUTIONS_LIST.map((solution) => (
                     <a
                       key={solution.slug}
@@ -221,19 +214,19 @@ export default function Navbar() {
             </a>
 
             <a
+              href="/guides/"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-xl px-3 py-2.5 text-base font-medium text-[#1D1D1F] hover:bg-[#FFFFFF]"
+            >
+              Guides &amp; Tools
+            </a>
+
+            <a
               href="/about/"
               onClick={() => setMobileOpen(false)}
               className="rounded-xl px-3 py-2.5 text-base font-medium text-[#1D1D1F] hover:bg-[#FFFFFF]"
             >
               About Tishan
-            </a>
-
-            <a
-              href="/guides/"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3 py-2.5 text-base font-medium text-[#1D1D1F] hover:bg-[#FFFFFF]"
-            >
-              Simple Guides
             </a>
 
             <div className="pt-3">
@@ -242,7 +235,7 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-5 py-3 text-sm font-semibold text-white hover:bg-[#005BB5]"
               >
-                Start a Friendly Conversation
+                Start a Conversation
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

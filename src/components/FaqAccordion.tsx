@@ -20,9 +20,9 @@ export default function FaqAccordion({ faqs }: { faqs: SolutionFaq[] }) {
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none"
+              className="flex min-h-[44px] w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none"
             >
-              <span className="text-base font-semibold text-[#1D1D1F]">
+              <span className="text-base font-semibold leading-[1.5] text-[#1D1D1F]">
                 {faq.question}
               </span>
               <ChevronDown
@@ -32,7 +32,7 @@ export default function FaqAccordion({ faqs }: { faqs: SolutionFaq[] }) {
               />
             </button>
             {isOpen && (
-              <div className="border-t border-[#D2D2D7]/80 px-5 pb-4 pt-3 text-sm leading-relaxed text-[#6E6E73]">
+              <div className="border-t border-[#D2D2D7]/80 px-5 pb-5 pt-3.5 text-base leading-[1.625] text-[#6E6E73]">
                 {faq.answer}
               </div>
             )}

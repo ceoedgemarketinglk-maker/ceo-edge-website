@@ -3,40 +3,56 @@ export interface SolutionFaq {
   answer: string;
 }
 
-export interface SolutionAreaReviewed {
+export interface SolutionServiceCard {
   number: string;
-  area: string;
-  whatWeInvestigate: string;
-  typicalOutput: string;
+  title: string;
+  description: string;
+  outcomeLabel: "Your output" | "The aim";
+  outcomeText: string;
 }
 
 export interface SolutionPlanPhase {
   timeframe: string;
   title: string;
-  description: string;
+  action: string;
+  assessment: string;
 }
 
-export interface SolutionProofLink {
-  clientName: string;
+export interface SolutionProofExample {
+  heading: string;
+  clientOrTitle: string;
   summary: string;
-  href: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  annotations?: {
+    label: string;
+    detail: string;
+  }[];
+  visualBadge: string;
 }
 
-export interface SolutionGuideLink {
-  title: string;
-  description: string;
-  href: string;
-}
-
-export interface SolutionMeasure {
-  title: string;
-  description: string;
-}
-
-export interface SolutionEngagementStep {
-  step: string;
-  title: string;
-  description: string;
+export interface SolutionScopeBlock {
+  mode: "strategy" | "google" | "meta" | "linkedin";
+  eyebrow: string;
+  heading: string;
+  paragraphs: string[];
+  metaOptions?: {
+    title: string;
+    description: string;
+  }[];
+  twoColumn?: {
+    leftHeading: string;
+    leftPoints: string[];
+    rightHeading: string;
+    rightPoints: string[];
+  };
+  reviewFocus?: string;
+  howToStartSteps?: {
+    step: string;
+    title: string;
+    detail: string;
+  }[];
+  ownershipNote?: string;
 }
 
 export interface SolutionPageData {
@@ -48,988 +64,672 @@ export interface SolutionPageData {
   eyebrow: string;
   headline: string;
   intro: string;
-  primaryCtaLabel?: string;
-  whoItHelps: string[];
-  notReadyYet?: string[];
-  areasReviewedIntro?: string;
-  areasReviewed?: SolutionAreaReviewed[];
-  sessionOffer?: {
-    eyebrow: string;
-    title: string;
-    durationLabel: string;
-    intro: string;
-    deliverableHeading: string;
-    deliverablePoints: string[];
-    scopeNote: string;
-  };
-  samplePlan?: {
-    eyebrow: string;
-    heading: string;
-    disclaimer: string;
-    phases: SolutionPlanPhase[];
-  };
-  evidenceLinks?: SolutionProofLink[];
-  guideLinks?: SolutionGuideLink[];
-  commercialMeasuresIntro?: string;
-  commercialMeasures?: SolutionMeasure[];
-  engagementSteps?: SolutionEngagementStep[];
-  howWeDoIt: {
-    title: string;
-    description: string;
-  }[];
-  honestNote: string;
+  supportingLine?: string;
+  heroFootnote: string;
+  fitStatement: string;
+  heroVisualKind: "strategy" | "google" | "meta" | "linkedin";
+  heroVisualAlt: string;
+  heroVisualLabel: string;
+  cardsSectionEyebrow: string;
+  cardsSectionHeading: string;
+  cardsSectionIntro: string;
+  relationshipNote?: string;
+  serviceCards: SolutionServiceCard[];
+  planPhases?: SolutionPlanPhase[];
+  planDisclaimer?: string;
+  proofExample: SolutionProofExample;
+  scopeBlock: SolutionScopeBlock;
+  faqHeading: string;
   faqs: SolutionFaq[];
+  closingHeading: string;
+  closingBody: string;
 }
 
 export const SOLUTIONS_LIST: SolutionPageData[] = [
   {
     slug: "customer-journey-strategy",
     navLabel: "Marketing Strategy",
-    shortTagline: "Clarify your customer focus, message and 90-day priorities",
-    seoTitle: "Marketing Strategy & Customer Journey | CEO Edge Marketing",
+    shortTagline: "Paid strategy session and written 90-Day Priority Plan",
+    seoTitle: "Marketing Strategy & Customer Journey | CEO Edge",
     seoDescription:
-      "Understand your customers, clarify your offer and messaging, and agree what deserves attention first with a focused Marketing Strategy and Customer Journey review.",
+      "Clarify your customer focus, offer and enquiry journey through a paid strategy session and written 90-Day Priority Plan with CEO Edge.",
     eyebrow: "Marketing Strategy & Customer Journey",
     headline:
       "Understand your customers. Decide what to say. Know what to do next.",
     intro:
-      "When clicks, views, or enquiries are not turning into steady sales, the cause is not always the ad platform. Gaps in customer focus, offer clarity, website messaging, or quote follow up can quietly hold results back. Before committing more budget, we diagnose where your customer journey is stalling and agree what deserves attention first.",
-    primaryCtaLabel: "Request a Free 15-Minute Intro Chat",
-    whoItHelps: [
-      "Businesses getting clicks, reach, or enquiries that rarely convert into confirmed sales",
-      "Owners unsure whether to focus on Google, Meta, LinkedIn, or content first",
-      "Growing teams wanting one practical 90-day priority plan before scaling ad spend",
-    ],
-    notReadyYet: [
-      "You only want someone to post daily graphics or boost posts without reviewing your offer",
-      "You are not ready to review how incoming enquiries are currently quoted and followed up",
-      "You want an immediate ad launch before clarifying who your best customers are",
-    ],
-    areasReviewedIntro:
-      "Depending on what your business needs most right now, we examine the relevant areas below rather than forcing a rigid checklist:",
-    areasReviewed: [
+      "When enquiries are not turning into steady sales, it helps to understand where the customer journey is losing momentum. We review your customer focus, offer, messaging and enquiry process, then bring the relevant priorities together in a written 90-Day Priority Plan.",
+    heroFootnote:
+      "Paid strategy session. Written priorities. Optional implementation support.",
+    fitStatement:
+      "Useful when you are unsure which customers to prioritise, what your marketing should say, or whether your next investment should be advertising, content or website improvements.",
+    heroVisualKind: "strategy",
+    heroVisualAlt:
+      "Sample marketing strategy plan showing customer focus, journey gaps and priority actions.",
+    heroVisualLabel: "Sample output",
+    cardsSectionEyebrow: "What Your Strategy Review Covers",
+    cardsSectionHeading: "Six areas we use to understand your situation",
+    cardsSectionIntro:
+      "We use six areas to understand your situation. The depth of each area depends on the agreed scope and the information available. Your written plan brings the relevant findings together and identifies what deserves attention first.",
+    relationshipNote:
+      "These six areas guide the review. The 90-Day Priority Plan is the written output that turns the relevant findings into a manageable sequence of actions. The plan specifies what needs doing, who should do it and how progress will be reviewed.",
+    serviceCards: [
       {
         number: "01",
-        area: "Customer focus",
-        whatWeInvestigate:
-          "Which customer situations bring a genuine need, healthy margins, and manageable delivery effort.",
-        typicalOutput:
-          "A prioritised customer focus profile grounded in your available sales history.",
+        title: "Customer Focus",
+        description:
+          "Which customers have the strongest need, fit your capabilities and make commercial sense to serve? We use your available sales and enquiry evidence to prioritise the audience.",
+        outcomeLabel: "Your output",
+        outcomeText:
+          "A focused customer profile and the reasons for choosing it.",
       },
       {
         number: "02",
-        area: "Positioning and offer",
-        whatWeInvestigate:
-          "Why your ideal buyer should choose your business over cheaper or familiar alternatives.",
-        typicalOutput:
-          "Clear messaging adjustments and offer recommendations written in buyer language.",
+        title: "Positioning & Offer",
+        description:
+          "What does a buyer need to understand before choosing you? We review your offer, inclusions and reasons to choose your business against the alternatives buyers actually compare.",
+        outcomeLabel: "Your output",
+        outcomeText: "Priority offer and messaging recommendations.",
       },
       {
         number: "03",
-        area: "Customer journey",
-        whatWeInvestigate:
-          "What happens between discovering your business, visiting your page, asking for a price, and buying.",
-        typicalOutput:
-          "A practical journey gap review highlighting where buyer confidence drops off.",
+        title: "Customer Journey",
+        description:
+          "What happens between discovering your business, making an enquiry, receiving a quote and buying? We identify unanswered questions and points where progress slows.",
+        outcomeLabel: "Your output",
+        outcomeText:
+          "A practical review of the most important journey gaps.",
       },
       {
         number: "04",
-        area: "Content direction",
-        whatWeInvestigate:
-          "What customers need to understand before they feel ready to enquire or approve a quote.",
-        typicalOutput:
-          "Priority content themes and topic direction (ongoing writing, video production, and design are scoped separately).",
+        title: "Content Direction",
+        description:
+          "What should your customers understand before they feel ready to enquire? We connect common questions and objections with useful explanations and appropriate formats.",
+        outcomeLabel: "Your output",
+        outcomeText:
+          "Priority content themes, topics and example angles.",
       },
       {
         number: "05",
-        area: "Channel and budget decisions",
-        whatWeInvestigate:
-          "Where you can realistically reach your target buyers within your available budget and team capacity.",
-        typicalOutput:
-          "A sequenced action plan outlining which channel to test first and what must be ready beforehand.",
+        title: "Channels & Budget",
+        description:
+          "Where can you reach suitable customers within your budget and delivery capacity? We assess the role of Google, Meta, LinkedIn, content and existing referral sources.",
+        outcomeLabel: "Your output",
+        outcomeText:
+          "A prioritised channel recommendation and test boundaries.",
       },
       {
         number: "06",
-        area: "Measurement plan",
-        whatWeInvestigate:
-          "How you can judge whether marketing changes are improving enquiry quality and sales.",
-        typicalOutput:
-          "Proposed commercial indicators and a review routine (hands-on GA4 or GTM installation is scoped separately if needed).",
+        title: "Measurement",
+        description:
+          "How will you judge whether the changes are helping? We identify the enquiry and sales information you need and the practical limits of the data available.",
+        outcomeLabel: "Your output",
+        outcomeText: "A measurement checklist and review priorities.",
       },
     ],
-    sessionOffer: {
-      eyebrow: "Paid Starting Option",
-      title: "Customer Journey Strategy Session",
-      durationLabel: "60 to 75 minute working session + written plan",
-      intro:
-        "A paid, focused working session with Tishan to review your business, identify the most important marketing constraint, and agree what deserves attention first. Using the information available, we examine the relevant parts of your customer focus, offer, messaging, enquiry journey, and channel choices.",
-      deliverableHeading: "You receive a written 90-Day Priority Plan covering:",
-      deliverablePoints: [
-        "The main issues identified and the evidence behind them.",
-        "Recommended actions listed in priority order.",
-        "Responsibilities, dependencies, and any additional work required.",
-        "Proposed measures for reviewing progress against your starting baseline.",
+    planDisclaimer:
+      "Illustrative structure only. Your actual actions and timing depend on the review, available evidence and implementation capacity.",
+    planPhases: [
+      {
+        timeframe: "Days 1-30",
+        title: "Clarify and prioritise",
+        action:
+          "Confirm the priority customer group. Address the main gaps in offer clarity, enquiry information or quote follow-up.",
+        assessment:
+          "Are enquiries better matched? Does the next step make sense to buyers?",
+      },
+      {
+        timeframe: "Days 31-60",
+        title: "Implement and test",
+        action:
+          "Put the agreed changes into use. Where appropriate, run a focused channel test with an agreed budget and measurement approach.",
+        assessment:
+          "What is the enquiry quality, follow-up progression and acquisition cost?",
+      },
+      {
+        timeframe: "Days 61-90",
+        title: "Review and decide",
+        action:
+          "Compare the available results with the starting position. Decide what to continue, adjust or stop.",
+        assessment:
+          "Which actions deserve further time or spend, and what remains uncertain?",
+      },
+    ],
+    proofExample: {
+      heading: "Practical thinking, applied to real businesses",
+      clientOrTitle: "KeepUp Elevators & Senodha Foods",
+      summary:
+        "KeepUp Elevators aligned landing-page information and enquiry questions around the details needed for useful project conversations and quotations. Senodha Foods organised wholesale quotation information around quantities, serving economics and delivery terms to support buyer evaluation.",
+      ctaLabel: "View client stories",
+      ctaHref: "/stories/",
+      visualBadge: "Applied context",
+      annotations: [
+        {
+          label: "KeepUp Elevators",
+          detail:
+            "Aligned landing-page details and enquiry prompts around project context needed for quotations.",
+        },
+        {
+          label: "Senodha Foods",
+          detail:
+            "Structured wholesale quote details across quantities, serving economics and delivery terms.",
+        },
       ],
-      scopeNote:
-        "Preparation requirements and the delivery date for your written plan are agreed before booking. Detailed customer research, technical audits, tracking installation, creative production, and campaign management are scoped separately where required. You can implement the plan with your own team or discuss an ongoing partnership with CEO Edge.",
     },
-    samplePlan: {
-      eyebrow: "Inside the Written Plan",
-      heading: "How a 90-Day Priority Plan is structured",
-      disclaimer:
-        "Illustrative example: your actual priorities will depend on the diagnosis.",
-      phases: [
+    scopeBlock: {
+      mode: "strategy",
+      eyebrow: "The Session, Written Plan and Next Step",
+      heading: "A focused session. A written plan you can use.",
+      paragraphs: [
+        "The Customer Journey Strategy Session is a paid, 60 to 75-minute working session with Tishan. We review the information available, discuss the most important constraint and agree which actions deserve priority.",
+        "After the session, you receive a written 90-Day Priority Plan covering the main findings, recommended actions, responsibilities, dependencies and measures for reviewing progress. Preparation requirements, the fee and the plan delivery date are confirmed before booking.",
+      ],
+      howToStartSteps: [
         {
-          timeframe: "Days 1 to 30",
-          title: "Understand and prioritise",
-          description:
-            "Confirm the priority customer focus, review available enquiry evidence, and address the most important gaps in your offer, website, or reply flow.",
+          step: "01",
+          title: "Free 15-minute intro chat",
+          detail:
+            "Share what you sell, what you have tried and where progress is slowing.",
         },
         {
-          timeframe: "Days 31 to 60",
-          title: "Implement and test",
-          description:
-            "Roll out the agreed messaging or process improvements, or run a bounded channel test once the offer, destination, and measurement plan are ready.",
+          step: "02",
+          title: "Agree the paid scope",
+          detail:
+            "Confirm the fee, useful background information and written-plan delivery date.",
         },
         {
-          timeframe: "Days 61 to 90",
-          title: "Review and decide",
-          description:
-            "Assess enquiry quality, sales progression, and acquisition costs against your starting baseline. Continue, adjust, or stop based on the evidence.",
+          step: "03",
+          title: "Work through the session and plan",
+          detail:
+            "Use the recommendations with your team or discuss an ongoing partnership.",
         },
       ],
+      ownershipNote:
+        "You keep ownership of your written plan. Implementation can be handled in-house or scoped with CEO Edge. There is no obligation to purchase ongoing campaign management after the session.",
     },
-    evidenceLinks: [
-      {
-        clientName: "KeepUp Elevators",
-        summary:
-          "Paired Meta Ads and website landing pages with qualifying questions so early calls focus on educating homeowners and preparing accurate quotations.",
-        href: "/stories/#keepup-elevators",
-      },
-      {
-        clientName: "Senodha Foods",
-        summary:
-          "Structured wholesale quotation details around per serving economics, minimum quantities, and delivery terms to help hospitality buyers evaluate the offer clearly.",
-        href: "/stories/#senodha-foods",
-      },
-    ],
-    guideLinks: [
-      {
-        title: "Which customers should your marketing focus on?",
-        description:
-          "See how to evaluate customer fit using buying triggers, margins, and delivery effort.",
-        href: "/guides/which-customers-should-your-marketing-focus-on/",
-      },
-      {
-        title: "How to plan content around what customers need to know",
-        description:
-          "Connect everyday buyer questions directly to useful explanations and clear next steps.",
-        href: "/guides/how-to-plan-content-around-customer-questions/",
-      },
-    ],
-    commercialMeasuresIntro:
-      "Not every marketing or content activity can be attributed directly to a single sale. Instead, we agree on practical indicators to monitor against your starting baseline:",
-    commercialMeasures: [
-      {
-        title: "Enquiry relevance",
-        description:
-          "Whether a greater proportion of incoming enquiries match your target customer, service scope, and realistic budget.",
-      },
-      {
-        title: "Enquiry progression",
-        description:
-          "How consistently initial messages or form submissions move forward to consultations, quotations, or confirmed orders.",
-      },
-      {
-        title: "Disciplined spend decisions",
-        description:
-          "Clearer visibility into what to test, what to pause, and what operational gaps to fix before increasing marketing spend.",
-      },
-    ],
-    engagementSteps: [
-      {
-        step: "Step 01",
-        title: "Request a Free 15-Minute Intro Chat",
-        description:
-          "Share what you sell, what you have tried, and where enquiries seem to stall. We use a short conversation to check whether a strategy session is the right fit.",
-      },
-      {
-        step: "Step 02",
-        title: "Agree Scope & Prepare",
-        description:
-          "Before booking, we agree on what background information is helpful (such as recent enquiry examples or website links) and confirm the delivery date for your written plan.",
-      },
-      {
-        step: "Step 03",
-        title: "60 to 75 Minute Strategy Session & Written Plan",
-        description:
-          "We work through your priority bottlenecks directly with Tishan and deliver your written 90-Day Priority Plan.",
-      },
-      {
-        step: "Step 04",
-        title: "Execute In-House or Partner With CEO Edge",
-        description:
-          "Keep full ownership of your plan. Hand it to your internal team, or scope an Ongoing Growth Partnership if you want hands-on execution.",
-      },
-    ],
-    howWeDoIt: [
-      {
-        title: "1. Review Your Customer & Enquiry Reality",
-        description:
-          "We look closely at who already buys from you, what questions they ask before deciding, and where hesitant prospects drop off.",
-      },
-      {
-        title: "2. Sharpen Your Message & Offer",
-        description:
-          "We strip away confusing language so a buyer understands who the offer is for, what is included, and why your business fits their need.",
-      },
-      {
-        title: "3. Tighten Website & WhatsApp Follow Up",
-        description:
-          "We review your landing pages, lead forms, and reply structure so genuine prospects get clear, helpful answers.",
-      },
-      {
-        title: "4. Prioritise Channels & Next Steps",
-        description:
-          "You leave with a written 90-Day Priority Plan matched to your budget, team capacity, and commercial goals.",
-      },
-    ],
-    honestNote:
-      "When a website leaves key questions unanswered or quote follow up is inconsistent, increasing ad spend rarely solves the problem on its own. Clarifying the customer path first protects your budget.",
+    faqHeading: "Questions before you book",
     faqs: [
       {
-        question: "What information or involvement do you need from me?",
+        question: "What should I prepare?",
         answer:
-          "We keep preparation practical. Before our working session, we agree on a short list of useful inputs such as your website, recent enquiry or quote examples, and basic margin context, plus 60 to 75 minutes of your time for the session itself.",
+          "We agree a short list before booking. It may include your website, recent enquiries or quotations, your main offers and basic context on margins and delivery capacity. You also need 60 to 75 minutes for the working session.",
       },
       {
-        question: "Do I have to commit to a monthly retainer afterwards?",
+        question: "Does the plan include implementation?",
         answer:
-          "No. The Customer Journey Strategy Session is a standalone paid engagement. You receive full ownership of your written 90-Day Priority Plan and can implement it with your own team or discuss ongoing support only if you want it.",
+          "The session includes the agreed strategy work and written plan. Content production, website development, tracking installation and campaign management are scoped separately where required.",
       },
       {
-        question:
-          "Does content direction include writing posts, designing graphics, or shooting videos?",
+        question: "Do I need an ongoing retainer?",
         answer:
-          "No. During strategy we define the priority customer questions, themes, and formats that support buying decisions. Ongoing copywriting, video direction, creative production, and campaign management are scoped separately.",
+          "No. You can use the plan with your own team and decide separately whether you want ongoing support.",
       },
       {
-        question: "Who actually leads the strategy work?",
+        question: "Who leads the work?",
         answer:
-          "You work directly with Tishan Samaranayake from the initial intro chat through the working session and written priority plan, whether your business is in Sri Lanka or overseas.",
+          "You work directly with Tishan Samaranayake, who leads the review and explains the priorities in practical business terms.",
       },
     ],
+    closingHeading: "Know what deserves attention next.",
+    closingBody:
+      "Tell us what you sell and where customers seem to lose momentum. Start with a free 15-minute conversation with Tishan.",
   },
   {
     slug: "google-growth",
-    navLabel: "Google Ads & SEO",
-    shortTagline: "Show up when ready-to-buy customers actively search",
-    seoTitle: "Google Ads & SEO for Growing Businesses | CEO Edge Marketing",
+    navLabel: "Google Ads",
+    shortTagline: "Monthly Google Ads management; Search-led scope",
+    seoTitle: "Google Ads Management for Businesses | CEO Edge",
     seoDescription:
-      "Reach buyers actively searching on Google with structured Google Search Ads and practical website SEO, with clear scope, tracking, and honest expectations.",
-    eyebrow: "Google Ads & SEO",
-    headline:
-      "Show up at the exact moment someone is actively looking for what you sell.",
+      "Monthly Google Ads management covering research, campaign setup, ad copy, tracking and optimisation. Discuss a scope built around your business.",
+    eyebrow: "Google Ads Management",
+    headline: "Reach customers searching for what you offer.",
     intro:
-      "Someone typing a specific product or service into Google already has an immediate need. Paid Google Search Ads and organic SEO solve two different sides of that opportunity: Search Ads let you test demand and capture enquiries quickly, while SEO builds lasting visibility over time. We scope each clearly so you know what you are paying for and how results will be judged.",
-    primaryCtaLabel: "Request a Free 15-Minute Intro Chat",
-    whoItHelps: [
-      "Service businesses, clinics, e-commerce stores, and B2B suppliers people actively search for",
-      "Owners seeing competitors appear ahead of them on Google Search and Google Maps",
-      "Businesses with a clear offer and working website that want high intent calls, enquiries, or online orders",
-    ],
-    notReadyYet: [
-      "Your product is brand new and almost nobody searches for it by name yet",
-      "Your website is slow, broken on mobile, or lacks clear contact and pricing context",
-      "Your margin per sale cannot support current local click costs in a crowded category",
-    ],
-    areasReviewedIntro:
-      "Paid Search and SEO require different work, timelines, and budgets. Depending on your goals, we scope the relevant components below:",
-    areasReviewed: [
+      "We build and manage Google Ads campaigns around your services, target locations and the enquiries or sales that matter to your business. From keyword research and ad copy to conversion tracking and ongoing optimisation, we manage the agreed work through a clear monthly scope.",
+    heroFootnote:
+      "Monthly campaign management. Advertising spend paid separately to Google.",
+    fitStatement:
+      "For businesses whose customers search online for the products or services they offer, and teams that need an accountable partner to manage their Google advertising.",
+    heroVisualKind: "google",
+    heroVisualAlt:
+      "Example Google Search ad and landing page used to explain campaign management.",
+    heroVisualLabel: "Illustrative campaign example",
+    cardsSectionEyebrow: "What We Manage for Your Google Ads",
+    cardsSectionHeading: "Six areas of Google Ads management",
+    cardsSectionIntro:
+      "Your scope is agreed around your business goals, account condition and available budget. We can start with a new account or take over existing campaigns after reviewing the setup.",
+    relationshipNote:
+      "Google Search is the starting scope described here. Shopping, Performance Max, Display or YouTube campaigns can be discussed where they suit your business and are included in the proposal. SEO and Google Business Profile management are separate services.",
+    serviceCards: [
       {
         number: "01",
-        area: "Google Search Ads (Paid)",
-        whatWeInvestigate:
-          "Real buyer search terms, local competition, expected click costs, and negative keywords needed to block wasted spend.",
-        typicalOutput:
-          "Structured Search campaigns built around commercial buying intent rather than broad curiosity clicks.",
+        title: "Search & Account Research",
+        description:
+          "We review what people search for, which services or products you want to promote, target locations and any existing account history. We check whether the available demand and likely costs support a sensible campaign.",
+        outcomeLabel: "The aim",
+        outcomeText: "Focus the budget on relevant buying situations.",
       },
       {
         number: "02",
-        area: "Landing page readiness",
-        whatWeInvestigate:
-          "Whether the page visitors land on answers immediate questions about scope, trust, delivery, and next steps.",
-        typicalOutput:
-          "Specific landing page copy and layout recommendations before sending paid traffic (full website builds are scoped separately).",
+        title: "Campaign Setup & Ad Copy",
+        description:
+          "We structure campaigns around the agreed priorities, write relevant search ads and prepare suitable ad assets. We align the ad message with the offer and destination page so customers understand the next step.",
+        outcomeLabel: "The aim",
+        outcomeText: "Make the offer clear from search to enquiry.",
       },
       {
         number: "03",
-        area: "Conversion tracking (GA4 & GTM)",
-        whatWeInvestigate:
-          "Whether phone clicks, form submissions, WhatsApp taps, or e-commerce purchases are currently recorded accurately.",
-        typicalOutput:
-          "Verified tracking setup via Google Tag Manager and GA4 so campaign decisions rely on real actions, not guesses.",
+        title: "Conversion Tracking",
+        description:
+          "We set up or review measurement for the agreed actions, such as submitted forms, tracked calls or purchases. We distinguish those outcomes from clicks on a phone number or WhatsApp link.",
+        outcomeLabel: "The aim",
+        outcomeText: "Make campaign decisions using meaningful actions.",
       },
       {
         number: "04",
-        area: "Website SEO foundations (Organic)",
-        whatWeInvestigate:
-          "Page titles, meta descriptions, heading structure, indexing health in Search Console, and service page clarity.",
-        typicalOutput:
-          "Practical on-page SEO fixes and priority page updates designed to strengthen organic visibility over 3 to 6+ months.",
+        title: "Landing-Page Alignment",
+        description:
+          "We review whether the page answers essential questions about your offer, coverage, credibility and next step. We identify priority changes that could help relevant visitors enquire or buy. Website builds and substantial development are separately scoped.",
+        outcomeLabel: "The aim",
+        outcomeText: "Support clearer conversion after the click.",
       },
       {
         number: "05",
-        area: "Google Business Profile (Local SEO)",
-        whatWeInvestigate:
-          "How your business appears on Google Maps for local searches, including categories, service details, and review consistency.",
-        typicalOutput:
-          "Cleaned up profile positioning and a practical review routine for local clinics, showrooms, and service teams.",
+        title: "Ongoing Optimisation",
+        description:
+          "We review available search terms, exclusions, ads, locations, bidding and spending. We test changes where the evidence supports them and protect campaigns that are already contributing useful results.",
+        outcomeLabel: "The aim",
+        outcomeText: "Improve relevance and control avoidable spend.",
       },
       {
         number: "06",
-        area: "Ongoing search term & spend control",
-        whatWeInvestigate:
-          "Which exact queries triggered your ads each week and which ones actually turned into qualified enquiries or orders.",
-        typicalOutput:
-          "Regular negative keyword pruning, bid adjustments, and plain-English monthly reporting.",
+        title: "Monthly Reporting & Direction",
+        description:
+          "We explain spending, measured outcomes, changes made and the next priorities. With your team's feedback, we assess enquiry quality and sales progression alongside platform reporting.",
+        outcomeLabel: "The aim",
+        outcomeText:
+          "Connect advertising decisions with commercial outcomes.",
       },
     ],
-    sessionOffer: {
-      eyebrow: "Clear Scope Separation",
-      title: "Google Ads vs. SEO: How Delivery Works",
-      durationLabel: "Scoped individually or combined",
-      intro:
-        "You do not have to buy both paid ads and SEO together. Many businesses start with a focused Google Search Ads test to validate buyer demand while fixing foundational website SEO issues in parallel.",
-      deliverableHeading: "What is kept clearly separated in every proposal:",
-      deliverablePoints: [
-        "Your Google Ads media budget is paid directly to Google from your own ad account, separate from management fees.",
-        "Google Search Ads typically generate measurable traffic within days, allowing faster feedback on offer and conversion.",
-        "Website SEO focuses on technical health, page structure, and helpful content, compounding steadily over 3 to 6+ months.",
-        "Full website redesigns, custom development, or large content writing retainers are quoted separately if needed.",
-      ],
-      scopeNote:
-        "Before launching paid ads, we review realistic search volume and click costs for your industry so you can confirm the budget makes commercial sense.",
-    },
-    samplePlan: {
-      eyebrow: "Illustrative Rollout",
-      heading: "How a 90-day Google Ads & SEO engagement typically progresses",
-      disclaimer:
-        "Illustrative example: your actual priorities will depend on the diagnosis.",
-      phases: [
+    proofExample: {
+      heading: "From search to a useful next step",
+      clientOrTitle: "SupplementShop",
+      summary:
+        "Structured Google Search campaigns, conversion tracking and product information around relevant buyer searches. The work connected the advertising setup with the destination customers reached after clicking.",
+      ctaLabel: "View the SupplementShop story",
+      ctaHref: "/stories/#supplementshop",
+      visualBadge: "Search to page alignment",
+      annotations: [
         {
-          timeframe: "Days 1 to 30",
-          title: "Audit, tracking & foundations",
-          description:
-            "Check search demand, configure GA4 and Google Tag Manager conversion tracking, tighten landing page clarity, and resolve priority Search Console or SEO blockers.",
+          label: "Search intent",
+          detail:
+            "Targeted product and category queries matched with clear commercial pages.",
         },
         {
-          timeframe: "Days 31 to 60",
-          title: "Controlled launch & refinement",
-          description:
-            "Run bounded Google Search campaigns targeting commercial queries, prune irrelevant search terms weekly, and strengthen core service or product pages for organic search.",
-        },
-        {
-          timeframe: "Days 61 to 90",
-          title: "Review against baseline & decide",
-          description:
-            "Compare enquiry quality, cost per qualified lead or order, and organic impressions against your starting baseline. Scale what proves profitable and cut what does not.",
+          label: "Destination clarity",
+          detail:
+            "Connected ad clicks to relevant product details and tracked conversion actions.",
         },
       ],
     },
-    evidenceLinks: [
-      {
-        clientName: "SupplementShop",
-        summary:
-          "Built structured Google Search Ads, Google Tag Manager conversion tracking, and product SEO metadata to capture buyers actively searching for specific supplements.",
-        href: "/stories/#supplementshop",
+    scopeBlock: {
+      mode: "google",
+      eyebrow: "Monthly Scope and Fees",
+      heading: "Monthly management, with clear costs",
+      paragraphs: [
+        "Your monthly management fee is based on the work required: campaign scope, target markets, account complexity, measurement needs and reporting. Any initial setup, additional technical work or landing-page production is identified separately in your proposal.",
+        "Your advertising budget is separate from our service fees and is paid directly to Google through your business's advertising account. We agree the budget and scope before launch. You retain ownership of your account and access to its campaign history.",
+        "We monitor and refine the campaigns during the engagement and review performance and priorities each month. Existing campaigns can continue across reporting periods; the monthly review guides what happens next.",
+      ],
+      twoColumn: {
+        leftHeading: "CEO Edge handles",
+        leftPoints: [
+          "Agreed research, setup, ad copy, tracking work, optimisation and reporting.",
+          "Recommendations based on campaign evidence and available sales feedback.",
+        ],
+        rightHeading: "Your team contributes",
+        rightPoints: [
+          "Accurate offer and service information, suitable account access and timely approvals.",
+          "Prompt enquiry responses, quotations and feedback on lead quality and won sales.",
+        ],
       },
-      {
-        clientName: "KeepUp Elevators",
-        summary:
-          "Aligned landing page information and enquiry forms so high intent visitors could submit project details for accurate quotations.",
-        href: "/stories/#keepup-elevators",
-      },
-    ],
-    guideLinks: [
-      {
-        title: "Google, Meta or LinkedIn: where should you start?",
-        description:
-          "Compare search intent, click costs, and margins before committing to Google Ads.",
-        href: "/guides/google-vs-meta-vs-linkedin/",
-      },
-      {
-        title: "Why do customers stop replying after an enquiry?",
-        description:
-          "Check your landing page and quote reply process so search clicks are not wasted.",
-        href: "/guides/why-website-and-whatsapp-inquiries-stop-replying/",
-      },
-    ],
-    commercialMeasuresIntro:
-      "We judge Google Ads and SEO separately against your starting baseline rather than hiding behind raw impressions or generic click counts:",
-    commercialMeasures: [
-      {
-        title: "Search query relevance",
-        description:
-          "Whether your ads and organic pages show up for genuine buying terms instead of job seekers, researchers, or unrelated searches.",
-      },
-      {
-        title: "Tracked enquiries or orders",
-        description:
-          "Verified form submissions, calls, WhatsApp actions, or purchases measured alongside your team's feedback on enquiry quality.",
-      },
-      {
-        title: "Cost and organic trend",
-        description:
-          "Cost per relevant enquiry on paid search, paired with steady growth in non-branded organic clicks in Google Search Console.",
-      },
-    ],
-    engagementSteps: [
-      {
-        step: "Step 01",
-        title: "Request a Free 15-Minute Intro Chat",
-        description:
-          "Tell me what you sell, your service areas, and whether you have run Google Ads or SEO before.",
-      },
-      {
-        step: "Step 02",
-        title: "Search Demand & Account Check",
-        description:
-          "We review your website, existing Google Ads or Search Console data, and realistic keyword demand before recommending a scope.",
-      },
-      {
-        step: "Step 03",
-        title: "Agree Scope & Tracking Setup",
-        description:
-          "Confirm whether you are starting with Google Ads, SEO, or both, plus clear budget limits and conversion tracking setup.",
-      },
-      {
-        step: "Step 04",
-        title: "Ongoing Management & Review",
-        description:
-          "Weekly search term hygiene, structured testing, and transparent monthly reviews tied to real business enquiries.",
-      },
-    ],
-    howWeDoIt: [
-      {
-        title: "1. Focus on Commercial Buying Searches",
-        description:
-          "Instead of paying for broad, casual searches, we structure campaigns around the exact terms real buyers type when they are ready to compare and enquire.",
-      },
-      {
-        title: "2. Write Clear, Relevant Ad Copy",
-        description:
-          "We write straightforward wording that matches what the searcher needs and explains why your business is worth contacting.",
-      },
-      {
-        title: "3. Connect Clicks to a Helpful Page",
-        description:
-          "We review the page visitors land on so it answers immediate buying questions and makes calling, messaging, or submitting a form straightforward.",
-      },
-      {
-        title: "4. Build Long-Term Search Visibility (SEO)",
-        description:
-          "Alongside paid search campaigns, we strengthen your Google Business Profile and website structure so more customers find you organically over time.",
-      },
-    ],
-    honestNote:
-      "Google Search works best when people already know what to type to find your product or service. If buyers do not search for your offer yet, we will say so directly and evaluate discovery channels like Meta or LinkedIn instead.",
+      reviewFocus:
+        "Relevant enquiries or purchases, cost per qualified enquiry or customer where measurable, and the relationship between spend and sales value. Clicks and search visibility help diagnose performance; your business outcomes guide the decisions.",
+    },
+    faqHeading: "Common questions about Google Ads management",
     faqs: [
       {
-        question: "How quickly can Google Ads and SEO bring enquiries?",
+        question: "Can you manage our existing Google Ads account?",
         answer:
-          "Paid Google Search campaigns can start bringing relevant visitors within days of going live, whereas organic website ranking (SEO) typically builds steadily over three to six months or longer depending on competition.",
+          "Yes. We review your campaigns, available history and measurement before recommending what to retain, improve or rebuild. The takeover scope is agreed before changes are made.",
       },
       {
-        question: "Do I pay Google directly or through CEO Edge?",
+        question: "How much should we spend on advertising?",
         answer:
-          "You always own your Google Ads account and pay Google directly from your billing method. Management fees are billed separately so you see every rupee or dollar spent with full transparency.",
+          "We assess search demand, likely click costs, conversion performance and what a customer is worth to your business. We then agree a budget you can afford to test. There is no single budget that suits every business.",
       },
       {
-        question: "Why did our previous Google Ads waste money?",
+        question: "Do you rebuild the landing page as part of management?",
         answer:
-          "Common causes include overly broad keywords that trigger unrelated searches, missing negative keyword lists, broken conversion tracking, or sending clicks to a slow homepage instead of a clear service page.",
+          "We review the destination and recommend priority improvements. Copy changes, new landing pages or development can be included where agreed; the proposal makes those costs clear.",
       },
       {
-        question: "Does SEO guarantee first place on Google?",
+        question: "Does this include SEO or Google Business Profile management?",
         answer:
-          "No ethical consultant can guarantee a number one ranking because Google controls its algorithm and competitors keep improving too. We focus on technical clarity, helpful pages, and local relevance that steadily strengthen organic visibility.",
+          "The core service on this page is paid Google Ads management. SEO and Google Business Profile support can be scoped separately where they fit your goals.",
+      },
+      {
+        question: "How quickly will we know whether the campaigns are working?",
+        answer:
+          "Timing depends on demand, budget, tracking and your sales cycle. We review early delivery and enquiry relevance, then use enough reliable outcome data to guide decisions. Sales results and profitability are assessed over the period relevant to your business.",
       },
     ],
+    closingHeading: "Need someone to run your Google Ads?",
+    closingBody:
+      "Speak directly with Tishan about your services, target locations and current campaigns. We will discuss the management and setup support your business needs.",
   },
   {
     slug: "meta-growth",
-    navLabel: "Facebook & Instagram Advertising",
-    shortTagline: "Structured Meta campaigns built for qualified enquiries",
-    seoTitle: "Facebook & Instagram Advertising | CEO Edge Marketing",
+    navLabel: "Facebook & Instagram Ads",
+    shortTagline: "Monthly Meta campaign management + agreed creative/video support",
+    seoTitle: "Facebook & Instagram Ads Management | CEO Edge",
     seoDescription:
-      "Move beyond random boosted posts on Facebook and Instagram with structured Meta Ads, clear creative direction, lead qualification, and honest enquiry tracking.",
+      "Monthly Facebook and Instagram campaign management with ad strategy, creative and video support scoped to your business. Speak with CEO Edge.",
     eyebrow: "Facebook & Instagram Advertising",
-    headline:
-      "Move beyond ad-hoc boosted posts to structured campaigns built for genuine buyers.",
+    headline: "Ad strategy, creative and campaign management, working together.",
     intro:
-      "Facebook and Instagram allow you to introduce your product or service to buyers before they ever think to search on Google. Yet running ads without clear creative angles, proper Meta Ads Manager structure, and upfront lead qualification often fills your inbox with price shoppers. We build structured Meta campaigns focused on attracting relevant enquiries and sales.",
-    primaryCtaLabel: "Request a Free 15-Minute Intro Chat",
-    whoItHelps: [
-      "Consumer brands, food products, home improvement, education, and local service businesses",
-      "Owners stuck receiving 'price?' comments and inbox chats that go silent after the first reply",
-      "Businesses introducing an offer that buyers need to see and trust visually before enquiring",
-    ],
-    notReadyYet: [
-      "Nobody on your team can reply reliably to incoming WhatsApp messages, lead forms, or calls",
-      "Your offer, pricing range, or delivery coverage is still unclear to first-time buyers",
-      "You expect paid ads alone to fix a weak product presentation without testing new creative angles",
-    ],
-    areasReviewedIntro:
-      "Effective Facebook and Instagram advertising depends on four connected pieces working together: creative, campaign structure, qualification, and follow up.",
-    areasReviewed: [
+      "We plan and manage Facebook and Instagram campaigns around your offer, your audience and the enquiries or sales you want to generate. Need help with the ads themselves? We can also develop the copy, designs and video content through an agreed monthly scope.",
+    heroFootnote:
+      "Monthly campaign management. Creative and video support scoped to your needs.",
+    fitStatement:
+      "For businesses that need to show customers what they offer, explain its value and turn attention into relevant enquiries or purchases through Facebook and Instagram.",
+    heroVisualKind: "meta",
+    heroVisualAlt:
+      "Example image and video ad creatives for Facebook and Instagram campaigns.",
+    heroVisualLabel: "Illustrative creative preview",
+    cardsSectionEyebrow: "What We Manage for Your Meta Campaigns",
+    cardsSectionHeading: "Six areas of Facebook and Instagram delivery",
+    cardsSectionIntro:
+      "We bring the campaign plan, creative and ongoing management together. The mix of services is agreed according to the support your business needs.",
+    relationshipNote:
+      "Your proposal specifies the campaigns, creative quantities, video deliverables, revisions, approvals and reporting included. Organic posting, community management and live customer replies are included only where expressly agreed.",
+    serviceCards: [
       {
         number: "01",
-        area: "Offer & audience positioning",
-        whatWeInvestigate:
-          "Which buyer problem, product strength, or everyday use case makes someone stop scrolling and pay attention.",
-        typicalOutput:
-          "Clear campaign angles tailored to distinct buyer situations rather than one generic promotional post.",
+        title: "Campaign Strategy & Offer",
+        description:
+          "We define the campaign objective, priority audience and offer, then develop messages around the customer situations that matter. We agree whether the next step should be an enquiry, conversation, booking or purchase.",
+        outcomeLabel: "The aim",
+        outcomeText: "Give each campaign a clear commercial job.",
       },
       {
         number: "02",
-        area: "Creative direction & briefs",
-        whatWeInvestigate:
-          "What visuals, short phone videos, or product demonstrations will prove quality and answer early doubts.",
-        typicalOutput:
-          "Practical ad copy and creative briefs (full graphic production or video editing can be scoped separately if required).",
+        title: "Ad Copy & Graphic Design",
+        description:
+          "We develop the agreed ad messages and visual assets, including image ads and placement variations where required. The creative explains the offer, addresses relevant questions and gives customers a clear next step. Use existing materials or scope new campaign creative.",
+        outcomeLabel: "The aim",
+        outcomeText: "Present the offer clearly across placements.",
       },
       {
         number: "03",
-        area: "Meta Ads Manager setup",
-        whatWeInvestigate:
-          "Whether past promotions used engagement boosts instead of lead, sales, or qualified traffic objectives.",
-        typicalOutput:
-          "Structured Ads Manager campaigns with clean audience testing, Pixel or Conversions API checks, and budget controls.",
+        title: "Video Concepts & Creation",
+        description:
+          "We help turn useful demonstrations, explanations and genuine business expertise into video ads. Support can include concepts, scripts, recording guidance, editing and production arrangements, depending on the agreed brief. The production approach and deliverables are confirmed upfront.",
+        outcomeLabel: "The aim",
+        outcomeText: "Turn practical explanations into engaging video.",
       },
       {
         number: "04",
-        area: "Lead qualification & destination",
-        whatWeInvestigate:
-          "Whether clicks go to a confusing page or an unfiltered WhatsApp chat with zero buyer context.",
-        typicalOutput:
-          "Structured Meta lead forms, clearer landing page alignment, or guided WhatsApp opening prompts that filter casual browsers.",
+        title: "Setup, Tracking & Enquiry Flow",
+        description:
+          "We build or restructure campaigns in Meta Ads Manager, configure the agreed measurement and review the destination. That may be a website, instant form or messaging route, depending on the campaign.",
+        outcomeLabel: "The aim",
+        outcomeText: "Make the next step useful and measurable.",
       },
       {
         number: "05",
-        area: "Follow-up & reply coordination",
-        whatWeInvestigate:
-          "How quickly your team replies and whether quotes provide enough context for buyers to act.",
-        typicalOutput:
-          "Clear handover rules: your team owns timely human replies and sales closing, supported by agreed reply templates.",
+        title: "Ongoing Optimisation",
+        description:
+          "We monitor delivery and spending, review audience and creative performance, and test appropriate changes. Your team's feedback on enquiry quality helps guide what to continue, refresh or stop.",
+        outcomeLabel: "The aim",
+        outcomeText: "Put budget behind ads bringing useful enquiries or sales.",
       },
       {
         number: "06",
-        area: "Enquiry quality review",
-        whatWeInvestigate:
-          "Which ad creatives bring genuine customers versus cheap clicks that never convert.",
-        typicalOutput:
-          "Regular creative refreshes and budget shifts guided by your team's real feedback on closed sales.",
+        title: "Monthly Reporting & Priorities",
+        description:
+          "We explain results, changes and next steps in business language. For enquiry campaigns, we review lead quality and sales progression; for online sales, we assess purchases and value where tracking supports it.",
+        outcomeLabel: "The aim",
+        outcomeText:
+          "Judge progress using the outcome the campaign was built for.",
       },
     ],
-    sessionOffer: {
-      eyebrow: "Roles & Responsibilities",
-      title: "What CEO Edge Manages vs. What Your Team Contributes",
-      durationLabel: "Ongoing campaign management",
-      intro:
-        "Meta campaigns perform best when marketing setup and sales follow up stay closely connected. Before launching, we make responsibilities clear on both sides.",
-      deliverableHeading: "Clear division of responsibilities:",
-      deliverablePoints: [
-        "CEO Edge handles campaign strategy, Meta Ads Manager setup, ad copy, creative direction, weekly optimisation, and reporting.",
-        "Your ad spend is paid directly to Meta from your own Business Manager account, separate from management fees.",
-        "Your team provides authentic product photos, short raw videos, or service context and handles live WhatsApp, phone, or inbox replies.",
-        "Where ongoing graphic design or video production is needed, we scope that explicitly alongside campaign management.",
-      ],
-      scopeNote:
-        "We start with a bounded test budget suited to your product margins so you can evaluate enquiry quality before scaling spend.",
-    },
-    samplePlan: {
-      eyebrow: "Illustrative Rollout",
-      heading: "How a 90-day Facebook & Instagram campaign typically progresses",
-      disclaimer:
-        "Illustrative example: your actual priorities will depend on the diagnosis.",
-      phases: [
+    proofExample: {
+      heading: "Creative with a clear next step",
+      clientOrTitle: "KeepUp Elevators",
+      summary:
+        "Paired Meta advertising with landing-page information and project questions to give early conversations useful context for an elevator enquiry.",
+      ctaLabel: "View the KeepUp Elevators story",
+      ctaHref: "/stories/#keepup-elevators",
+      visualBadge: "Illustrative campaign example",
+      annotations: [
         {
-          timeframe: "Days 1 to 30",
-          title: "Offer, creative & tracking readiness",
-          description:
-            "Confirm buyer angles, prepare initial ad creatives and copy, verify Meta Pixel or lead form qualification questions, and align your WhatsApp or sales reply flow.",
+          label: "Audience & message",
+          detail:
+            "Speaks to homeowners evaluating practical lift suitability and project planning.",
         },
         {
-          timeframe: "Days 31 to 60",
-          title: "Structured testing & filtering",
-          description:
-            "Launch structured Ads Manager tests across distinct creative hooks, track which angles attract suitable buyers, and pause ads pulling off-target enquiries.",
-        },
-        {
-          timeframe: "Days 61 to 90",
-          title: "Refine creatives & scale carefully",
-          description:
-            "Refresh winning angles to prevent ad fatigue, review lead-to-sale progression against your baseline, and expand budget only where unit economics hold.",
+          label: "Next step",
+          detail:
+            "Connects ad interest to clear landing-page details and structured project questions.",
         },
       ],
     },
-    evidenceLinks: [
-      {
-        clientName: "Aparakka Products",
-        summary:
-          "Connected product storytelling and Meta campaigns to a smooth WhatsApp ordering flow for households seeking authentic homemade food products.",
-        href: "/stories/#aparakka-products",
-      },
-      {
-        clientName: "KeepUp Elevators",
-        summary:
-          "Paired Meta Ads with pre-qualifying lead form questions so early consultations started with clear building and project details.",
-        href: "/stories/#keepup-elevators",
-      },
-    ],
-    guideLinks: [
-      {
-        title: "Boosting Facebook posts but not getting sales?",
-        description:
-          "Check your promotion goal, offer clarity, and follow up before spending more on Meta.",
-        href: "/guides/why-boosting-facebook-posts-rarely-brings-sales/",
-      },
-      {
-        title: "How to plan content around what customers need to know",
-        description:
-          "Turn everyday buyer questions into ad creatives and posts that support real enquiries.",
-        href: "/guides/how-to-plan-content-around-customer-questions/",
-      },
-    ],
-    commercialMeasuresIntro:
-      "Likes and reach rarely pay the bills. We review Meta campaigns against practical commercial indicators compared to your starting baseline:",
-    commercialMeasures: [
-      {
-        title: "Qualified enquiry rate",
-        description:
-          "The share of incoming leads or WhatsApp messages that actually match your product, coverage area, and realistic price range.",
-      },
-      {
-        title: "Cost per relevant enquiry or order",
-        description:
-          "What you spend to generate a genuine sales conversation or tracked website purchase, judged against your gross margin.",
-      },
-      {
-        title: "Creative learning",
-        description:
-          "Clear evidence of which customer problems, proof points, and formats consistently earn buyer trust.",
-      },
-    ],
-    engagementSteps: [
-      {
-        step: "Step 01",
-        title: "Request a Free 15-Minute Intro Chat",
-        description:
-          "Share what you sell, what you have boosted or advertised previously, and how customers currently enquire.",
-      },
-      {
-        step: "Step 02",
-        title: "Account & Enquiry Review",
-        description:
-          "We inspect your Meta Business Manager setup, past ad angles, and current WhatsApp or website flow to spot leaks early.",
-      },
-      {
-        step: "Step 03",
-        title: "Agree Scope, Creative Plan & Test Budget",
-        description:
-          "Confirm deliverables, creative responsibilities, and a sensible initial test budget before any ads go live.",
-      },
-      {
-        step: "Step 04",
-        title: "Launch, Optimise & Review With Sales Feedback",
-        description:
-          "Manage campaigns weekly and pair platform data with your team's real sales outcomes to guide next steps.",
-      },
-    ],
-    howWeDoIt: [
-      {
-        title: "1. Shape Creative That Earns Attention",
-        description:
-          "We help define practical visuals, short videos, and customer stories that speak directly to a buyer problem and prove genuine quality.",
-      },
-      {
-        title: "2. Run Structured Campaigns in Ads Manager",
-        description:
-          "We configure campaigns around defined lead, website, or sales objectives with clean testing rather than relying on broad engagement boosts.",
-      },
-      {
-        title: "3. Pre-Qualify Before the Inbox",
-        description:
-          "Clear expectations, helpful scope context, and structured lead questions help filter out casual browsers and bring better conversations into your WhatsApp or sales pipeline.",
-      },
-      {
-        title: "4. Follow Up With Interested Visitors",
-        description:
-          "Buyers often need several touchpoints before deciding. We show relevant proof and clear reminders to people who have already engaged with your business.",
-      },
-    ],
-    honestNote:
-      "Meta advertising cannot fix an unclear offer or slow inbox replies on its own. Strong creative clarity and a reliable follow up process matter just as much as the campaign setup.",
+    scopeBlock: {
+      mode: "meta",
+      eyebrow: "Monthly Scope and Fees",
+      heading: "Choose the support your campaigns need",
+      paragraphs: [
+        "Your monthly fee reflects the work required, including campaign scope, creative production, video needs and reporting. Any initial setup or additional production costs are identified separately in your proposal.",
+        "Advertising spend is separate from our fees and is paid directly to Meta through your business's ad account. You retain ownership of your accounts and campaign history. We agree the scope, budget and approval process before launch.",
+        "We monitor and refine campaigns during the engagement, with a monthly review of results and next priorities. Creative is refreshed when the evidence and agreed production scope call for it.",
+      ],
+      metaOptions: [
+        {
+          title: "Campaign management",
+          description:
+            "For businesses with suitable existing creative. We manage the agreed strategy, setup, campaign delivery, optimisation and reporting.",
+        },
+        {
+          title: "Management + creative support",
+          description:
+            "For businesses that also need ad copy, design or video help. We agree the production work alongside campaign management.",
+        },
+      ],
+      ownershipNote:
+        "Your team provides accurate offer details, business knowledge, approvals and access to any existing materials you want us to use. Your team handles customer replies, quotations and sales, and tells us which enquiries are suitable. Any filming access or on-camera input is agreed as part of the production brief.",
+    },
+    faqHeading: "Questions about Meta campaigns, creative and costs",
     faqs: [
       {
-        question: "Who replies to WhatsApp messages and lead forms from the ads?",
+        question: "Can you create the images and videos?",
         answer:
-          "Your team handles live customer replies, quotes, and order closing because you know your stock, pricing, and delivery schedules best. We help structure the opening questions and reply flow so your team receives cleaner enquiries.",
+          "Yes. Copywriting, design and video support can be included in your scope. We agree the assets, production approach, quantities and revisions before starting. Existing business materials can also be used where suitable.",
       },
       {
-        question: "Do we need expensive studio video shoots for Meta Ads?",
+        question: "Can you take over our current campaigns?",
         answer:
-          "Not necessarily. Clear, well-lit phone videos, authentic product demonstrations, and real customer proof often earn more trust than overly polished studio ads.",
+          "Yes. We review the account, tracking, creative and available results before recommending what to retain or change. We agree the takeover scope and access arrangements first.",
       },
       {
-        question: "When should we use Ads Manager instead of the Boost button?",
+        question: "Who responds to leads and messages?",
         answer:
-          "Boosting can serve simple visibility goals for an existing audience, but Meta Ads Manager is far better suited when you need structured lead forms, conversion tracking, multiple creative tests, and tighter control over enquiry quality.",
+          "Your team handles live enquiries, quotations and sales conversations. We can help structure the handover and opening questions, and use your feedback to improve campaign relevance.",
       },
       {
-        question: "How much should a business budget to test Meta properly?",
+        question: "Are ad spend and creative costs included in one fee?",
         answer:
-          "Starting test budgets depend on your product margin, sales cycle, and target location. We agree on a bounded test budget first and review enquiry quality before scaling.",
+          "The proposal separates our service fees from the advertising budget paid to Meta. It also explains the creative and video production included and any additional setup or production charges.",
+      },
+      {
+        question: "How will we judge campaign performance?",
+        answer:
+          "We agree the outcome before launch. For lead generation, we review suitable enquiries and their progression; for online sales, we review purchases and value where measurement allows. Reach, clicks and video engagement help explain performance, while commercial outcomes guide decisions.",
       },
     ],
+    closingHeading: "Need help with your campaigns and creative?",
+    closingBody:
+      "Speak directly with Tishan about your offer, current advertising and the support you need. We will discuss a monthly scope for management, creative or both.",
   },
   {
     slug: "linkedin-b2b",
-    navLabel: "LinkedIn & B2B Marketing",
-    shortTagline: "Build credibility and reach corporate decision makers",
-    seoTitle: "LinkedIn & B2B Marketing | CEO Edge Marketing",
+    navLabel: "LinkedIn Ads",
+    shortTagline:
+      "Monthly LinkedIn campaign management + agreed creative/video support",
+    seoTitle: "LinkedIn Ads Management & Creative Support | CEO Edge",
     seoDescription:
-      "Build corporate credibility and reach B2B decision makers on LinkedIn through profile positioning, founder content, respectful outreach, and selective paid ads.",
-    eyebrow: "LinkedIn & B2B Marketing",
-    headline:
-      "Build authority with corporate buyers and overseas clients without pushy sales pitches.",
+      "Monthly LinkedIn Ads management for B2B businesses. Campaign strategy, audience targeting, creative, video support and optimisation scoped to your needs.",
+    eyebrow: "LinkedIn Ads Management",
+    headline: "LinkedIn campaigns built around the businesses you want to win.",
     intro:
-      "In B2B services, consulting, manufacturing, and export, buyers rarely purchase on impulse. They check your founder's background, evaluate your company's credibility, and involve colleagues before approving a new supplier. LinkedIn works best when profile positioning, founder insights, respectful outreach, and paid ads are treated as distinct tools rather than one noisy sales blast.",
-    primaryCtaLabel: "Request a Free 15-Minute Intro Chat",
-    whoItHelps: [
-      "Consultancies, B2B suppliers, exporters, tech firms, and professional service businesses",
-      "Sri Lankan companies building commercial relationships with overseas clients and partners",
-      "Founders who want credible business conversations rather than ignored cold pitches",
-    ],
-    notReadyYet: [
-      "You sell low-margin consumer items better suited to Meta or Google Search",
-      "No founder or senior leader is willing to lend brief input or handle live discovery calls",
-      "You want automated mass spam messages sent to thousands of random LinkedIn profiles",
-    ],
-    areasReviewedIntro:
-      "LinkedIn has four distinct levers. We clarify which ones fit your contract value and sales cycle before starting:",
-    areasReviewed: [
+      "We plan, create and manage LinkedIn advertising for businesses selling to other businesses. From audience selection and campaign setup to ad creative, video support and ongoing optimisation, we bring the work together through an agreed monthly scope.",
+    supportingLine:
+      "Whether the next step is an enquiry, consultation or product demonstration, we shape the campaign around your offer, your buyers and how your sales process works.",
+    heroFootnote:
+      "Monthly campaign management. Creative support matched to your offer and audience.",
+    fitStatement:
+      "For B2B businesses reaching specific industries, company sizes and buying roles where clear positioning, credible assets and structured follow-up support commercial conversations.",
+    heroVisualKind: "linkedin",
+    heroVisualAlt:
+      "Example LinkedIn ad with a business enquiry form, illustrating campaign and creative management.",
+    heroVisualLabel: "Illustrative campaign example",
+    cardsSectionEyebrow: "What We Manage for Your LinkedIn Campaigns",
+    cardsSectionHeading: "Six areas of LinkedIn campaign delivery",
+    cardsSectionIntro:
+      "We agree the support your business needs before starting. The scope can include campaign strategy, setup, creative development, video support and ongoing management.",
+    relationshipNote:
+      "Campaign quantities, markets, creative assets, video deliverables, revisions and reporting are confirmed in your proposal. Founder content, profile improvements, personal outreach and advanced CRM integrations can be discussed separately.",
+    serviceCards: [
       {
         number: "01",
-        area: "Founder & company profile positioning",
-        whatWeInvestigate:
-          "What a corporate buyer sees in the first ten seconds when they look up your founder or company page.",
-        typicalOutput:
-          "Sharp headline, About positioning, featured proof links, and consistent company page messaging.",
+        title: "Audience & Campaign Strategy",
+        description:
+          "We define the businesses and buying roles the campaigns should reach, the offer and the next action. Targeting can draw on location, industry, company size, job function and seniority.",
+        outcomeLabel: "The aim",
+        outcomeText: "Connect the campaign with relevant business buyers.",
       },
       {
         number: "02",
-        area: "Founder content & authority",
-        whatWeInvestigate:
-          "The operational lessons, client problems, and commercial insights that prove real expertise to your buyers.",
-        typicalOutput:
-          "A sustainable publishing plan and drafted posts based on brief monthly input from the founder or senior team.",
+        title: "Ad Copy, Design & Video",
+        description:
+          "We develop the agreed messages and assets, including image ads, documents and video. We can use your existing materials or scope new design, scripting, editing and production support.",
+        outcomeLabel: "The aim",
+        outcomeText: "Explain the offer in a credible, useful format.",
       },
       {
         number: "03",
-        area: "Target account & decision-maker mapping",
-        whatWeInvestigate:
-          "Which exact industries, company sizes, and job titles actually influence or approve your service.",
-        typicalOutput:
-          "A focused prospect list segmented by role and commercial relevance rather than broad guesswork.",
+        title: "Campaign Setup & Tracking",
+        description:
+          "We build or restructure campaigns in your LinkedIn advertising account, configure audiences and budgets, and set up or review tracking for the actions that matter to the business.",
+        outcomeLabel: "The aim",
+        outcomeText: "Create a usable foundation for delivery and measurement.",
       },
       {
         number: "04",
-        area: "Respectful personal outreach",
-        whatWeInvestigate:
-          "How to start relevant, human conversations without sounding like a copy-pasted sales script.",
-        typicalOutput:
-          "Tailored outreach messaging frameworks designed to open genuine discussions and discovery calls.",
+        title: "Lead Forms & Enquiry Experience",
+        description:
+          "We choose between LinkedIn Lead Gen Forms and your website according to the offer and information buyers need. We review qualification questions, next steps and the lead handover.",
+        outcomeLabel: "The aim",
+        outcomeText: "Make it easier to respond and follow up effectively.",
       },
       {
         number: "05",
-        area: "Selective LinkedIn Ads (When commercials fit)",
-        whatWeInvestigate:
-          "Whether your average contract value and sales cycle justify LinkedIn's higher cost per click.",
-        typicalOutput:
-          "Targeted sponsored content or lead campaigns only when unit economics support paid LinkedIn spend.",
+        title: "Ongoing Testing & Budget Control",
+        description:
+          "We monitor spending and campaign delivery, then test appropriate changes to audiences, messages, formats and offers. Budget decisions reflect the available evidence and enquiry quality.",
+        outcomeLabel: "The aim",
+        outcomeText: "Improve relevance while keeping spending accountable.",
       },
       {
         number: "06",
-        area: "Forwardable B2B sales assets",
-        whatWeInvestigate:
-          "What a champion inside a prospect's company needs to share with their director or finance team.",
-        typicalOutput:
-          "Clear case summaries, service one-pagers, or landing pages that support internal buyer approval.",
+        title: "Monthly Reporting & Sales Feedback",
+        description:
+          "We explain spending, outcomes, changes made and next priorities. Where your sales records allow, we connect enquiries with suitable conversations, opportunities and won business.",
+        outcomeLabel: "The aim",
+        outcomeText: "Assess contribution across the relevant sales cycle.",
       },
     ],
-    sessionOffer: {
-      eyebrow: "What You Deliver vs. What We Deliver",
-      title: "How a B2B LinkedIn Partnership Works",
-      durationLabel: "Positioning, content, outreach or selective ads",
-      intro:
-        "B2B buyers can spot generic agency ghostwriting immediately. Real LinkedIn authority combines our strategic structure with brief, genuine expertise from your leadership team.",
-      deliverableHeading: "Clear responsibilities on both sides:",
-      deliverablePoints: [
-        "CEO Edge handles profile positioning, content planning, post drafting, prospect targeting, outreach frameworks, and ad setup where scoped.",
-        "Your founder or senior leader contributes a short monthly voice note or call for real industry insights, approves posts, and conducts live sales meetings.",
-        "Paid LinkedIn Advertising is scoped separately and only recommended when contract value justifies higher B2B media costs.",
-        "Any paid ad spend is billed directly to your company card inside your own LinkedIn Campaign Manager account.",
-      ],
-      scopeNote:
-        "Many B2B firms start by tightening profile positioning and founder content first so every future referral, meeting, or outreach message lands with stronger trust.",
-    },
-    samplePlan: {
-      eyebrow: "Illustrative Rollout",
-      heading: "How a 90-day LinkedIn & B2B engagement typically progresses",
-      disclaimer:
-        "Illustrative example: your actual priorities will depend on the diagnosis.",
-      phases: [
+    proofExample: {
+      heading: "See how a B2B campaign comes together",
+      clientOrTitle: "Illustrative B2B campaign concept",
+      summary:
+        "A useful campaign connects a specific business problem with a clear offer and an appropriate next step. Here is how the audience, offer, creative format and response path fit together.",
+      visualBadge: "Illustrative campaign example",
+      annotations: [
         {
-          timeframe: "Days 1 to 30",
-          title: "Positioning & target alignment",
-          description:
-            "Tighten founder and company profiles, define target industries and decision-maker roles, and prepare foundational proof assets.",
+          label: "Audience",
+          detail:
+            "Relevant B2B industries, company sizes and buying or decision-making roles.",
         },
         {
-          timeframe: "Days 31 to 60",
-          title: "Consistent insights & warm conversations",
-          description:
-            "Publish practical B2B posts drawn from real client work and begin focused, respectful outreach to priority decision makers.",
+          label: "Offer",
+          detail:
+            "A practical consultation, product demonstration, service brief or commercial guide.",
         },
         {
-          timeframe: "Days 61 to 90",
-          title: "Review pipeline quality & evaluate ads",
-          description:
-            "Assess profile visits from target roles, reply rates, and discovery meetings booked. Decide whether to expand organic consistency or test targeted LinkedIn Ads.",
+          label: "Creative and destination",
+          detail:
+            "One focused feed ad paired with a simple lead form or dedicated landing page.",
+        },
+        {
+          label: "Rationale",
+          detail:
+            "Demonstrates how a specific problem and clear next step frame an illustrative B2B campaign.",
         },
       ],
     },
-    evidenceLinks: [
-      {
-        clientName: "CEO Global",
-        summary:
-          "Built corporate advisory positioning across LinkedIn and social channels to strengthen visibility and credibility with business owners.",
-        href: "/stories/#ceo-global",
-      },
-      {
-        clientName: "Senodha Foods",
-        summary:
-          "Aligned B2B commercial communication and quotation structure to help hospitality purchasing teams evaluate supply terms clearly.",
-        href: "/stories/#senodha-foods",
-      },
-    ],
-    guideLinks: [
-      {
-        title: "Google, Meta or LinkedIn: where should you start?",
-        description:
-          "Compare LinkedIn against Google Search and Meta using contract value and B2B buying cycles.",
-        href: "/guides/google-vs-meta-vs-linkedin/",
-      },
-      {
-        title: "Which customers should your marketing focus on?",
-        description:
-          "Evaluate which B2B company sizes and procurement setups match your delivery capacity.",
-        href: "/guides/which-customers-should-your-marketing-focus-on/",
-      },
-    ],
-    commercialMeasuresIntro:
-      "B2B sales cycles take longer than impulse retail purchases. We track steady commercial signals against your starting baseline:",
-    commercialMeasures: [
-      {
-        title: "Target buyer visibility",
-        description:
-          "Whether the right job titles, industries, and regions are viewing your founder profile and engaging with your insights.",
-      },
-      {
-        title: "Meaningful conversations",
-        description:
-          "Quality replies, inbound enquiries, and discovery calls booked with relevant decision makers.",
-      },
-      {
-        title: "Sales cycle support",
-        description:
-          "How effectively your LinkedIn presence and supporting case material reinforce trust for prospects referred from other channels.",
-      },
-    ],
-    engagementSteps: [
-      {
-        step: "Step 01",
-        title: "Request a Free 15-Minute Intro Chat",
-        description:
-          "Share your B2B offer, typical contract value, and the regions or decision makers you want to reach.",
-      },
-      {
-        step: "Step 02",
-        title: "Profile & Commercial Fit Review",
-        description:
-          "We review your current LinkedIn presence and evaluate whether organic positioning, outreach, or paid ads makes the most commercial sense.",
-      },
-      {
-        step: "Step 03",
-        title: "Agree Scope & Founder Input Rhythm",
-        description:
-          "Set a realistic monthly workflow that keeps founder time light while keeping every post and message authentic.",
-      },
-      {
-        step: "Step 04",
-        title: "Execute, Measure & Refine",
-        description:
-          "Build steady visibility, track relevant conversations, and adjust messaging based on real buyer responses.",
-      },
-    ],
-    howWeDoIt: [
-      {
-        title: "1. Strengthen Founder & Company Positioning",
-        description:
-          "Before responding to any message, B2B buyers inspect your profile. We align your profile and company page so prospects quickly see who you help and why you are credible.",
-      },
-      {
-        title: "2. Share Grounded Industry Insights",
-        description:
-          "Instead of stiff announcements, we help plan practical posts and lessons that address the real operational questions your buyers face.",
-      },
-      {
-        title: "3. Respectful, Targeted Outreach",
-        description:
-          "We identify relevant directors, founders, or procurement roles and approach conversations thoughtfully without automated spam.",
-      },
-      {
-        title: "4. Selective LinkedIn Advertising (When Commercials Fit)",
-        description:
-          "When your contract value justifies LinkedIn's higher media costs, we place focused case examples and offers in front of defined industries and job titles.",
-      },
-    ],
-    honestNote:
-      "Many decision makers ignore generic copy-pasted outreach messages every day. Credible profile positioning paired with relevant, respectful communication gives you a much stronger basis for starting real B2B conversations.",
+    scopeBlock: {
+      mode: "linkedin",
+      eyebrow: "Monthly Scope and Fees",
+      heading: "Monthly management, shaped around your needs",
+      paragraphs: [
+        "Some businesses have strong existing materials and need someone to manage the campaigns. Others need help with strategy, copy, design, documents and video content. We agree the mix of work before starting.",
+        "Your monthly fee reflects the campaigns, markets, creative support and reporting involved. Initial setup, additional production and advanced technical work are identified separately in your proposal.",
+        "LinkedIn advertising spend is separate from our service fees and is paid directly to LinkedIn through your business's advertising account. You retain account ownership and access to the campaign history.",
+        "We manage and refine the campaigns during the engagement, with a monthly review of performance and priorities. Your team provides accurate business information, approvals and feedback on enquiry quality, and handles sales conversations.",
+      ],
+      reviewFocus:
+        "Enquiry relevance, qualified conversations and sales progression alongside campaign delivery and costs, assessed across your relevant B2B sales cycle.",
+    },
+    faqHeading: "Common questions about LinkedIn Ads management",
     faqs: [
       {
-        question: "How much time does the founder need to contribute each month?",
+        question: "Can you manage campaigns we already run?",
         answer:
-          "Usually 30 to 45 minutes a month for a brief insight call or voice notes, plus quick approval of drafted posts and handling qualified discovery calls when prospects reply.",
+          "Yes. We review your setup, tracking and available performance data before recommending what to retain, improve or rebuild. The scope and access requirements are agreed first.",
       },
       {
-        question: "Should B2B activity come from the company page or the founder?",
+        question: "Can you create the ads, documents and videos?",
         answer:
-          "Usually both play a role, with the founder or senior leader taking the lead on outreach and insights. Decision makers tend to engage more readily with a credible individual than a faceless logo.",
+          "Yes. Copywriting, design and video support can be included in the agreed scope. We confirm the assets, production approach and approval process before starting.",
       },
       {
-        question: "Are LinkedIn Ads suitable for every B2B company?",
+        question: "Does this include founder posts and personal outreach?",
         answer:
-          "Not always. LinkedIn clicks typically cost more than Google or Meta, so paid LinkedIn campaigns make the most sense when deal values support the acquisition cost. In other cases, profile positioning, founder content, and respectful outreach are a more practical starting point.",
+          "The core service is paid LinkedIn campaign management. Founder content, profile improvements and personal outreach support can be discussed separately where they support your goals.",
       },
       {
-        question: "Can LinkedIn help Sri Lankan businesses reach overseas clients?",
+        question: "Is LinkedIn advertising suitable for our business?",
         answer:
-          "Yes. It is a practical channel for building direct visibility and relationships with business leaders across Australia, the UK, Europe, Singapore, and the Middle East.",
+          "We assess your audience, offer, customer value, available budget and sales process before recommending a campaign. We also consider how much explanation and follow-up buyers need before making a decision.",
+      },
+      {
+        question: "How do we measure progress?",
+        answer:
+          "We review enquiry relevance, qualified conversations and sales progression alongside campaign delivery and costs. Where tracking and sales data allow, reporting can connect activity with opportunities and customers acquired. Timing is assessed against your sales cycle.",
       },
     ],
+    closingHeading: "Need someone to manage your LinkedIn campaigns?",
+    closingBody:
+      "Speak directly with Tishan about your offer, target businesses and current advertising. We will discuss the campaign management and creative support your business needs.",
   },
 ];
 

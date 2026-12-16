@@ -1,111 +1,108 @@
 export interface ClientStory {
   id: string;
+  slug: string;
+  tag: string;
   clientName: string;
   category: string;
-  region: string;
+  question: string;
   challenge: string;
   approach: string;
   outcome: string;
-  expandedContext: string;
-  highlights: string[];
+  focusAreas: string;
+  imageAlt: string;
+  websiteUrl?: string;
 }
-
-export interface ClientQuote {
-  id: string;
-  clientName: string;
-  businessType: string;
-  // Placeholder draft quote — replace with exact verbatim quote text when ready
-  quote: string;
-  attribution: string;
-}
-
-export const CREDIBILITY_BRANDS = [
-  "OPPO",
-  "New Anthony's Farms",
-  "Edinborough",
-  "Aparakka Products",
-  "Salon Rich",
-  "AutoProMax",
-  "Matha Land Solutions",
-] as const;
 
 export const CLIENT_STORIES: ClientStory[] = [
   {
     id: "aparakka-products",
+    slug: "aparakka-products",
+    tag: "01 / Brand & Product Quality",
     clientName: "Aparakka Products",
-    category: "Local Spices & Pantry Brand",
-    region: "Sri Lanka",
+    category: "Food & Consumer Products",
+    question: "How do I know this spice pack is genuinely homemade and pure?",
     challenge:
-      "Families who tried their spices loved the aroma and quality, yet online posts were mainly bringing casual likes and price checks rather than repeat pantry orders.",
+      "When shoppers browse supermarket shelves or social media feeds crowded with mass produced spice brands, most packets look the same. Buyers looking for authentic flavour hesitate because they cannot tell which brand uses genuine ingredients and traditional homemade preparation.",
     approach:
-      "We focused on how home cooks actually shop: showing real kitchen stories, highlighting purity and sourcing, and giving interested shoppers a quick, clear way to order via WhatsApp without confusion.",
+      "We built the brand positioning, packaging direction, and social media storytelling around authentic, genuine homemade quality. Showing real preparation standards, ingredient purity, and everyday cooking results gives families confidence to choose Aparakka over generic competitors.",
     outcome:
-      "Shifted from scattered post boosts to steady weekly household orders and stronger recognition among Sri Lankan shoppers who care about authentic flavor.",
-    expandedContext:
-      "Instead of pushing discount banners to strangers, we rebuilt how Aparakka Products introduced itself online—focusing on heritage, everyday cooking moments, and clear pack sizes so first-time buyers felt confident trying a trusted Sri Lankan brand.",
-    highlights: [
-      "Clearer product storytelling centered on purity and everyday home cooking",
-      "Simple WhatsApp ordering flow that answered pack and delivery questions upfront",
-      "Consistent brand trust that encouraged repeat orders rather than one-off inquiries",
-    ],
+      "Clear differentiation around authentic homemade quality that builds trust with households and encourages repeat direct orders.",
+    focusAreas: "Brand positioning · Authentic product storytelling · Meta campaigns",
+    imageAlt:
+      "A home cook checks her phone while preparing curry beside a packet of Aparakka spices.",
   },
   {
-    id: "salon-rich",
-    clientName: "Salon Rich",
-    category: "Beauty, Hair & Personal Care",
-    region: "Sri Lanka",
+    id: "keepup-elevators",
+    slug: "keepup-elevators",
+    tag: "02 / Qualified Enquiries",
+    clientName: "KeepUp Elevators",
+    category: "Elevators & Engineering",
+    question: "Could a lift fit in our home, and what will it take?",
     challenge:
-      "Promotions were bringing a flood of inbox messages asking 'price?' from people who rarely booked an appointment or showed up at the salon.",
+      "When a family or builder clicks an ad about home elevators, a basic name and phone form leaves the sales team guessing. Without knowing the building stage, number of floors, or available space, early calls turn into vague price discussions instead of productive consultations.",
     approach:
-      "We spoke directly to clients looking for care, confidence, and genuine results—pairing honest service explanations with consultation-friendly WhatsApp booking prompts.",
+      "We paired targeted Meta Ads and website landing pages with structured lead forms that ask the right qualifying questions before the enquiry comes in. With clear project details upfront, the team follows up to educate the buyer on suitable options and prepare an accurate quotation.",
     outcome:
-      "Fewer time-wasting price inquiries and a steadier calendar of serious clients ready to book full treatments and return regularly.",
-    expandedContext:
-      "Salon services are deeply personal—people do not choose someone for their hair or skin based on the cheapest price alone. By showing real expertise, warm hospitality, and clear expectations before the first message, Salon Rich attracted clients who valued quality.",
-    highlights: [
-      "Moved away from generic discount posts toward trust-building service stories",
-      "Structured inquiry prompts so clients shared what they needed before booking",
-      "Higher quality appointments and stronger repeat visits",
-    ],
+      "Better informed enquiries where the sales team can educate homeowners early and provide accurate, relevant quotations.",
+    focusAreas: "Meta Ads · Website landing experience · Pre qualifying lead forms",
+    imageAlt:
+      "A man and his mother look towards the staircase as they discuss installing a home lift.",
   },
   {
-    id: "autopromax-real-estate",
-    clientName: "AutoProMax & Matha Land Solutions",
-    category: "Automotive & Real Estate Services",
-    region: "Sri Lanka & High-Consideration Buyers",
+    id: "senodha-foods",
+    slug: "senodha-foods",
+    tag: "03 / Supplier Approval",
+    clientName: "Senodha Foods",
+    category: "Food Manufacturing & Wholesale",
+    question: "How do I get a trial order approved by purchasing?",
     challenge:
-      "High-value buyers take weeks to research and compare before committing, and generic ads were attracting curiosity clicks rather than genuinely ready buyers.",
+      "In hospitality and office supply, the team member who samples creamer, sugar packets, or mango and guava drink mixes is rarely the person who signs the purchase order. Purchasing managers require clear commercial terms before approving a new supplier.",
     approach:
-      "We met buyers at their moment of active search on Google and supported their research on social channels with transparent details, clear location context, and direct advisor follow-up.",
+      "We structured the wholesale enquiry process around a clear, forwardable quotation. Putting per serving economics, minimum order quantities, product specifications, payment terms, and delivery schedules in one place gives internal buyers everything needed for quick approval.",
     outcome:
-      "Consistent inquiries from buyers who had already done their homework and were ready for an honest conversation, inspection, or viewing.",
-    expandedContext:
-      "When someone is buying land, property, or specialist automotive services, trust is everything. We aligned what buyers searched for on Google with clear, reassuring landing information and prompt personal follow-up so serious prospects never felt ignored.",
-    highlights: [
-      "Showed up when high-intent buyers actively searched for solutions on Google",
-      "Provided transparent details upfront to filter out casual window-shoppers",
-      "Smooth handoff from online inquiry to phone call, WhatsApp, or site visit",
-    ],
-  },
-];
-
-export const CLIENT_QUOTES: ClientQuote[] = [
-  {
-    id: "quote-salon-rich",
-    clientName: "Salon Rich",
-    businessType: "Beauty & Hair Care",
-    // Placeholder draft quote — replace with exact verbatim wording from Salon Rich if desired
-    quote:
-      "Before working with Tishan, we spent money boosting posts and spent hours replying to messages that went nowhere. Once we changed how we explained our services and guided people to book, we started getting clients who actually respected our work and booked properly.",
-    attribution: "Salon Rich — Leadership Team",
+      "A streamlined B2B quoting process that equips hospitality and corporate buyers to secure internal purchasing sign off.",
+    focusAreas:
+      "B2B positioning · Wholesale lead flow · Forwardable quotation structure",
+    imageAlt:
+      "A hotel manager compares a sample sachet with a supplier quotation in the dining room.",
   },
   {
-    id: "quote-aparakka",
-    clientName: "Aparakka Products",
-    businessType: "Sri Lankan Spices & Food Products",
-    // Placeholder draft quote — replace with exact verbatim wording from Aparakka Products if desired
-    quote:
-      "Tishan took the time to understand our products and the Sri Lankan families we serve. Instead of complicated marketing talk, he gave us clear, practical direction that helped genuine buyers discover us and order with confidence.",
-    attribution: "Aparakka Products — Founder Team",
+    id: "ceo-global",
+    slug: "ceo-global",
+    tag: "04 / Authority & Trust",
+    clientName: "CEO Global",
+    category: "Accounting & Tax Advisory",
+    question:
+      "Can we trust this firm with our company accounts and tax compliance?",
+    challenge:
+      "Choosing an accounting and tax partner is a high trust decision. Business owners reviewing potential firms look closely at credibility, professionalism, and visible expertise before sharing sensitive financial records or scheduling a meeting.",
+    approach:
+      "We strengthened CEO Global's LinkedIn presence, social media channels, and company profile communications to consistently showcase advisory expertise and clarity. Building a credible, active digital presence reassures business owners before the first consultation even begins.",
+    outcome:
+      "Stronger corporate authority across LinkedIn and social channels that builds buyer confidence ahead of tax and accounting consultations.",
+    focusAreas:
+      "LinkedIn positioning · Social media presence · Corporate trust building",
+    imageAlt:
+      "A business owner reviews financial records beside a laptop and calculator at home in the evening.",
+  },
+  {
+    id: "supplementshop",
+    slug: "supplementshop",
+    tag: "05 / High Intent Search",
+    clientName: "SupplementShop",
+    category: "E-Commerce & Fitness Nutrition",
+    question:
+      "Where can I buy genuine supplements online with fast delivery?",
+    challenge:
+      "Fitness buyers searching on Google usually know the exact pre workout, protein, or supplement they want, but hesitate to buy online due to concerns over counterfeit products, unclear stock availability, or slow checkout processes.",
+    approach:
+      "We structured targeted Google Search Ads that connect high intent product searches directly to clean, trustworthy product pages on supplementshop.lk. Clear product details, authenticity reassurance, and smooth online ordering turn active search demand into completed store orders.",
+    outcome:
+      "High intent search traffic directed to clear product pages designed to convert ready to buy fitness shoppers.",
+    focusAreas:
+      "Google Search Ads · E-commerce product visibility · Conversion tracking",
+    imageAlt:
+      "An athlete reviews supplement product details and nutritional information on a phone before ordering online.",
+    websiteUrl: "https://supplementshop.lk/",
   },
 ];

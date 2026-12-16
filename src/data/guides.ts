@@ -7,10 +7,24 @@ export interface GuideSection {
   };
 }
 
-export interface GuideComparisonRow {
-  platform: string;
-  bestFor: string;
-  commercialCheck: string;
+export interface GuideTableBlock {
+  eyebrow: string;
+  heading: string;
+  columns: [string, string, string];
+  rows: {
+    col1: string;
+    col2: string;
+    col3: string;
+  }[];
+}
+
+export interface GuideContrastBlock {
+  eyebrow: string;
+  heading: string;
+  typicalTitle: string;
+  typicalPoints: string[];
+  strategyTitle: string;
+  strategyPoints: string[];
 }
 
 export interface GuideProofLink {
@@ -21,16 +35,20 @@ export interface GuideProofLink {
 
 export interface Guide {
   slug: string;
+  stage: "foundational" | "practical";
+  stageLabel: string;
   category: string;
   title: string;
   seoTitle: string;
   description: string;
   cardDescription: string;
   cardCta: string;
+  includesLabel: string;
   readTime: string;
   updatedAt: string;
   intro: string[];
-  comparisonTable?: GuideComparisonRow[];
+  tableBlock?: GuideTableBlock;
+  contrastBlock?: GuideContrastBlock;
   sections: GuideSection[];
   checklist: {
     eyebrow: string;
@@ -54,7 +72,263 @@ export interface Guide {
 
 export const GUIDES: Guide[] = [
   {
+    slug: "which-customers-should-your-marketing-focus-on",
+    stage: "foundational",
+    stageLabel: "Foundational Guide 01",
+    category: "Understand your customers",
+    title: "Which customers should your marketing focus on?",
+    seoTitle: "How to Choose Your Target Customers | CEO Edge Marketing",
+    description:
+      "Evaluate which customer situations deserve your marketing budget using real problems, buying triggers, profit margins and delivery capacity.",
+    cardDescription:
+      "Look beyond basic age or location filters. Evaluate which buyers bring healthy margins, realistic delivery effort and clear reasons to choose your business.",
+    cardCta: "Read the customer guide",
+    includesLabel: "Includes: 3-Buyer Comparison & Customer Focus Worksheet",
+    readTime: "5 min read",
+    updatedAt: "2026-12-16",
+    intro: [
+      "When a business tries to speak to everyone, its marketing ends up sounding generic to the buyers who matter most. Choosing who to focus on is rarely about guessing an age bracket or picking a city on an ad platform.",
+      "Strong customer selection starts with commercial reality: which problems you solve best, what triggers a buyer to look for help, how profitable the work is after delivery costs, and whether your team can serve that customer consistently well.",
+    ],
+    tableBlock: {
+      eyebrow: "Worked Comparison",
+      heading: "Evaluating three common customer situations",
+      columns: ["Customer Situation", "What to Check First", "Commercial Reality"],
+      rows: [
+        {
+          col1: "One-off buyer chasing the lowest price",
+          col2: "Delivery effort, quote time and margin after discounts.",
+          col3: "Often consumes heavy sales time with little repeat value unless your product is built for fast self-serve volume.",
+        },
+        {
+          col1: "Repeat buyer with predictable needs",
+          col2: "Order frequency, retention drivers and fulfilment reliability.",
+          col3: "Usually offers healthier lifetime value and lower ongoing acquisition cost once trust is established.",
+        },
+        {
+          col1: "Larger organisation seeking a supplier",
+          col2: "Approval steps, payment terms, capacity and internal decision makers.",
+          col3: "Higher contract value, but only suitable if your cash flow and operations can handle longer sales cycles and formal onboarding.",
+        },
+      ],
+    },
+    sections: [
+      {
+        heading: "Start with the buying trigger, not just demographics",
+        paragraphs: [
+          "Two people of the exact same age living in the same neighbourhood can have completely different reasons to buy. What separates an active buyer from a casual browser is the event that made the problem urgent.",
+          "A homeowner rarely researches lifts out of curiosity; they start looking when a parent struggles with stairs or while designing a multi-storey home. A business owner rarely shops for outsourced bookkeeping on a quiet afternoon; they start looking after spending another late evening sorting receipts before a tax deadline.",
+          "When your ads and website describe that exact trigger clearly, the right buyer immediately recognises themselves.",
+        ],
+        relatedLink: {
+          label: "See how CEO Global positioned around bookkeeping clarity and trust",
+          href: "/stories/#ceo-global",
+        },
+      },
+      {
+        heading: "Check profit margin and delivery effort honestly",
+        paragraphs: [
+          "A bigger customer is not automatically a better customer. If a large account demands constant custom revisions, extended credit terms or tight margins that strain your team, winning more of them can actually slow your business down.",
+          "Review your last ten to twenty completed jobs or orders. Notice which customers paid on time, valued your advice, referred others and left healthy profit after all staff hours and delivery costs were counted.",
+        ],
+      },
+      {
+        heading: "Map who influences and approves the decision",
+        paragraphs: [
+          "In household purchases, a family member may research options while another approves the budget. In B2B sales, the person who samples your product or clicks your ad often has to justify the order to finance or purchasing.",
+          "Understanding every person involved helps you prepare the exact proof, specifications or pricing breakdown required before asking for a sale.",
+        ],
+        relatedLink: {
+          label: "See how Senodha Foods equips hotel buyers for internal approval",
+          href: "/stories/#senodha-foods",
+        },
+      },
+      {
+        heading: "Look closely at what customers compare you against",
+        paragraphs: [
+          "Your real competitors are not always similar agencies or shops. Sometimes a customer is comparing your service against doing the task themselves, buying a cheaper mass-produced alternative, or delaying the decision altogether.",
+          "Once you know the alternative in their mind, your positioning becomes much simpler: explain clearly why your approach is worth choosing over that specific option.",
+        ],
+      },
+    ],
+    checklist: {
+      eyebrow: "Practical Exercise",
+      heading: "Define your priority customer in five steps",
+      intro:
+        "Before setting up your next campaign or rewriting your website, answer these five questions using real customer history rather than guesses:",
+      items: [
+        "Which recent customer was the most rewarding and profitable to serve from start to finish?",
+        "What specific event or frustration pushed them to start looking for a solution?",
+        "What alternative were they considering before choosing you?",
+        "What proof or information gave them confidence to move forward?",
+        "Can your team comfortably handle more customers like this next month?",
+      ],
+      outro:
+        "You can also fill out the interactive Customer Focus Worksheet on the Guides & Tools page and save a clean PDF copy for your team.",
+    },
+    proofLinks: [
+      {
+        clientName: "Aparakka Products",
+        context:
+          "Standing out to households who value genuine homemade purity instead of competing solely on shelf price.",
+        href: "/stories/#aparakka-products",
+      },
+      {
+        clientName: "Senodha Foods",
+        context:
+          "Focusing B2B positioning on hospitality teams and the commercial specs their purchasing managers need.",
+        href: "/stories/#senodha-foods",
+      },
+    ],
+    closing: {
+      heading: "Want to sharpen who your marketing targets first?",
+      body: "Tell me who currently buys from you and which type of work you want more of. We will identify the highest value customer segment to focus your budget on.",
+      ctaLabel: "Talk to Tishan",
+    },
+    relatedLinks: [
+      {
+        label: "How to plan content around what customers need to know",
+        description:
+          "Turn real customer questions into a practical weekly content plan.",
+        href: "/guides/how-to-plan-content-around-customer-questions/",
+      },
+      {
+        label: "Customer Journey Strategy",
+        description:
+          "Align your positioning, website and follow up around your best fit buyers.",
+        href: "/solutions/customer-journey-strategy/",
+      },
+    ],
+  },
+  {
+    slug: "how-to-plan-content-around-customer-questions",
+    stage: "foundational",
+    stageLabel: "Foundational Guide 02",
+    category: "Plan your content",
+    title: "How to plan content around what customers need to know",
+    seoTitle: "How to Plan Marketing Content That Brings Enquiries | CEO Edge",
+    description:
+      "Stop guessing what to post every week. Connect real buyer questions to clear explanations, visual formats and practical next steps.",
+    cardDescription:
+      "Move past random posting schedules. Connect everyday customer questions to useful explanations, simple formats and clear next steps that support sales.",
+    cardCta: "Read the content guide",
+    includesLabel: "Includes: Question-to-Content Board & Content Planner Tool",
+    readTime: "5 min read",
+    updatedAt: "2026-12-16",
+    intro: [
+      "Most business owners struggle with content because they sit down on Monday morning and ask: what should we post this week? That question usually produces festival greetings, generic product photos and posts that bring polite likes without enquiries.",
+      "A stronger approach treats content as part of your sales conversation. Every post, video or page should answer a real question a buyer asks before feeling ready to contact you.",
+    ],
+    tableBlock: {
+      eyebrow: "Question to Content Board",
+      heading: "Turning four common buyer questions into purposeful content",
+      columns: ["Customer Question", "Content Angle", "Best Format & Next Step"],
+      rows: [
+        {
+          col1: "Is this right for my home or business?",
+          col2: "Explain clearly who your product helps and when it is not a fit.",
+          col3: "Short carousel or checklist leading to a quick suitability enquiry.",
+        },
+        {
+          col1: "Why does the price vary so much?",
+          col2: "Break down the exact factors that change scope, materials or cost.",
+          col3: "Simple side-by-side visual guide leading to a structured quote request.",
+        },
+        {
+          col1: "What happens after I message you?",
+          col2: "Walk through your assessment, delivery or first-month process step by step.",
+          col3: "60-second walkthrough video or step graphic removing consultation anxiety.",
+        },
+        {
+          col1: "Why should I trust your quality?",
+          col2: "Show real preparation standards, authentic ingredients or approved client work.",
+          col3: "Behind-the-scenes story or case summary linked to product ordering.",
+        },
+      ],
+    },
+    sections: [
+      {
+        heading: "Follow a simple four-step chain for every piece of content",
+        paragraphs: [
+          "Instead of chasing trends, plan each topic around four connected steps: the customer question, your practical explanation, the clearest visual format, and one sensible next step.",
+          "When you start from a real question heard on WhatsApp, phone calls or sales meetings, you never run out of relevant topics. Better yet, your sales team can reuse those exact posts and guides whenever a new prospect asks the same question.",
+        ],
+        relatedLink: {
+          label: "See how Aparakka Products turned authentic product quality into everyday storytelling",
+          href: "/stories/#aparakka-products",
+        },
+      },
+      {
+        heading: "Balance your weekly mix so you educate and sell naturally",
+        paragraphs: [
+          "If every post asks people to buy now, your page feels pushy. If every post only gives general tips, people enjoy the content without knowing how to hire you.",
+          "A balanced monthly plan covers four angles: buyer problems and practical education, proof of real work and standards, honest answers to pricing or process objections, and clear invitations showing how to order or book.",
+        ],
+      },
+      {
+        heading: "Match your plan to real capacity and distribution",
+        paragraphs: [
+          "Publishing daily is unnecessary if quality drops after two weeks. Two thoughtful, helpful pieces per week that answer real objections outperform seven rushed posts every time.",
+          "Decide in advance who will draft the content, where it will live (your website, LinkedIn, Instagram, Facebook or WhatsApp broadcast), and how you will check whether it is actually supporting enquiries rather than just collecting impressions.",
+        ],
+        relatedLink: {
+          label: "See how CEO Global built consistent LinkedIn and social credibility",
+          href: "/stories/#ceo-global",
+        },
+      },
+    ],
+    checklist: {
+      eyebrow: "30-Minute Planning Routine",
+      heading: "Build your next month of purposeful topics",
+      intro:
+        "Set aside thirty minutes with your sales or customer service notes and complete these four steps:",
+      items: [
+        "List the top eight questions customers asked before buying or booking over the last 30 days.",
+        "Pick four questions that cover suitability, pricing factors, process clarity and quality proof.",
+        "Assign one simple format to each topic (a short phone video, a 4-slide graphic, a written post or a website guide).",
+        "End every piece with one clear next step that matches the reader's stage, without forcing a hard sell.",
+      ],
+      outro:
+        "Use the interactive Content Planning Worksheet on the Guides & Tools page to map your first four topics and save the plan as a PDF.",
+    },
+    proofLinks: [
+      {
+        clientName: "Aparakka Products",
+        context:
+          "Using everyday cooking storytelling to prove genuine homemade purity and drive direct orders.",
+        href: "/stories/#aparakka-products",
+      },
+      {
+        clientName: "CEO Global",
+        context:
+          "Sharing clear advisory insights across LinkedIn and social channels to earn trust before consultations.",
+        href: "/stories/#ceo-global",
+      },
+    ],
+    closing: {
+      heading: "Want a content plan tied directly to real enquiries?",
+      body: "Share what your customers ask most often and where you currently publish. We will structure a manageable content approach built around winning qualified business.",
+      ctaLabel: "Discuss your content strategy",
+    },
+    relatedLinks: [
+      {
+        label: "Which customers should your marketing focus on?",
+        description:
+          "Confirm your highest value buyer before creating your content calendar.",
+        href: "/guides/which-customers-should-your-marketing-focus-on/",
+      },
+      {
+        label: "Boosting Facebook posts but not getting sales?",
+        description:
+          "Learn how to promote your best content so it reaches real buyers.",
+        href: "/guides/why-boosting-facebook-posts-rarely-brings-sales/",
+      },
+    ],
+  },
+  {
     slug: "why-boosting-facebook-posts-rarely-brings-sales",
+    stage: "practical",
+    stageLabel: "Practical Guide 03",
     category: "Advertising decisions",
     title: "Boosting Facebook posts but not getting sales?",
     seoTitle: "Facebook Boosts Not Bringing Sales? | CEO Edge Marketing",
@@ -63,6 +337,7 @@ export const GUIDES: Guide[] = [
     cardDescription:
       "Likes and messages can look encouraging without leading to paid work. Learn what to check in your promotion, offer and follow up before spending more.",
     cardCta: "Read the guide",
+    includesLabel: "Includes: Boost vs. Structured Campaign Comparison & Audit",
     readTime: "4 min read",
     updatedAt: "2026-12-16",
     intro: [
@@ -70,6 +345,24 @@ export const GUIDES: Guide[] = [
       "Before spending again, find out which stage stalled. Was the promotion reaching unsuitable people? Was the offer unclear? Or did suitable customers enquire and stop?",
       "The Boost button alone cannot answer those questions.",
     ],
+    contrastBlock: {
+      eyebrow: "Visual Breakdown",
+      heading: "Typical boosted post vs. structured Meta campaign",
+      typicalTitle: "Typical Boosted Post",
+      typicalPoints: [
+        "Optimised around quick reactions or broad message volume.",
+        "Caption leaves out pack sizes, inclusions, coverage area or starting scope.",
+        "Every enquiry arrives with zero context, leading to endless price chats.",
+        "Results are judged by reach and likes rather than confirmed sales.",
+      ],
+      strategyTitle: "Strategy-Led Meta Setup",
+      strategyPoints: [
+        "Built in Meta Ads Manager around qualified leads or website purchases.",
+        "Creative speaks directly to one buyer problem and proves quality upfront.",
+        "Structured lead form or landing page gathers key details before the call.",
+        "Tracked enquiries are matched against actual closed orders.",
+      ],
+    },
     sections: [
       {
         heading: "First, check what you asked the promotion to achieve",
@@ -162,6 +455,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "google-vs-meta-vs-linkedin",
+    stage: "practical",
+    stageLabel: "Practical Guide 04",
     category: "Choosing where to invest",
     title: "Google, Meta or LinkedIn: where should you start?",
     seoTitle: "Google vs Meta vs LinkedIn Ads | CEO Edge Marketing",
@@ -170,6 +465,7 @@ export const GUIDES: Guide[] = [
     cardDescription:
       "The right starting point depends on how customers find you, what you sell and what a new customer is worth. Compare the options before splitting your budget.",
     cardCta: "Compare the options",
+    includesLabel: "Includes: 3-Platform Decision Matrix & Budget Check",
     readTime: "5 min read",
     updatedAt: "2026-12-16",
     intro: [
@@ -177,26 +473,28 @@ export const GUIDES: Guide[] = [
       "Start with the buying situation. Are customers already searching for your solution? Do they need to see the offer before recognising its value? Or does the purchase involve several decision makers inside a company?",
       "Your answers narrow the shortlist. From there, check ad cost, competition, profit margin and whether your team can handle incoming enquiries properly.",
     ],
-    comparisonTable: [
-      {
-        platform: "Google Search",
-        bestFor: "Buyers actively searching for a specific product or service right now.",
-        commercialCheck:
-          "Check real search terms, click costs, margins and whether your landing page answers immediate buyer questions.",
-      },
-      {
-        platform: "Meta (Facebook & Instagram)",
-        bestFor: "Showing how a product or service fits everyday life before buyers search.",
-        commercialCheck:
-          "Check creative clarity, offer strength, lead qualification questions and WhatsApp or phone follow up speed.",
-      },
-      {
-        platform: "LinkedIn",
-        bestFor: "Reaching specific job titles or companies for higher value B2B services.",
-        commercialCheck:
-          "Check whether contract value justifies higher lead costs and whether your profile and content establish trust.",
-      },
-    ],
+    tableBlock: {
+      eyebrow: "Quick Comparison",
+      heading: "Matching each platform to the buying situation",
+      columns: ["Platform", "Best Buying Situation", "Key Commercial Check"],
+      rows: [
+        {
+          col1: "Google Search",
+          col2: "Buyers actively searching for a specific product or service right now.",
+          col3: "Check real search terms, click costs, margins and whether your landing page answers immediate buyer questions.",
+        },
+        {
+          col1: "Meta (Facebook & Instagram)",
+          col2: "Showing how a product or service fits everyday life before buyers search.",
+          col3: "Check creative clarity, offer strength, lead qualification questions and WhatsApp or phone follow up speed.",
+        },
+        {
+          col1: "LinkedIn",
+          col2: "Reaching specific job titles or companies for higher value B2B services.",
+          col3: "Check whether contract value justifies higher lead costs and whether your profile and content establish trust.",
+        },
+      ],
+    },
     sections: [
       {
         heading: "Google Search: when customers are already looking",
@@ -298,6 +596,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "why-website-and-whatsapp-inquiries-stop-replying",
+    stage: "practical",
+    stageLabel: "Practical Guide 05",
     category: "Turning enquiries into sales",
     title: "Why do customers stop replying after an enquiry?",
     seoTitle: "Why Customers Stop Replying After Enquiries | CEO Edge",
@@ -306,6 +606,7 @@ export const GUIDES: Guide[] = [
     cardDescription:
       "A quiet inbox does not tell you why a conversation stopped. Review response speed, pricing context, trust and next steps to spot where interest fades.",
     cardCta: "Check your enquiry process",
+    includesLabel: "Includes: Reply Comparison & 20-Enquiry Audit Checklist",
     readTime: "4 min read",
     updatedAt: "2026-12-16",
     intro: [
@@ -313,6 +614,24 @@ export const GUIDES: Guide[] = [
       "It is easy to assume they were just window shopping. Sometimes the enquiry truly was not a fit. Other times the buyer was comparing quotes, waiting for internal approval or simply not ready that week.",
       "When conversations stall at the exact same point week after week, your enquiry process deserves a closer inspection. Start with these five checks.",
     ],
+    contrastBlock: {
+      eyebrow: "Enquiry Breakdown",
+      heading: "Why two businesses get opposite results from the same enquiry",
+      typicalTitle: "Reply That Stalls",
+      typicalPoints: [
+        "Drops a bare price figure with no breakdown of what is included.",
+        "Sends a heavy brochure before answering the customer's immediate question.",
+        "Provides no delivery timeline, proof or comparable project example.",
+        "Ends with 'Let us know if interested', leaving all effort on the buyer.",
+      ],
+      strategyTitle: "Reply That Builds Confidence",
+      strategyPoints: [
+        "Answers the immediate question first, then requests one or two scoping details.",
+        "Explains what is included, key timelines and terms in plain language.",
+        "Shares one relevant example or forwardable summary sheet for decision makers.",
+        "Offers one simple next step, such as choosing a visit slot or confirming quantity.",
+      ],
+    },
     sections: [
       {
         heading: "1. Did your first reply arrive when the buyer expected it?",
@@ -409,6 +728,9 @@ export const GUIDES: Guide[] = [
     ],
   },
 ];
+
+// Export alias so sitemap.ts or existing imports continue working smoothly
+export const GUIDES_LIST = GUIDES;
 
 export function getGuideBySlug(slug: string): Guide | undefined {
   return GUIDES.find((guide) => guide.slug === slug);

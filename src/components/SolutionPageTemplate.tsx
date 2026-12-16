@@ -37,29 +37,23 @@ const HERO_IMAGES: Record<
 function HeroServiceVisual({
   kind,
   alt,
-  label,
 }: {
   kind: SolutionPageData["heroVisualKind"];
   alt: string;
-  label: string;
+  label?: string;
 }) {
   const asset = HERO_IMAGES[kind];
 
   return (
-    <div>
-      <img
-        src={asset.src}
-        alt={alt}
-        width={800}
-        height={600}
-        loading="eager"
-        decoding="async"
-        className="aspect-[4/3] w-full rounded-2xl object-cover"
-      />
-      <p className="mt-2.5 text-xs font-medium text-[#6E6E73]">
-        {label || asset.badge}
-      </p>
-    </div>
+    <img
+      src={asset.src}
+      alt={alt}
+      width={800}
+      height={600}
+      loading="eager"
+      decoding="async"
+      className="aspect-[4/3] w-full rounded-2xl object-cover"
+    />
   );
 }
 

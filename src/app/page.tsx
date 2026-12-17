@@ -63,31 +63,62 @@ const HOW_WE_WORK_STEPS = [
   },
 ];
 
-const FEATURED_PROJECT = {
-  client: "KeepUp Elevators",
-  slug: "keepup-elevators",
-  serviceTag: "Meta Ads & Enquiry Journey",
-  summary:
-    "Paired Meta advertising with structured landing-page information and project questions so homeowners and builders started conversations with the context needed for quotations.",
-  contribution:
-    "Reviewed buyer questions around safety, shaft space and maintenance, then aligned ad messaging with the quotation process.",
-  href: "/stories/#keepup-elevators",
-};
-
-const SECONDARY_PROJECTS = [
+const CLIENT_PROJECTS = [
   {
-    client: "SupplementShop",
-    serviceTag: "Google Search Ads",
-    summary:
-      "Structured Google Search campaigns, conversion tracking and product pages around relevant buyer searches.",
-    href: "/stories/#supplementshop",
+    client: "KeepUp Elevators",
+    slug: "keepup-elevators",
+    serviceTag: "Meta Ads & Lead Generation",
+    whatIDid:
+      "Reviewed buyer questions around safety, shaft space and maintenance, then aligned Meta ads and landing-page prompts with the quotation process.",
+  },
+  {
+    client: "CEO Global",
+    slug: "ceo-global",
+    serviceTag: "Meta Ads & Brand Building",
+    whatIDid:
+      "Structured service messaging around tax compliance, bookkeeping and statutory filings to build confidence with business owners.",
+  },
+  {
+    client: "Matha Land Solutions",
+    slug: "matha-land-solutions",
+    serviceTag: "Meta Ads & Qualified Leads",
+    whatIDid:
+      "Highlighted location, clear deeds and neighbourhood details so buyers had the essentials before booking a site visit.",
   },
   {
     client: "Senodha Foods",
-    serviceTag: "B2B Offer & Quotation Structure",
-    summary:
+    slug: "senodha-foods",
+    serviceTag: "Meta Ads & Qualified Leads",
+    whatIDid:
       "Organised wholesale quotation details across quantities, serving economics and delivery terms for commercial buyers.",
-    href: "/stories/",
+  },
+  {
+    client: "Dilcia Homemade Sweet Bakes",
+    slug: "dilcia-homemade-sweet-bakes",
+    serviceTag: "Meta Ads & Brand Building",
+    whatIDid:
+      "Streamlined how social media browsers confirm celebration cake orders and pricing without endless back-and-forth messages.",
+  },
+  {
+    client: "Aparakka Products",
+    slug: "aparakka-products",
+    serviceTag: "Meta Ads & Brand Building",
+    whatIDid:
+      "Simplified spice-pack selection so households could easily choose what they need and place repeat orders on WhatsApp.",
+  },
+  {
+    client: "Nenasala Peradeniya",
+    slug: "nenasala-peradeniya",
+    serviceTag: "Meta Ads & Qualified Leads",
+    whatIDid:
+      "Clarified course options and intake details so students and parents could compare programmes and enrol with confidence.",
+  },
+  {
+    client: "SupplementShop",
+    slug: "supplementshop",
+    serviceTag: "Google Ads & Sales",
+    whatIDid:
+      "Structured Google Search campaigns, conversion tracking and product pages around relevant buyer searches to drive direct sales.",
   },
 ];
 
@@ -109,7 +140,10 @@ function findAsset(folder: string, slug: string): string | null {
 }
 
 export default function HomePage() {
-  const featuredLogo = findAsset("logos", FEATURED_PROJECT.slug);
+  const projects = CLIENT_PROJECTS.map((item) => ({
+    ...item,
+    logoSrc: findAsset("logos", item.slug),
+  }));
 
   return (
     <>
@@ -157,7 +191,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02 · SELECTED CLIENT WORK (1 FEATURED + 2 LINKS) */}
+      {/* 02 · SELECTED CLIENT WORK (ALL 8 UNIFORM BOXES) */}
       <section
         id="selected-work"
         className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#F5F5F7] py-12 sm:py-[72px]"
@@ -181,81 +215,38 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* Featured Project */}
-          <div className="mt-8 grid items-center gap-8 border-t border-[#D2D2D7] pt-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <div className="flex aspect-[4/3] w-full flex-col justify-between rounded-2xl bg-[#FFFFFF] p-7 sm:p-9">
-                <div className="flex items-center justify-between gap-4">
-                  {featuredLogo ? (
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {projects.map((project) => (
+              <div
+                key={project.slug}
+                className="flex flex-col justify-between rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-6"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  {project.logoSrc ? (
                     <img
-                      src={featuredLogo}
-                      alt={`${FEATURED_PROJECT.client} logo`}
-                      className="h-10 w-auto object-contain"
+                      src={project.logoSrc}
+                      alt={`${project.client} logo`}
+                      className="h-9 w-auto max-w-[110px] object-contain"
                     />
                   ) : (
-                    <span className="font-editorial text-2xl font-bold text-[#1D1D1F]">
-                      {FEATURED_PROJECT.client}
+                    <span className="font-editorial text-base font-bold text-[#1D1D1F]">
+                      {project.client}
                     </span>
                   )}
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
-                    {FEATURED_PROJECT.serviceTag}
+                  <span className="text-right text-[11px] font-semibold uppercase leading-snug tracking-wider text-[#0071E3]">
+                    {project.serviceTag}
                   </span>
                 </div>
 
-                <div className="border-t border-[#D2D2D7] pt-4">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">
-                    Contribution
-                  </p>
-                  <p className="mt-1.5 text-base leading-[1.6] text-[#1D1D1F]">
-                    {FEATURED_PROJECT.contribution}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">
-                Featured Project
-              </span>
-              <h3 className="font-editorial mt-2 text-2xl font-bold text-[#1D1D1F] sm:text-3xl">
-                {FEATURED_PROJECT.client}
-              </h3>
-              <p className="mt-3.5 text-base leading-[1.6] text-[#6E6E73] sm:text-[17px]">
-                {FEATURED_PROJECT.summary}
-              </p>
-              <div className="mt-6">
-                <Link
-                  href={FEATURED_PROJECT.href}
-                  className="inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-[#0071E3] hover:text-[#005BB5]"
-                >
-                  Read the project story
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Two Smaller Project Links Underneath */}
-          <div className="mt-8 grid gap-6 border-t border-[#D2D2D7] pt-6 sm:grid-cols-2">
-            {SECONDARY_PROJECTS.map((project) => (
-              <Link
-                key={project.client}
-                href={project.href}
-                className="group flex items-start justify-between gap-4 py-2 transition-colors"
-              >
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
-                    {project.serviceTag}
-                  </div>
-                  <h3 className="font-editorial mt-1 text-xl font-semibold text-[#1D1D1F] group-hover:text-[#0071E3]">
+                <div className="mt-6 border-t border-[#D2D2D7] pt-4">
+                  <h3 className="font-editorial text-[17px] font-semibold text-[#1D1D1F]">
                     {project.client}
                   </h3>
-                  <p className="mt-1.5 text-[15px] leading-[1.6] text-[#6E6E73]">
-                    {project.summary}
+                  <p className="mt-2 text-sm leading-[1.6] text-[#6E6E73]">
+                    {project.whatIDid}
                   </p>
                 </div>
-                <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-[#6E6E73] transition-transform group-hover:translate-x-1 group-hover:text-[#0071E3]" />
-              </Link>
+              </div>
             ))}
           </div>
         </div>

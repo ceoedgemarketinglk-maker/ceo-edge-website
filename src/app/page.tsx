@@ -170,14 +170,14 @@ export default function HomePage() {
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
-                  href="/#lets-talk"
+                  href="#lets-talk"
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#0071E3] px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[#005BB5]"
                 >
-                  Book a Free 15-Minute Chat
+                  Book a Free Call
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
-                  href="/#selected-work"
+                  href="#selected-work"
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 px-3 py-2 text-base font-semibold text-[#0071E3] transition-colors hover:text-[#005BB5]"
                 >
                   Explore Client Work
@@ -263,7 +263,7 @@ export default function HomePage() {
       {/* 04 · CUSTOMER CHECK */}
       <section
         id="customer-check"
-        className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#F5F5F7] py-8 sm:py-10"
+        className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#F5F5F7] py-10 sm:py-14"
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
@@ -286,7 +286,7 @@ export default function HomePage() {
       {/* 05 · HOW WE WORK TOGETHER (3 COMPACT NUMBERED ROWS) */}
       <section
         id="how-we-work"
-        className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#FFFFFF] py-8 sm:py-10"
+        className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#FFFFFF] py-10 sm:py-14"
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-12">
@@ -324,7 +324,10 @@ export default function HomePage() {
       </section>
 
       {/* 06 · DIRECT ACCESS + ENGAGEMENT ROUTES + CONTACT */}
-      <section className="border-t border-[#D2D2D7] bg-[#F5F5F7] pt-8 sm:pt-10">
+      <section
+        id="lets-talk"
+        className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#F5F5F7] pt-10 sm:pt-14"
+      >
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="grid gap-6 border-b border-[#D2D2D7] pb-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
@@ -333,8 +336,8 @@ export default function HomePage() {
               </h2>
               <p className="mt-2.5 text-base leading-[1.6] text-[#6E6E73] sm:text-[17px]">
                 I review your business, lead the strategy and explain what the
-                results mean for your next decision. Start with a free 15-minute
-                intro chat.
+                results mean for your next decision. Start with a quick intro
+                call.
               </p>
             </div>
 
@@ -360,7 +363,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <InquirySection />
+        <InquirySection embedded />
       </section>
     </>
   );

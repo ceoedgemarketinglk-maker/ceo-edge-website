@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import {
   ArrowRight,
   BarChart3,
@@ -8,9 +8,23 @@ import {
   Eye,
   Filter,
   MessageSquare,
+  type LucideIcon,
 } from "lucide-react";
 
-const AUDIT_STAGES = [
+interface AuditStage {
+  id: string;
+  step: string;
+  name: string;
+  subtitle: string;
+  question: string;
+  symptom: string;
+  hiddenLeak: string;
+  whatICheck: string[];
+  prefillMessage: string;
+  icon: LucideIcon;
+}
+
+const AUDIT_STAGES: AuditStage[] = [
   {
     id: "attraction",
     step: "01",
@@ -21,7 +35,7 @@ const AUDIT_STAGES = [
       "You are boosting posts or running ads, getting likes, clicks, or random 'price?' messages, but very few serious buyers ever reach out.",
     hiddenLeak:
       "Broad targeting and weak search intent attract browsers instead of buyers who are ready to solve a real problem.",
-    whatWeCheck: [
+    whatICheck: [
       "Whether your Google and Meta campaigns reach active buyer intent or passive scrollers",
       "Which keywords, audiences, or placements are quietly draining your daily budget",
     ],
@@ -39,7 +53,7 @@ const AUDIT_STAGES = [
       "People visit your page or profile, look around, and leave without asking a single question—or they only compare you on cheapest price.",
     hiddenLeak:
       "When your offer sounds similar to every competitor, buyers hesitate because they cannot see why your business is the safer choice.",
-    whatWeCheck: [
+    whatICheck: [
       "Whether your headline and offer answer the exact doubts a first-time buyer has",
       "How clearly your proof, experience, and value stand out before you ask for a sale",
     ],
@@ -52,12 +66,13 @@ const AUDIT_STAGES = [
     step: "03",
     name: "Conversion",
     subtitle: "Website & Enquiry Flow",
-    question: "Is your website or WhatsApp process turning interest into sales?",
+    question:
+      "Is your website or WhatsApp process turning interest into sales?",
     symptom:
       "You receive enquiries or website visits, yet too many conversations go quiet before turning into confirmed bookings or paying clients.",
     hiddenLeak:
       "Slow replies, confusing landing pages, or a disconnected handoff between your ad and your WhatsApp follow-up cool down warm leads.",
-    whatWeCheck: [
+    whatICheck: [
       "Where visitors drop off on your website or landing pages before submitting a form",
       "How fast and smoothly WhatsApp and phone enquiries are followed up after first contact",
     ],
@@ -75,7 +90,7 @@ const AUDIT_STAGES = [
       "You receive monthly reports full of reach, clicks, and impressions, but you still cannot tell which campaign actually produced revenue.",
     hiddenLeak:
       "Without tracking tied to qualified leads and real sales, profitable campaigns get paused while underperforming ones keep spending.",
-    whatWeCheck: [
+    whatICheck: [
       "Whether Google Tag Manager, GA4, and ad pixels track real leads rather than surface clicks",
       "How your monthly spend maps back to qualified enquiries and actual customer acquisition",
     ],
@@ -85,153 +100,264 @@ const AUDIT_STAGES = [
   },
 ];
 
+function AuditDetailPanel({
+  stage,
+  onSelectLeak,
+  panelId,
+  labelledBy,
+}: {
+  stage: AuditStage;
+  onSelectLeak: (prefill: string) => void;
+  panelId?: string;
+  labelledBy?: string;
+}) {
+  const CurrentIcon = stage.icon;
+
+  return (
+    <div
+      id={panelId}
+      role="tabpanel"
+      aria-labelledby={labelledBy}
+      className="rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-6 sm:p-10"
+    >
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+        {/* Left Side: Symptom & Root Cause */}
+        <div className="lg:col-span-7">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+            <CurrentIcon className="h-4 w-4" />
+            <span>
+              Stage {stage.step} · {stage.name} ({stage.subtitle})
+            </span>
+          </div>
+
+          <h3 className="font-editorial mt-3 text-2xl font-bold text-[#1D1D1F] sm:text-3xl">
+            {stage.question}
+          </h3>
+
+          <div className="mt-5 space-y-4">
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">
+                What This Looks Like in Your Business
+              </div>
+              <p className="mt-1 text-base leading-[1.6] text-[#1D1D1F]">
+                {stage.symptom}
+              </p>
+            </div>
+
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+                Where the Leak Usually Hides
+              </div>
+              <p className="mt-1 text-base leading-[1.6] text-[#6E6E73]">
+                {stage.hiddenLeak}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side: What I Check & One-Click Form Prefill */}
+        <div className="rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-6 lg:col-span-5">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#1D1D1F]">
+            What I Check First
+          </div>
+
+          <ul className="mt-4 space-y-3">
+            {stage.whatICheck.map((point) => (
+              <li
+                key={point}
+                className="flex items-start gap-2.5 text-sm leading-relaxed text-[#1D1D1F]"
+              >
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+
+          <button
+            type="button"
+            onClick={() => onSelectLeak(stage.prefillMessage)}
+            className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#005BB5]"
+          >
+            <span>Book a Free Call</span>
+            <ArrowRight className="h-4 w-4" />
+          </button>
+
+          <p className="mt-2.5 text-center text-xs text-[#6E6E73]">
+            Pre-fills this stage in the form below.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function MarketingLeakAudit() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const itemRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const baseId = useId();
   const current = AUDIT_STAGES[activeIndex];
-  const CurrentIcon = current.icon;
 
-  function handleSelectLeak() {
-    window.dispatchEvent(
-      new CustomEvent("ceoedge:select-challenge", {
-        detail: current.prefillMessage,
-      })
-    );
-    const formSection = document.getElementById("lets-talk");
-    if (formSection) {
-      formSection.scrollIntoView({ behavior: "smooth" });
+  function handleSelect(index: number) {
+    setActiveIndex(index);
+    const id = AUDIT_STAGES[index].id;
+
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      requestAnimationFrame(() => {
+        itemRefs.current[id]?.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        });
+      });
     }
+  }
+
+  function handleSelectLeak(prefill: string) {
+    window.dispatchEvent(
+      new CustomEvent("ceoedge:select-challenge", { detail: prefill })
+    );
+    document
+      .getElementById("lets-talk")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   return (
     <div className="mt-10">
-      {/* Interactive 4-Step Selector */}
-      <div
-        role="tablist"
-        aria-label="Marketing Leak Audit Stages"
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-      >
+      {/* MOBILE LAYOUT: Inline Reveal Directly Below Selected Stage */}
+      <div className="space-y-3 lg:hidden">
         {AUDIT_STAGES.map((stage, index) => {
           const Icon = stage.icon;
           const isSelected = index === activeIndex;
 
           return (
-            <button
+            <div
               key={stage.id}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              onClick={() => setActiveIndex(index)}
-              className={`group flex flex-col items-start rounded-2xl border p-5 text-left transition-all ${
-                isSelected
-                  ? "border-[#0071E3] bg-[#0071E3] text-white shadow-sm"
-                  : "border-[#D2D2D7] bg-[#F5F5F7] text-[#1D1D1F] hover:border-[#0071E3]/50 hover:bg-[#FFFFFF]"
-              }`}
+              ref={(el) => {
+                itemRefs.current[stage.id] = el;
+              }}
+              className="scroll-mt-24"
             >
-              <div className="flex w-full items-center justify-between">
+              <button
+                type="button"
+                aria-expanded={isSelected}
+                onClick={() => handleSelect(index)}
+                className={`flex min-h-[44px] w-full items-center justify-between gap-4 rounded-2xl border p-4 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
+                  isSelected
+                    ? "border-[#0071E3] bg-[#0071E3] text-white"
+                    : "border-[#D2D2D7] bg-[#F5F5F7] text-[#1D1D1F] hover:border-[#0071E3]/50 hover:bg-[#FFFFFF]"
+                }`}
+              >
+                <div className="flex items-center gap-3.5">
+                  <span
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                      isSelected
+                        ? "bg-white/15 text-white"
+                        : "border border-[#D2D2D7] bg-[#FFFFFF] text-[#0071E3]"
+                    }`}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <div
+                      className={`text-[11px] font-semibold uppercase tracking-wider ${
+                        isSelected ? "text-white/85" : "text-[#6E6E73]"
+                      }`}
+                    >
+                      {stage.subtitle}
+                    </div>
+                    <div className="font-editorial text-lg font-semibold">
+                      {stage.name}
+                    </div>
+                  </div>
+                </div>
                 <span
-                  className={`flex h-10 w-10 items-center justify-center rounded-xl ${
-                    isSelected
-                      ? "bg-white/15 text-white"
-                      : "border border-[#D2D2D7] bg-[#FFFFFF] text-[#0071E3]"
-                  }`}
-                >
-                  <Icon className="h-5 w-5" />
-                </span>
-                <span
-                  className={`font-editorial text-xl font-semibold ${
+                  className={`font-editorial text-lg font-semibold ${
                     isSelected ? "text-white/80" : "text-[#1D1D1F]/30"
                   }`}
                 >
                   {stage.step}
                 </span>
-              </div>
+              </button>
 
-              <div
-                className={`mt-4 text-[11px] font-semibold uppercase tracking-wider ${
-                  isSelected ? "text-white/85" : "text-[#6E6E73]"
-                }`}
-              >
-                {stage.subtitle}
-              </div>
-              <div className="font-editorial mt-0.5 text-lg font-semibold">
-                {stage.name}
-              </div>
-            </button>
+              {isSelected && (
+                <div className="mt-3">
+                  <AuditDetailPanel
+                    stage={stage}
+                    onSelectLeak={handleSelectLeak}
+                  />
+                </div>
+              )}
+            </div>
           );
         })}
       </div>
 
-      {/* Active Diagnostic Detail Card */}
-      <div
-        role="tabpanel"
-        className="mt-6 rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-6 sm:p-10"
-      >
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-          {/* Left Side: Symptom & Root Cause */}
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D2D2D7] bg-[#FFFFFF] px-3.5 py-1 text-xs font-semibold text-[#0071E3]">
-              <CurrentIcon className="h-3.5 w-3.5" />
-              <span>
-                Stage {current.step} • {current.name} ({current.subtitle})
-              </span>
-            </div>
+      {/* DESKTOP LAYOUT: 4-Column Tab Selector + Active Panel */}
+      <div className="hidden lg:block">
+        <div
+          role="tablist"
+          aria-label="Marketing Leak Audit Stages"
+          className="grid gap-3 lg:grid-cols-4"
+        >
+          {AUDIT_STAGES.map((stage, index) => {
+            const Icon = stage.icon;
+            const isSelected = index === activeIndex;
 
-            <h3 className="font-editorial mt-4 text-2xl font-semibold text-[#1D1D1F] sm:text-3xl">
-              {current.question}
-            </h3>
-
-            <div className="mt-5 space-y-4">
-              <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">
-                  What This Looks Like in Your Business
+            return (
+              <button
+                key={stage.id}
+                id={`${baseId}-tab-${stage.id}`}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                aria-controls={`${baseId}-panel`}
+                onClick={() => handleSelect(index)}
+                className={`group flex flex-col items-start rounded-2xl border p-5 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2 ${
+                  isSelected
+                    ? "border-[#0071E3] bg-[#0071E3] text-white shadow-sm"
+                    : "border-[#D2D2D7] bg-[#F5F5F7] text-[#1D1D1F] hover:border-[#0071E3]/50 hover:bg-[#FFFFFF]"
+                }`}
+              >
+                <div className="flex w-full items-center justify-between">
+                  <span
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl ${
+                      isSelected
+                        ? "bg-white/15 text-white"
+                        : "border border-[#D2D2D7] bg-[#FFFFFF] text-[#0071E3]"
+                    }`}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span
+                    className={`font-editorial text-xl font-semibold ${
+                      isSelected ? "text-white/80" : "text-[#1D1D1F]/30"
+                    }`}
+                  >
+                    {stage.step}
+                  </span>
                 </div>
-                <p className="mt-1 text-base leading-relaxed text-[#1D1D1F]">
-                  {current.symptom}
-                </p>
-              </div>
 
-              <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">
-                  Where the Leak Usually Hides
-                </div>
-                <p className="mt-1 text-sm leading-relaxed text-[#6E6E73]">
-                  {current.hiddenLeak}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Side: What Tishan Checks & One-Click Form Prefill */}
-          <div className="rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-6 lg:col-span-5">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#1D1D1F]">
-              What We Check First
-            </div>
-
-            <ul className="mt-4 space-y-3">
-              {current.whatWeCheck.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-2.5 text-sm leading-relaxed text-[#1D1D1F]"
+                <div
+                  className={`mt-4 text-[11px] font-semibold uppercase tracking-wider ${
+                    isSelected ? "text-white/85" : "text-[#6E6E73]"
+                  }`}
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+                  {stage.subtitle}
+                </div>
+                <div className="font-editorial mt-0.5 text-lg font-semibold">
+                  {stage.name}
+                </div>
+              </button>
+            );
+          })}
+        </div>
 
-            <button
-              type="button"
-              onClick={handleSelectLeak}
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#005BB5]"
-            >
-              <span>Discuss This Leak With Tishan</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-
-            <p className="mt-2.5 text-center text-xs text-[#6E6E73]">
-              Pre-fills your challenge in the form below.
-            </p>
-          </div>
+        <div className="mt-6">
+          <AuditDetailPanel
+            stage={current}
+            onSelectLeak={handleSelectLeak}
+            panelId={`${baseId}-panel`}
+            labelledBy={`${baseId}-tab-${current.id}`}
+          />
         </div>
       </div>
     </div>

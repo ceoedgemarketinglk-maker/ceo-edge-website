@@ -10,6 +10,7 @@ interface CustomerScenario {
   diagnosis: string;
   firstStep: string;
   behindStrategy: string;
+  prefillChallenge: string;
   showReplyComparison?: boolean;
 }
 
@@ -24,6 +25,8 @@ const SCENARIOS: CustomerScenario[] = [
       "Clarify who your best customers are, what triggered their search, and whether your ads or posts speak directly to that problem.",
     behindStrategy:
       "We review your audience targeting, ad creative messaging, and search demand across Google and Meta so your budget reaches active buyers rather than passive scrollers.",
+    prefillChallenge:
+      "We are struggling to attract enough suitable new customers and want to focus our message and ads on active buyers.",
   },
   {
     id: "convert",
@@ -35,6 +38,8 @@ const SCENARIOS: CustomerScenario[] = [
       "Improve how your website and first reply answer practical questions around inclusions, timelines, and proof before asking for a commitment.",
     behindStrategy:
       "We audit your landing page clarity, lead form questions, and WhatsApp reply structure to remove friction between the initial enquiry and a confirmed sale.",
+    prefillChallenge:
+      "We are getting enquiries, but too many conversations stall before turning into confirmed sales.",
     showReplyComparison: true,
   },
   {
@@ -44,20 +49,24 @@ const SCENARIOS: CustomerScenario[] = [
     diagnosis:
       "Search on Google for the exact product or service your customers buy, using the words a normal buyer would type. If competitors appear first with clearer offers, stronger reviews, or pages built around specific buyer questions, customers will naturally contact them before they ever see your business.",
     firstStep:
-      "Strengthen your visibility on high intent searches and make sure the page visitors land on immediately proves why your business is the safer choice.",
+      "Strengthen your visibility on high-intent searches and make sure the page visitors land on immediately proves why your business is the safer choice.",
     behindStrategy:
-      "We align Google Search Ads, local SEO, and dedicated service pages around high intent buyer keywords so you capture demand at the exact moment customers are comparing options.",
+      "We align Google Search Ads, local SEO, and dedicated service pages around high-intent buyer keywords so you capture demand at the exact moment customers are comparing options.",
+    prefillChallenge:
+      "Competitors are showing up before us when buyers search online, and we want to capture more high-intent demand.",
   },
   {
     id: "tracking",
     label: "I'm spending money on marketing but don't know what's working.",
     headline: "Connect your enquiries to actual paid sales.",
     diagnosis:
-      "When a new customer pays an invoice or places an order, can you trace back which ad, search, or post brought them in? Clicking boost or looking at likes and reach tells you who saw an ad, not which activity actually produced paying customers.",
+      "When a new customer pays an invoice or places an order, can you trace back which ad, search, or post brought them in? Boosting posts or looking at likes and reach tells you who saw an ad, not which activity actually produced paying customers.",
     firstStep:
       "Connect your enquiry channels to real sales outcomes so you can stop spending on what brings noise and double down on what brings revenue.",
     behindStrategy:
       "We set up clean conversion tracking with Google Analytics 4 and Google Tag Manager, then match tracked enquiries against actual sales records to measure true customer acquisition cost.",
+    prefillChallenge:
+      "We are spending on marketing, but we do not have clear visibility into which ads or channels are actually bringing paying customers.",
   },
 ];
 
@@ -106,7 +115,13 @@ function ReplyComparison() {
   );
 }
 
-function DiagnosticCard({ scenario }: { scenario: CustomerScenario }) {
+function DiagnosticCard({
+  scenario,
+  onBookCall,
+}: {
+  scenario: CustomerScenario;
+  onBookCall: (prefill: string) => void;
+}) {
   return (
     <div className="rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-6 sm:p-8">
       <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
@@ -133,7 +148,7 @@ function DiagnosticCard({ scenario }: { scenario: CustomerScenario }) {
       </div>
 
       <details className="group mt-4 rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] px-4 py-3">
-        <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[#1D1D1F] focus:outline-none [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[#1D1D1F] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] [&::-webkit-details-marker]:hidden">
           <span>Behind the Strategy</span>
           <ChevronDown className="h-4 w-4 text-[#6E6E73] transition-transform duration-200 group-open:rotate-180" />
         </summary>
@@ -143,13 +158,14 @@ function DiagnosticCard({ scenario }: { scenario: CustomerScenario }) {
       </details>
 
       <div className="mt-6">
-        <a
-          href="/#lets-talk"
+        <button
+          type="button"
+          onClick={() => onBookCall(scenario.prefillChallenge)}
           className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[#005BB5] sm:w-auto"
         >
-          Let’s Look at Your Business
+          Book a Free Call
           <ArrowRight className="h-4 w-4" />
-        </a>
+        </button>
       </div>
     </div>
   );
@@ -165,7 +181,6 @@ export default function CustomerCheck() {
   function handleSelect(id: string) {
     setSelectedId(id);
 
-    // Smoothly keep the selected card in view on mobile screens
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
       requestAnimationFrame(() => {
         itemRefs.current[id]?.scrollIntoView({
@@ -174,6 +189,15 @@ export default function CustomerCheck() {
         });
       });
     }
+  }
+
+  function handleBookCall(prefill: string) {
+    window.dispatchEvent(
+      new CustomEvent("ceoedge:select-challenge", { detail: prefill })
+    );
+    document
+      .getElementById("lets-talk")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   return (
@@ -194,7 +218,7 @@ export default function CustomerCheck() {
                 type="button"
                 onClick={() => handleSelect(item.id)}
                 aria-expanded={isSelected}
-                className={`flex min-h-[44px] w-full items-center gap-4 rounded-2xl border p-4 text-left transition-all ${
+                className={`flex min-h-[44px] w-full items-center gap-4 rounded-2xl border p-4 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                   isSelected
                     ? "border-[#0071E3] bg-[#FFFFFF] ring-1 ring-[#0071E3]/20"
                     : "border-[#D2D2D7] bg-[#FFFFFF] hover:border-[#86868B]"
@@ -218,7 +242,10 @@ export default function CustomerCheck() {
 
               {isSelected && (
                 <div className="mt-3">
-                  <DiagnosticCard scenario={item} />
+                  <DiagnosticCard
+                    scenario={item}
+                    onBookCall={handleBookCall}
+                  />
                 </div>
               )}
             </div>
@@ -237,7 +264,7 @@ export default function CustomerCheck() {
                 type="button"
                 onClick={() => handleSelect(item.id)}
                 aria-pressed={isSelected}
-                className={`flex min-h-[44px] w-full items-center gap-4 rounded-2xl border p-5 text-left transition-all ${
+                className={`flex min-h-[44px] w-full items-center gap-4 rounded-2xl border p-5 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                   isSelected
                     ? "border-[#0071E3] bg-[#FFFFFF] ring-1 ring-[#0071E3]/20"
                     : "border-[#D2D2D7] bg-[#FFFFFF] hover:border-[#86868B]"
@@ -263,7 +290,10 @@ export default function CustomerCheck() {
         </div>
 
         <div className="lg:col-span-7">
-          <DiagnosticCard scenario={activeScenario} />
+          <DiagnosticCard
+            scenario={activeScenario}
+            onBookCall={handleBookCall}
+          />
         </div>
       </div>
     </div>

@@ -1,185 +1,155 @@
 import fs from "fs";
 import path from "path";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import FounderPortrait from "@/components/FounderPortrait";
 import CustomerCheck from "@/components/CustomerCheck";
-import ClientStoriesCarousel from "@/components/ClientStoriesCarousel";
 import InquirySection from "@/components/InquirySection";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "CEO Edge Marketing | Marketing Strategy with Tishan Samaranayake",
+  title: "CEO Edge Marketing | Marketing Strategy & Paid Ads",
   description:
-    "Find out why customers hesitate and what to improve in your ads, website and follow up. Talk to Tishan Samaranayake at CEO Edge Marketing.",
+    "Marketing strategy and campaign management across Google, Facebook, Instagram and LinkedIn. Work directly with Tishan Samaranayake at CEO Edge Marketing.",
   path: "/",
 });
 
-const HOW_I_WORK_STEPS = [
+const SERVICES_LIST = [
   {
-    step: "01",
-    title: "Understand",
-    description: "Find out what customers need and why they choose you.",
-  },
-  {
-    step: "02",
-    title: "Attract",
-    description: "Reach the right people when your offer is relevant to them.",
-  },
-  {
-    step: "03",
-    title: "Convert",
-    description: "Make it easy to ask a question, request a quote or book.",
-  },
-  {
-    step: "04",
-    title: "Improve",
+    title: "Marketing Strategy",
     description:
-      "See which enquiries turn into paid work and use that to guide your next move.",
-  },
-];
-
-const SOLUTIONS_CARDS = [
-  {
-    title: "Customer Journey Strategy",
-    description:
-      "Find out why people hesitate and decide what to change first in your offer, website or follow up.",
-    technicalLine: "Customer research · Positioning · Marketing strategy",
+      "Clarify your customer focus, offer and enquiry journey through a focused strategy session and written 90-Day Priority Plan.",
     href: "/solutions/customer-journey-strategy/",
   },
   {
-    title: "Google Growth",
+    title: "Google Ads Management",
     description:
-      "Help people find your business when they search for the products or services you offer.",
-    technicalLine: "Google Ads · SEO · Conversion tracking",
+      "Campaign research, setup, ad copy, conversion tracking and ongoing optimisation to reach people searching for what you offer.",
     href: "/solutions/google-growth/",
   },
   {
-    title: "Meta Growth",
+    title: "Facebook & Instagram Advertising",
     description:
-      "Show people how your product or service fits their lives and give them a reason to come back.",
-    technicalLine: "Facebook Ads · Instagram Ads · Retargeting",
+      "Monthly campaign management with ad copy, design and video support scoped to what your business needs.",
     href: "/solutions/meta-growth/",
   },
   {
-    title: "LinkedIn B2B",
+    title: "LinkedIn Ads Management",
     description:
-      "Build credibility with the people who research, recommend and approve purchases for their business.",
-    technicalLine: "LinkedIn Ads · B2B lead generation · Personal branding",
+      "Monthly B2B campaign management, including audience planning, creative support and performance review.",
     href: "/solutions/linkedin-b2b/",
   },
 ];
 
-const CLIENT_STORY_PROMPTS = [
+const HOW_WE_WORK_STEPS = [
   {
-    client: "KeepUp Elevators",
-    slug: "keepup-elevators",
-    question:
-      "How do homeowners and builders compare safety, shaft space, and maintenance before requesting an elevator site inspection?",
+    step: "01",
+    title: "Review your situation.",
+    description:
+      "Understand your offer, existing marketing and where customer enquiries are slowing down.",
   },
   {
-    client: "CEO Global",
-    slug: "ceo-global",
-    question:
-      "What reassures a business owner to trust an external firm with tax compliance, bookkeeping, and statutory filings?",
+    step: "02",
+    title: "Agree the work and costs.",
+    description:
+      "Confirm whether a strategy session or monthly campaign management fits best, along with responsibilities and budget.",
   },
   {
-    client: "Matha Land Solutions",
-    slug: "matha-land-solutions",
-    question:
-      "What does a land buyer need to verify about location, clear deeds, and neighborhood growth before booking a site visit?",
-  },
-  {
-    client: "Senodha Foods",
-    slug: "senodha-foods",
-    question:
-      "How do hotels, offices, and distributors evaluate bulk creamer, sugar packets, and mango or guava drink mixes before placing recurring orders?",
-  },
-  {
-    client: "Dilcia Homemade Sweet Bakes",
-    slug: "dilcia-homemade-sweet-bakes",
-    question:
-      "How do you turn social media browsers into confirmed celebration cake orders without endless back and forth on prices?",
-  },
-  {
-    client: "Aparakka Products",
-    slug: "aparakka-products",
-    question:
-      "How do you help a household choose the right spice packs and place their first repeat order directly through WhatsApp?",
-  },
-  {
-    client: "Nenasala Peradeniya",
-    slug: "nenasala-peradeniya",
-    question:
-      "What helps students and parents choose the right course intake with confidence when comparing local training institutes?",
+    step: "03",
+    title: "Deliver and review.",
+    description:
+      "Complete the agreed work and use enquiry quality and sales feedback to guide your next priorities.",
   },
 ];
 
-function findLogoFile(slug: string): string | null {
-  const extensions = ["png", "webp", "jpg", "jpeg", "svg"];
+const FEATURED_PROJECT = {
+  client: "KeepUp Elevators",
+  slug: "keepup-elevators",
+  serviceTag: "Meta Ads & Enquiry Journey",
+  summary:
+    "Paired Meta advertising with structured landing-page information and project questions so homeowners and builders started conversations with the context needed for quotations.",
+  contribution:
+    "Reviewed buyer questions around safety, shaft space and maintenance, then aligned ad messaging with the quotation process.",
+  href: "/stories/#keepup-elevators",
+};
+
+const SECONDARY_PROJECTS = [
+  {
+    client: "SupplementShop",
+    serviceTag: "Google Search Ads",
+    summary:
+      "Structured Google Search campaigns, conversion tracking and product pages around relevant buyer searches.",
+    href: "/stories/#supplementshop",
+  },
+  {
+    client: "Senodha Foods",
+    serviceTag: "B2B Offer & Quotation Structure",
+    summary:
+      "Organised wholesale quotation details across quantities, serving economics and delivery terms for commercial buyers.",
+    href: "/stories/",
+  },
+];
+
+function findAsset(folder: string, slug: string): string | null {
+  const extensions = ["webp", "png", "jpg", "jpeg", "svg"];
   for (const ext of extensions) {
     const filePath = path.join(
       process.cwd(),
       "public",
       "images",
-      "logos",
+      folder,
       `${slug}.${ext}`
     );
     if (fs.existsSync(filePath)) {
-      return `/images/logos/${slug}.${ext}`;
+      return `/images/${folder}/${slug}.${ext}`;
     }
   }
   return null;
 }
 
 export default function HomePage() {
-  const storiesWithLogos = CLIENT_STORY_PROMPTS.map((item) => ({
-    client: item.client,
-    question: item.question,
-    logoSrc: findLogoFile(item.slug),
-  }));
+  const featuredLogo = findAsset("logos", FEATURED_PROJECT.slug);
 
   return (
     <>
-      {/* 01 · HERO */}
-      <section className="bg-[#FFFFFF] pb-16 pt-10 sm:pb-24 sm:pt-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            {/* Left Copy */}
+      {/* 01 · PERSONAL HERO */}
+      <section className="bg-[#FFFFFF] py-12 sm:py-[72px]">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h1 className="font-editorial text-3xl font-semibold leading-[1.12] tracking-tight text-[#1D1D1F] sm:text-5xl">
-                Running ads is easy. What makes customers choose you?
+              <h1 className="font-editorial text-[34px] font-bold leading-[1.16] tracking-tight text-[#1D1D1F] sm:text-[52px] sm:leading-[1.14]">
+                Marketing strategy and ads built around your customers.
               </h1>
 
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#6E6E73]">
-                Hi, I’m Tishan Samaranayake. I help business owners understand
-                their customers and turn those insights into effective marketing
-                strategies across Google, Meta and LinkedIn.
+              <p className="mt-5 max-w-2xl text-[17px] leading-[1.6] text-[#6E6E73] sm:text-[18px]">
+                I’m Tishan Samaranayake. I help business owners decide who to
+                target, what to say and where to invest, and manage campaigns
+                across Google, Facebook, Instagram and LinkedIn.
               </p>
 
-              <p className="mt-4 text-sm font-medium text-[#1D1D1F]">
-                Tishan Samaranayake &nbsp;|&nbsp; Founder &amp; Marketing
-                Strategist
+              <p className="mt-3.5 text-base leading-[1.6] text-[#1D1D1F]">
+                Start with a focused strategy review or discuss ongoing campaign
+                management.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href="/#lets-talk"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0071E3] px-7 py-4 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#005BB5]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#0071E3] px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[#005BB5]"
                 >
-                  Let’s Talk About Your Business
+                  Book a Free 15-Minute Chat
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
-                  href="/#customer-check"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D2D2D7] bg-[#F5F5F7] px-6 py-4 text-sm font-semibold text-[#1D1D1F] transition-colors hover:bg-[#E8E8ED]"
+                  href="/#selected-work"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 px-3 py-2 text-base font-semibold text-[#0071E3] transition-colors hover:text-[#005BB5]"
                 >
-                  Take the 60 Second Customer Check
+                  Explore Client Work
                 </a>
               </div>
             </div>
 
-            {/* Right Visual: Founder Portrait */}
             <div className="lg:col-span-5">
               <FounderPortrait />
             </div>
@@ -187,128 +157,164 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02 · THE CUSTOMER'S POINT OF VIEW */}
-      <section className="border-y border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            {/* Story Copy */}
-            <div className="lg:col-span-6">
-              <div className="space-y-1 text-lg font-medium text-[#6E6E73] sm:text-xl">
-                <p>They saw your ad.</p>
-                <p>They visited your website.</p>
-                <p>They even messaged to ask for the price.</p>
-              </div>
-
-              <h2 className="font-editorial mt-5 text-3xl font-semibold leading-tight text-[#1D1D1F] sm:text-4xl">
-                So, why didn’t they buy?
+      {/* 02 · SELECTED CLIENT WORK (1 FEATURED + 2 LINKS) */}
+      <section
+        id="selected-work"
+        className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#F5F5F7] py-12 sm:py-[72px]"
+      >
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+                Selected Client Work
+              </span>
+              <h2 className="font-editorial mt-2 text-[28px] font-bold leading-[1.25] text-[#1D1D1F] sm:text-[36px]">
+                Real projects. Practical decisions.
               </h2>
-
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-[#6E6E73] sm:text-lg">
-                <p>
-                  Imagine you’re the customer. You message two businesses on
-                  WhatsApp asking for a quote. One drops a bare price with no
-                  context. The other explains what’s included, shares similar
-                  work and tells you when they can start.
-                </p>
-                <p className="font-semibold text-[#1D1D1F]">
-                  Which one would you feel comfortable paying?
-                </p>
-                <p>
-                  That’s where my work begins. I look at what your customer saw,
-                  what they asked and where trust breaks down between the first
-                  enquiry and the sale.
-                </p>
-              </div>
             </div>
+            <Link
+              href="/stories/"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-base font-semibold text-[#0071E3] hover:text-[#005BB5]"
+            >
+              Read all client stories
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
 
-            {/* Coded WhatsApp / Enquiry Chat Comparison (Currency Free) */}
+          {/* Featured Project */}
+          <div className="mt-8 grid items-center gap-8 border-t border-[#D2D2D7] pt-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <div
-                aria-label="Comparison of two business replies to a customer price enquiry"
-                className="mx-auto max-w-md rounded-[2rem] border border-[#D2D2D7] bg-[#FFFFFF] p-5 shadow-md sm:p-6"
-              >
-                {/* Top Chat Header */}
-                <div className="flex items-center justify-between border-b border-[#D2D2D7]/70 pb-3.5">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F5F7] text-xs font-bold text-[#1D1D1F]">
-                      C
+              <div className="flex aspect-[4/3] w-full flex-col justify-between rounded-2xl bg-[#FFFFFF] p-7 sm:p-9">
+                <div className="flex items-center justify-between gap-4">
+                  {featuredLogo ? (
+                    <img
+                      src={featuredLogo}
+                      alt={`${FEATURED_PROJECT.client} logo`}
+                      className="h-10 w-auto object-contain"
+                    />
+                  ) : (
+                    <span className="font-editorial text-2xl font-bold text-[#1D1D1F]">
+                      {FEATURED_PROJECT.client}
                     </span>
-                    <div>
-                      <div className="text-xs font-semibold text-[#1D1D1F]">
-                        Prospective Customer
-                      </div>
-                      <div className="text-[11px] text-[#6E6E73]">
-                        WhatsApp / Website Enquiry
-                      </div>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[11px] font-medium text-[#6E6E73]">
-                    2 Replies
+                  )}
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+                    {FEATURED_PROJECT.serviceTag}
                   </span>
                 </div>
 
-                {/* Incoming Customer Bubble */}
-                <div className="mt-4">
-                  <div className="inline-block max-w-[85%] rounded-2xl rounded-tl-sm border border-[#D2D2D7] bg-[#F5F5F7] px-4 py-2.5 text-sm text-[#1D1D1F]">
-                    Hi, I saw your ad. How much do you charge for this?
-                  </div>
-                  <div className="mt-1 text-[11px] text-[#86868B]">
-                    Customer · 2:10 PM
-                  </div>
-                </div>
-
-                {/* Contrasting Replies */}
-                <div className="mt-4 space-y-3">
-                  {/* Typical Reply */}
-                  <div className="rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7]/70 p-3.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73]">
-                        Typical Reply · Ghosted
-                      </span>
-                      <span className="text-[11px] text-[#86868B]">
-                        Seen 2:14 PM
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-sm text-[#1D1D1F]/80">
-                      &ldquo;Our standard package starts from [Price]. Let us
-                      know if interested.&rdquo;
-                    </p>
-                  </div>
-
-                  {/* Trust Building Reply */}
-                  <div className="rounded-2xl border border-[#0071E3] bg-[#FFFFFF] p-4 shadow-xs ring-1 ring-[#0071E3]/15">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0071E3]">
-                        Strategy Led Reply · Converts
-                      </span>
-                      <span className="rounded-full bg-[#0071E3]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0071E3]">
-                        Builds Trust
-                      </span>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[#1D1D1F]">
-                      &ldquo;Happy to share exact pricing. Here is what’s
-                      included, two recent examples like yours, and our next
-                      available start date. Which option fits best?&rdquo;
-                    </p>
-                  </div>
+                <div className="border-t border-[#D2D2D7] pt-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">
+                    Contribution
+                  </p>
+                  <p className="mt-1.5 text-base leading-[1.6] text-[#1D1D1F]">
+                    {FEATURED_PROJECT.contribution}
+                  </p>
                 </div>
               </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">
+                Featured Project
+              </span>
+              <h3 className="font-editorial mt-2 text-2xl font-bold text-[#1D1D1F] sm:text-3xl">
+                {FEATURED_PROJECT.client}
+              </h3>
+              <p className="mt-3.5 text-base leading-[1.6] text-[#6E6E73] sm:text-[17px]">
+                {FEATURED_PROJECT.summary}
+              </p>
+              <div className="mt-6">
+                <Link
+                  href={FEATURED_PROJECT.href}
+                  className="inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-[#0071E3] hover:text-[#005BB5]"
+                >
+                  Read the project story
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Two Smaller Project Links Underneath */}
+          <div className="mt-8 grid gap-6 border-t border-[#D2D2D7] pt-6 sm:grid-cols-2">
+            {SECONDARY_PROJECTS.map((project) => (
+              <Link
+                key={project.client}
+                href={project.href}
+                className="group flex items-start justify-between gap-4 py-2 transition-colors"
+              >
+                <div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+                    {project.serviceTag}
+                  </div>
+                  <h3 className="font-editorial mt-1 text-xl font-semibold text-[#1D1D1F] group-hover:text-[#0071E3]">
+                    {project.client}
+                  </h3>
+                  <p className="mt-1.5 text-[15px] leading-[1.6] text-[#6E6E73]">
+                    {project.summary}
+                  </p>
+                </div>
+                <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-[#6E6E73] transition-transform group-hover:translate-x-1 group-hover:text-[#0071E3]" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 03 · SERVICES (INTRO ON LEFT, 4 STACKED ROWS ON RIGHT) */}
+      <section className="border-t border-[#D2D2D7] bg-[#FFFFFF] py-12 sm:py-[72px]">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+                What I Can Help With
+              </span>
+              <h2 className="font-editorial mt-2 text-[28px] font-bold leading-[1.25] text-[#1D1D1F] sm:text-[36px]">
+                Four ways we can work on your growth.
+              </h2>
+              <p className="mt-3 text-base leading-[1.6] text-[#6E6E73]">
+                Clear monthly campaign management or a focused strategy session,
+                with no bloated retainers.
+              </p>
+            </div>
+
+            <div className="divide-y divide-[#D2D2D7] border-y border-[#D2D2D7] lg:col-span-8">
+              {SERVICES_LIST.map((service) => (
+                <Link
+                  key={service.title}
+                  href={service.href}
+                  className="group flex items-start justify-between gap-6 py-6 transition-colors"
+                >
+                  <div>
+                    <h3 className="font-editorial text-[20px] font-semibold text-[#1D1D1F] transition-colors group-hover:text-[#0071E3]">
+                      {service.title}
+                    </h3>
+                    <p className="mt-1.5 text-base leading-[1.6] text-[#6E6E73]">
+                      {service.description}
+                    </p>
+                  </div>
+                  <ArrowRight className="mt-1 h-5 w-5 shrink-0 text-[#6E6E73] transition-transform group-hover:translate-x-1 group-hover:text-[#0071E3]" />
+                </Link>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 03 · 60 SECOND CUSTOMER CHECK */}
+      {/* 04 · CUSTOMER CHECK */}
       <section
         id="customer-check"
-        className="scroll-mt-20 bg-[#FFFFFF] py-16 sm:py-24"
+        className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#F5F5F7] py-8 sm:py-10"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <h2 className="font-editorial text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
-              What’s happening in your business?
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+              Quick Diagnostic
+            </span>
+            <h2 className="font-editorial mt-2 text-[28px] font-bold leading-[1.25] text-[#1D1D1F] sm:text-[36px]">
+              Where is your marketing losing momentum?
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#6E6E73] sm:text-lg">
+            <p className="mt-2.5 text-base leading-[1.6] text-[#6E6E73] sm:text-[17px]">
               Choose the situation that sounds most familiar. I’ll show you what
               I’d check first.
             </p>
@@ -318,135 +324,85 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 04 · HOW I WORK */}
+      {/* 05 · HOW WE WORK TOGETHER (3 COMPACT NUMBERED ROWS) */}
       <section
         id="how-we-work"
-        className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24"
+        className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#FFFFFF] py-8 sm:py-10"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <h2 className="font-editorial text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
-                Good marketing starts with understanding people.
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+                Process
+              </span>
+              <h2 className="font-editorial mt-2 text-[28px] font-bold leading-[1.25] text-[#1D1D1F] sm:text-[36px]">
+                How we work together
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#6E6E73] sm:text-lg">
-                Every business is different. So is the way its customers make
-                decisions.
-              </p>
             </div>
-            <a
-              href="/solutions/customer-journey-strategy/"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071E3] hover:text-[#005BB5]"
-            >
-              Explore How I Work
-              <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {HOW_I_WORK_STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-6"
-              >
-                <div className="font-editorial text-sm font-semibold text-[#0071E3]">
-                  {item.step}
-                </div>
-                <h3 className="font-editorial mt-2 text-xl font-semibold text-[#1D1D1F]">
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#6E6E73]">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 05 · SOLUTIONS */}
-      <section className="border-t border-[#D2D2D7] bg-[#FFFFFF] py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <h2 className="font-editorial text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
-              How I can help your business grow.
-            </h2>
-          </div>
-
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {SOLUTIONS_CARDS.map((card) => (
-              <a
-                key={card.title}
-                href={card.href}
-                className="group flex flex-col justify-between rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-7 transition-all hover:border-[#0071E3] hover:bg-[#FFFFFF] hover:shadow-sm"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <h3 className="font-editorial text-2xl font-semibold text-[#1D1D1F] group-hover:text-[#0071E3]">
-                      {card.title}
+            <div className="divide-y divide-[#D2D2D7] border-y border-[#D2D2D7] lg:col-span-8">
+              {HOW_WE_WORK_STEPS.map((item) => (
+                <div
+                  key={item.step}
+                  className="flex flex-col gap-1.5 py-5 sm:flex-row sm:items-baseline sm:gap-6"
+                >
+                  <span className="font-editorial text-sm font-bold text-[#0071E3]">
+                    {item.step}
+                  </span>
+                  <div className="sm:w-56 sm:shrink-0">
+                    <h3 className="font-editorial text-[19px] font-semibold text-[#1D1D1F]">
+                      {item.title}
                     </h3>
-                    <ArrowRight className="h-5 w-5 shrink-0 text-[#6E6E73] transition-transform group-hover:translate-x-1 group-hover:text-[#0071E3]" />
                   </div>
-                  <p className="mt-3 text-base leading-relaxed text-[#1D1D1F]/85">
-                    {card.description}
+                  <p className="text-base leading-[1.6] text-[#6E6E73]">
+                    {item.description}
                   </p>
                 </div>
-
-                <p className="mt-6 border-t border-[#D2D2D7]/80 pt-4 text-xs font-medium text-[#86868B]">
-                  {card.technicalLine}
-                </p>
-              </a>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 06 · CLIENT STORIES AND FOUNDER */}
-      <section className="border-t border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <h2 className="font-editorial text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
-                Real businesses. Real customer challenges.
-              </h2>
-            </div>
-            <a
-              href="/stories/"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071E3] hover:text-[#005BB5]"
-            >
-              Explore Client Stories
-              <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-
-          {/* 3-Card Horizontal Scroll Carousel */}
-          <ClientStoriesCarousel items={storiesWithLogos} />
-
-          {/* Direct Founder Commitment Block */}
-          <div className="mt-12 flex flex-col justify-between gap-6 rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-8 sm:flex-row sm:items-center sm:p-10">
-            <div className="max-w-2xl">
-              <h3 className="font-editorial text-2xl font-semibold text-[#1D1D1F] sm:text-3xl">
+      {/* 06 · DIRECT ACCESS + ENGAGEMENT ROUTES + CONTACT */}
+      <section className="border-t border-[#D2D2D7] bg-[#F5F5F7] pt-8 sm:pt-10">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+          <div className="grid gap-6 border-b border-[#D2D2D7] pb-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <h2 className="font-editorial text-[28px] font-bold leading-[1.25] text-[#1D1D1F] sm:text-[36px]">
                 You’ll work directly with me.
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-[#6E6E73]">
-                I’ll take the time to understand your business, guide your
-                marketing strategy and explain what the results mean for your
-                next decision.
+              </h2>
+              <p className="mt-2.5 text-base leading-[1.6] text-[#6E6E73] sm:text-[17px]">
+                I review your business, lead the strategy and explain what the
+                results mean for your next decision. Start with a free 15-minute
+                intro chat.
               </p>
             </div>
-            <a
-              href="/about/"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-[#D2D2D7] bg-[#F5F5F7] px-6 py-3.5 text-sm font-semibold text-[#1D1D1F] transition-colors hover:border-[#0071E3] hover:bg-[#FFFFFF] hover:text-[#0071E3]"
-            >
-              Get to Know Me
-              <ArrowRight className="h-4 w-4" />
-            </a>
+
+            <div className="space-y-3.5 lg:col-span-6">
+              <div className="border-l-2 border-[#0071E3] pl-4">
+                <h3 className="font-editorial text-base font-semibold text-[#1D1D1F]">
+                  Strategy
+                </h3>
+                <p className="mt-1 text-base leading-[1.6] text-[#6E6E73]">
+                  A paid working session with a written 90-Day Priority Plan.
+                </p>
+              </div>
+              <div className="border-l-2 border-[#0071E3] pl-4">
+                <h3 className="font-editorial text-base font-semibold text-[#1D1D1F]">
+                  Campaign management
+                </h3>
+                <p className="mt-1 text-base leading-[1.6] text-[#6E6E73]">
+                  An agreed monthly scope across Google, Meta or LinkedIn, with
+                  creative support where needed.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* 07 · CONTACT */}
-      <InquirySection />
+        <InquirySection />
+      </section>
     </>
   );
 }

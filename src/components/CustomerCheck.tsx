@@ -10,6 +10,7 @@ interface CustomerScenario {
   diagnosis: string;
   firstStep: string;
   behindStrategy: string;
+  showReplyComparison?: boolean;
 }
 
 const SCENARIOS: CustomerScenario[] = [
@@ -27,13 +28,14 @@ const SCENARIOS: CustomerScenario[] = [
   {
     id: "convert",
     label: "I'm getting enquiries but very few sales.",
-    headline: "Fix what happens right after they ask for the price.",
+    headline: "Check where the conversation stops.",
     diagnosis:
-      "Look at the last ten enquiries you received on WhatsApp, phone, or email. When someone asks for the price, do you reply with a bare number or do you explain what is included, show relevant proof, and guide the next step? Enquiries usually stall when buyers feel uncertain about value or what happens next.",
+      "Review your last ten enquiries. Did the customer stop replying before receiving a quote, immediately after seeing the price, or while waiting for more information? That tells us whether to investigate enquiry quality, offer clarity or follow-up first.",
     firstStep:
       "Improve how your website and first reply answer practical questions around inclusions, timelines, and proof before asking for a commitment.",
     behindStrategy:
       "We audit your landing page clarity, lead form questions, and WhatsApp reply structure to remove friction between the initial enquiry and a confirmed sale.",
+    showReplyComparison: true,
   },
   {
     id: "competitors",
@@ -59,9 +61,54 @@ const SCENARIOS: CustomerScenario[] = [
   },
 ];
 
+function ReplyComparison() {
+  return (
+    <div
+      aria-label="Illustrative comparison of two replies to a customer price enquiry"
+      className="mt-5 rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-4 sm:p-5"
+    >
+      <div className="flex items-center justify-between gap-2 border-b border-[#D2D2D7]/70 pb-3">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+          Illustrative comparison
+        </span>
+        <span className="text-xs text-[#6E6E73]">
+          WhatsApp / Website Enquiry
+        </span>
+      </div>
+
+      <div className="mt-3.5 rounded-xl border border-[#D2D2D7] bg-[#F5F5F7] px-3.5 py-2.5 text-sm text-[#1D1D1F]">
+        &ldquo;Hi, I saw your ad. How much do you charge for this?&rdquo;
+      </div>
+
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="border-l-2 border-[#D2D2D7] pl-3.5">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#6E6E73]">
+            Price-only reply
+          </div>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#1D1D1F]/85">
+            &ldquo;Our standard package starts from [Price]. Let us know if
+            interested.&rdquo;
+          </p>
+        </div>
+
+        <div className="border-l-2 border-[#0071E3] pl-3.5">
+          <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+            Reply with useful context
+          </div>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#1D1D1F]">
+            &ldquo;Happy to share exact pricing. Here is what’s included, two
+            recent examples like yours, and our next available start date. Which
+            option fits best?&rdquo;
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function DiagnosticCard({ scenario }: { scenario: CustomerScenario }) {
   return (
-    <div className="rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-6 sm:p-8">
+    <div className="rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-6 sm:p-8">
       <div className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
         What I’d Check First
       </div>
@@ -70,25 +117,27 @@ function DiagnosticCard({ scenario }: { scenario: CustomerScenario }) {
         {scenario.headline}
       </h3>
 
-      <p className="mt-3.5 text-sm leading-relaxed text-[#6E6E73] sm:text-base">
+      <p className="mt-3.5 text-base leading-[1.6] text-[#6E6E73]">
         {scenario.diagnosis}
       </p>
 
-      <div className="mt-5 rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-4">
+      {scenario.showReplyComparison && <ReplyComparison />}
+
+      <div className="mt-5 rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-4">
         <div className="text-xs font-bold uppercase tracking-wider text-[#1D1D1F]">
           Practical Next Step
         </div>
-        <p className="mt-1.5 text-sm leading-relaxed text-[#1D1D1F]/90">
+        <p className="mt-1.5 text-[15px] leading-[1.6] text-[#1D1D1F]/90">
           {scenario.firstStep}
         </p>
       </div>
 
       <details className="group mt-4 rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] px-4 py-3">
-        <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold text-[#1D1D1F] focus:outline-none [&::-webkit-details-marker]:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[#1D1D1F] focus:outline-none [&::-webkit-details-marker]:hidden">
           <span>Behind the Strategy</span>
           <ChevronDown className="h-4 w-4 text-[#6E6E73] transition-transform duration-200 group-open:rotate-180" />
         </summary>
-        <p className="mt-2.5 border-t border-[#D2D2D7]/70 pt-2.5 text-xs leading-relaxed text-[#6E6E73] sm:text-sm">
+        <p className="mt-2.5 border-t border-[#D2D2D7]/70 pt-2.5 text-sm leading-relaxed text-[#6E6E73]">
           {scenario.behindStrategy}
         </p>
       </details>
@@ -96,7 +145,7 @@ function DiagnosticCard({ scenario }: { scenario: CustomerScenario }) {
       <div className="mt-6">
         <a
           href="/#lets-talk"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-6 py-3.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#005BB5] sm:w-auto"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[#005BB5] sm:w-auto"
         >
           Let’s Look at Your Business
           <ArrowRight className="h-4 w-4" />
@@ -128,9 +177,9 @@ export default function CustomerCheck() {
   }
 
   return (
-    <div className="mt-10">
+    <div className="mt-8">
       {/* MOBILE LAYOUT: Inline Accordion Reveal Directly Under Clicked Option */}
-      <div className="space-y-3.5 lg:hidden">
+      <div className="space-y-3 lg:hidden">
         {SCENARIOS.map((item) => {
           const isSelected = item.id === selectedId;
           return (
@@ -145,21 +194,21 @@ export default function CustomerCheck() {
                 type="button"
                 onClick={() => handleSelect(item.id)}
                 aria-expanded={isSelected}
-                className={`flex w-full items-center gap-4 rounded-2xl border p-5 text-left transition-all ${
+                className={`flex min-h-[44px] w-full items-center gap-4 rounded-2xl border p-4 text-left transition-all ${
                   isSelected
-                    ? "border-[#0071E3] bg-[#F5F5F7] shadow-xs ring-1 ring-[#0071E3]/20"
+                    ? "border-[#0071E3] bg-[#FFFFFF] ring-1 ring-[#0071E3]/20"
                     : "border-[#D2D2D7] bg-[#FFFFFF] hover:border-[#86868B]"
                 }`}
               >
                 <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                     isSelected
                       ? "border-[#0071E3] bg-[#0071E3]"
                       : "border-[#86868B] bg-[#FFFFFF]"
                   }`}
                 >
                   {isSelected && (
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#FFFFFF]" />
+                    <span className="h-2 w-2 rounded-full bg-[#FFFFFF]" />
                   )}
                 </span>
                 <span className="text-base font-medium leading-snug text-[#1D1D1F]">
@@ -179,7 +228,7 @@ export default function CustomerCheck() {
 
       {/* DESKTOP LAYOUT: Side-by-Side Options & Answer Panel */}
       <div className="hidden lg:grid lg:grid-cols-12 lg:items-start lg:gap-8">
-        <div className="space-y-3.5 lg:col-span-5">
+        <div className="space-y-3 lg:col-span-5">
           {SCENARIOS.map((item) => {
             const isSelected = item.id === selectedId;
             return (
@@ -188,21 +237,21 @@ export default function CustomerCheck() {
                 type="button"
                 onClick={() => handleSelect(item.id)}
                 aria-pressed={isSelected}
-                className={`flex w-full items-center gap-4 rounded-2xl border p-5 text-left transition-all ${
+                className={`flex min-h-[44px] w-full items-center gap-4 rounded-2xl border p-5 text-left transition-all ${
                   isSelected
-                    ? "border-[#0071E3] bg-[#F5F5F7] shadow-xs ring-1 ring-[#0071E3]/20"
+                    ? "border-[#0071E3] bg-[#FFFFFF] ring-1 ring-[#0071E3]/20"
                     : "border-[#D2D2D7] bg-[#FFFFFF] hover:border-[#86868B]"
                 }`}
               >
                 <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                     isSelected
                       ? "border-[#0071E3] bg-[#0071E3]"
                       : "border-[#86868B] bg-[#FFFFFF]"
                   }`}
                 >
                   {isSelected && (
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#FFFFFF]" />
+                    <span className="h-2 w-2 rounded-full bg-[#FFFFFF]" />
                   )}
                 </span>
                 <span className="text-base font-medium leading-snug text-[#1D1D1F]">

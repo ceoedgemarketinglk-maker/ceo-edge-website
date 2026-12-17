@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import FounderPortrait from "@/components/FounderPortrait";
+import ClientWorkGrid from "@/components/ClientWorkGrid";
 import CustomerCheck from "@/components/CustomerCheck";
 import InquirySection from "@/components/InquirySection";
 import { createPageMetadata } from "@/lib/seo";
@@ -191,7 +192,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02 · SELECTED CLIENT WORK (ALL 8 UNIFORM BOXES) */}
+      {/* 02 · SELECTED CLIENT WORK (4x2 DESKTOP GRID / 3s AUTO-SCROLL MOBILE) */}
       <section
         id="selected-work"
         className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#F5F5F7] py-12 sm:py-[72px]"
@@ -215,40 +216,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {projects.map((project) => (
-              <div
-                key={project.slug}
-                className="flex flex-col justify-between rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-6"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  {project.logoSrc ? (
-                    <img
-                      src={project.logoSrc}
-                      alt={`${project.client} logo`}
-                      className="h-9 w-auto max-w-[110px] object-contain"
-                    />
-                  ) : (
-                    <span className="font-editorial text-base font-bold text-[#1D1D1F]">
-                      {project.client}
-                    </span>
-                  )}
-                  <span className="text-right text-[11px] font-semibold uppercase leading-snug tracking-wider text-[#0071E3]">
-                    {project.serviceTag}
-                  </span>
-                </div>
-
-                <div className="mt-6 border-t border-[#D2D2D7] pt-4">
-                  <h3 className="font-editorial text-[17px] font-semibold text-[#1D1D1F]">
-                    {project.client}
-                  </h3>
-                  <p className="mt-2 text-sm leading-[1.6] text-[#6E6E73]">
-                    {project.whatIDid}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <ClientWorkGrid projects={projects} />
         </div>
       </section>
 

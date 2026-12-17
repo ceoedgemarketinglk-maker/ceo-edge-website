@@ -2,11 +2,13 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { SOLUTIONS_LIST } from "@/data/solutions";
 import { SITE_CONFIG } from "@/config/site";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(true);
@@ -24,6 +26,19 @@ export default function Navbar() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  function handleLetsTalkClick(e: React.MouseEvent<HTMLAnchorElement>) {
+    setMobileOpen(false);
+    setSolutionsOpen(false);
+
+    if (pathname === "/") {
+      e.preventDefault();
+      const target = document.getElementById("lets-talk");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#D2D2D7]/80 bg-[#FFFFFF]/95 backdrop-blur-md">
@@ -130,6 +145,7 @@ export default function Navbar() {
 
           <Link
             href="/#lets-talk"
+            onClick={handleLetsTalkClick}
             className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#005BB5]"
           >
             Let&apos;s Talk
@@ -141,6 +157,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2.5 lg:hidden">
           <Link
             href="/#lets-talk"
+            onClick={handleLetsTalkClick}
             className="shrink-0 whitespace-nowrap rounded-full bg-[#0071E3] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#005BB5]"
           >
             Let&apos;s Talk
@@ -232,7 +249,7 @@ export default function Navbar() {
             <div className="pt-3">
               <Link
                 href="/#lets-talk"
-                onClick={() => setMobileOpen(false)}
+                onClick={handleLetsTalkClick}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-5 py-3 text-sm font-semibold text-white hover:bg-[#005BB5]"
               >
                 Start a Conversation

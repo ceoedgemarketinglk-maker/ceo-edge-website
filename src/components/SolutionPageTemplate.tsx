@@ -205,12 +205,9 @@ export default function SolutionPageTemplate({
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="grid items-start gap-8 lg:grid-cols-12">
             <div className="rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-6 lg:col-span-5">
-              <div className="flex items-center justify-between gap-2 border-b border-[#D2D2D7] pb-3">
+              <div className="border-b border-[#D2D2D7] pb-3">
                 <span className="font-editorial text-base font-semibold text-[#1D1D1F]">
                   {solution.proofExample.clientOrTitle}
-                </span>
-                <span className="rounded-full border border-[#D2D2D7] bg-[#FFFFFF] px-2.5 py-0.5 text-xs font-medium text-[#6E6E73]">
-                  {solution.proofExample.visualBadge}
                 </span>
               </div>
 

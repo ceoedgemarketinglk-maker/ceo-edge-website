@@ -7,21 +7,23 @@ import { SOLUTIONS_LIST } from "@/data/solutions";
 export default function Footer() {
   return (
     <footer className="border-t border-[#D2D2D7] bg-[#F5F5F7] text-[#1D1D1F]">
-      <div className="mx-auto max-w-6xl px-4 pb-24 pt-14 sm:px-6 lg:px-8 lg:pb-14">
+      <div className="mx-auto max-w-6xl px-5 pb-24 pt-14 sm:px-6 lg:px-8 lg:pb-14">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand & Founder Positioning */}
           <div className="md:col-span-5">
-            <div className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1D1D1F] text-sm font-bold text-[#FFFFFF]"
-              >
-                CE
-              </span>
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/ceo-edge-logo.svg"
+                alt={`${SITE_CONFIG.brandName} logo`}
+                width={36}
+                height={36}
+                className="h-9 w-9 shrink-0 rounded-xl object-contain"
+              />
               <span className="font-editorial text-xl font-semibold text-[#1D1D1F]">
                 {SITE_CONFIG.brandName}
               </span>
-            </div>
+            </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#6E6E73]">
               A founder-led marketing strategy and customer-acquisition
               consultancy helping Sri Lankan SMEs and global businesses attract
@@ -42,12 +44,12 @@ export default function Footer() {
               <ul className="mt-4 space-y-2.5 text-sm">
                 {SOLUTIONS_LIST.map((item) => (
                   <li key={item.slug}>
-                    <a
+                    <Link
                       href={`/solutions/${item.slug}/`}
                       className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                     >
                       {item.navLabel}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -59,35 +61,35 @@ export default function Footer() {
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
-                  <a
+                  <Link
                     href="/stories/"
                     className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                   >
                     Client Stories
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
+                  <Link
                     href="/guides/"
                     className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                   >
                     Guides &amp; Tools
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
+                  <Link
                     href="/about/"
                     className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                   >
                     About Tishan
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <Link
                     href="/#lets-talk"
                     className="text-[#6E6E73] transition-colors hover:text-[#0071E3]"
                   >
-                    Let&apos;s Talk
+                    Book a Free Call
                   </Link>
                 </li>
               </ul>
@@ -144,7 +146,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#D2D2D7] pt-6 text-xs text-[#86868B] sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#D2D2D7] pt-6 text-xs text-[#6E6E73] sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {SITE_CONFIG.brandName}. Led by{" "}
             {SITE_CONFIG.founderName} ({SITE_CONFIG.founderCredentials}).

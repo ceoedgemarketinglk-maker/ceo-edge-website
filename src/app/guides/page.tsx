@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   ArrowRight,
   Clock,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 import { GUIDES } from "@/data/guides";
 import GuidesWorksheets from "@/components/GuidesWorksheets";
+import { SITE_URL, buildWhatsAppLink } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
@@ -21,9 +23,9 @@ export const metadata: Metadata = createPageMetadata({
   path: "/guides/",
 });
 
-const WHATSAPP_HUB_URL = `https://wa.me/94771509042?text=${encodeURIComponent(
+const WHATSAPP_HUB_URL = buildWhatsAppLink(
   "Hi Tishan, I was exploring your Guides & Tools page. My business is [business name], and the issue I would like to discuss is [challenge]."
-)}`;
+);
 
 const CHALLENGE_CARDS = [
   {
@@ -50,7 +52,7 @@ const CHALLENGE_CARDS = [
   {
     symptom: "We get enquiries but few sales.",
     label: "Improve your customer journey",
-    detail: "Pricing clarity, proof, response speed and follow up.",
+    detail: "Pricing clarity, proof, response speed and follow-up.",
     href: "/guides/why-website-and-whatsapp-inquiries-stop-replying/",
     icon: TrendingUp,
   },
@@ -93,7 +95,7 @@ const PRACTICE_DECISIONS = [
     category: "B2B Wholesale Positioning",
     decision: "Building one forwardable quote for purchasing teams",
     summary:
-      "Because hotel staff who test product samples rarely sign the purchase order, putting per serving economics, MOQs and delivery terms into a single clean quote helped buyers get faster internal approval.",
+      "Because hotel staff who test product samples rarely sign the purchase order, putting per-serving economics, MOQs and delivery terms into a single clean quote helped buyers get faster internal approval.",
     href: "/stories/#senodha-foods",
   },
 ];
@@ -108,13 +110,13 @@ export default function GuidesHubPage() {
     name: "Marketing Guides and Planning Tools for Business Owners",
     description:
       "Practical marketing guides, examples and worksheets by Tishan Samaranayake at CEO Edge Marketing.",
-    url: "https://ceoedgemarketing.com/guides/",
+    url: `${SITE_URL}/guides/`,
     mainEntity: {
       "@type": "ItemList",
       itemListElement: GUIDES.map((guide, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        url: `https://ceoedgemarketing.com/guides/${guide.slug}/`,
+        url: `${SITE_URL}/guides/${guide.slug}/`,
         name: guide.title,
       })),
     },
@@ -129,18 +131,18 @@ export default function GuidesHubPage() {
 
       {/* 01 · COMPACT HERO + 4-STAGE VISUAL */}
       <section className="bg-[#FFFFFF] pb-14 pt-12 sm:pb-20 sm:pt-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="inline-block rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
                 Guides &amp; Planning Tools
               </span>
 
-              <h1 className="font-editorial mt-4 text-3xl font-semibold leading-[1.12] tracking-tight text-[#1D1D1F] sm:text-5xl">
+              <h1 className="font-editorial mt-3 text-[34px] font-bold leading-[1.15] tracking-tight text-[#1D1D1F] sm:text-[50px]">
                 Understand your customers. Make better marketing decisions.
               </h1>
 
-              <p className="mt-5 text-base leading-relaxed text-[#6E6E73] sm:text-lg">
+              <p className="mt-5 text-[17px] leading-[1.6] text-[#6E6E73] sm:text-[18px]">
                 Practical guides, commercial comparisons and free planning
                 worksheets to help you attract suitable customers, create more
                 useful content and turn enquiries into paid work.
@@ -148,12 +150,12 @@ export default function GuidesHubPage() {
 
               <p className="mt-4 text-sm font-medium text-[#1D1D1F]">
                 Written by{" "}
-                <a
+                <Link
                   href="/about/"
                   className="text-[#0071E3] underline-offset-4 hover:underline"
                 >
                   Tishan Samaranayake
-                </a>
+                </Link>
                 , founder of CEO Edge Marketing.
               </p>
 
@@ -177,9 +179,9 @@ export default function GuidesHubPage() {
 
             {/* Right Visual: Coded 4-Stage Growth Decision Map */}
             <div className="lg:col-span-5">
-              <div className="rounded-[2rem] border border-[#D2D2D7] bg-[#F5F5F7] p-6">
+              <div className="rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-6">
                 <div className="flex items-center justify-between border-b border-[#D2D2D7] pb-3.5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
                     How Strategy Connects
                   </span>
                   <Target className="h-4 w-4 text-[#0071E3]" />
@@ -213,12 +215,12 @@ export default function GuidesHubPage() {
 
       {/* 02 · CHOOSE YOUR CHALLENGE */}
       <section className="border-t border-[#D2D2D7] bg-[#F5F5F7] py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <h2 className="font-editorial text-2xl font-semibold text-[#1D1D1F] sm:text-3xl">
+            <h2 className="font-editorial text-2xl font-bold text-[#1D1D1F] sm:text-3xl">
               What would you like to improve?
             </h2>
-            <p className="mt-2.5 text-base leading-relaxed text-[#6E6E73]">
+            <p className="mt-2.5 text-base leading-[1.6] text-[#6E6E73]">
               Start with the situation that feels closest to your business right
               now.
             </p>
@@ -228,7 +230,7 @@ export default function GuidesHubPage() {
             {CHALLENGE_CARDS.map((card) => {
               const Icon = card.icon;
               return (
-                <a
+                <Link
                   key={card.label}
                   href={card.href}
                   className="group flex flex-col justify-between rounded-3xl border border-[#D2D2D7] bg-[#FFFFFF] p-6 transition-all hover:border-[#0071E3] hover:shadow-sm"
@@ -252,7 +254,7 @@ export default function GuidesHubPage() {
                     Open guide
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </div>
-                </a>
+                </Link>
               );
             })}
           </div>
@@ -262,17 +264,17 @@ export default function GuidesHubPage() {
       {/* 03 · FOUNDATIONAL GUIDES + INTERACTIVE WORKSHEETS */}
       <section
         id="foundational-guides"
-        className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#FFFFFF] py-16 sm:py-24"
+        className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#FFFFFF] py-14 sm:py-20"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <span className="inline-block rounded-full bg-[#1D1D1F]/8 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1D1D1F]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
               Start Here · Strategy Foundations
             </span>
-            <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
+            <h2 className="font-editorial mt-2 text-[28px] font-bold text-[#1D1D1F] sm:text-[36px]">
               Customer focus and content planning come before ad spend.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#6E6E73]">
+            <p className="mt-3 text-base leading-[1.6] text-[#6E6E73]">
               Before adjusting bids or boosting posts, get clear on which buyers
               matter most and what information they need to trust you.
             </p>
@@ -282,11 +284,11 @@ export default function GuidesHubPage() {
             {foundationalGuides.map((guide) => (
               <article
                 key={guide.slug}
-                className="group flex flex-col justify-between rounded-[2rem] border border-[#D2D2D7] bg-[#F5F5F7] p-7 transition-all hover:border-[#0071E3] hover:bg-[#FFFFFF] hover:shadow-sm sm:p-8"
+                className="group flex flex-col justify-between rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-7 transition-all hover:border-[#0071E3] hover:bg-[#FFFFFF] hover:shadow-sm sm:p-8"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-[#0071E3]/10 px-3 py-1 text-xs font-semibold text-[#0071E3]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
                       {guide.stageLabel} · {guide.category}
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs font-medium text-[#6E6E73]">
@@ -295,16 +297,16 @@ export default function GuidesHubPage() {
                     </span>
                   </div>
 
-                  <h3 className="font-editorial mt-5 text-2xl font-semibold leading-snug text-[#1D1D1F] sm:text-3xl">
-                    <a
+                  <h3 className="font-editorial mt-4 text-2xl font-semibold leading-snug text-[#1D1D1F] sm:text-3xl">
+                    <Link
                       href={`/guides/${guide.slug}/`}
                       className="transition-colors group-hover:text-[#0071E3]"
                     >
                       {guide.title}
-                    </a>
+                    </Link>
                   </h3>
 
-                  <p className="mt-3 text-base leading-relaxed text-[#6E6E73]">
+                  <p className="mt-3 text-base leading-[1.6] text-[#6E6E73]">
                     {guide.cardDescription}
                   </p>
 
@@ -337,13 +339,13 @@ export default function GuidesHubPage() {
                   <span className="text-xs font-medium text-[#6E6E73]">
                     {guide.includesLabel}
                   </span>
-                  <a
+                  <Link
                     href={`/guides/${guide.slug}/`}
                     className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#0071E3] hover:text-[#005BB5]"
                   >
                     {guide.cardCta}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </a>
+                  </Link>
                 </div>
               </article>
             ))}
@@ -357,17 +359,17 @@ export default function GuidesHubPage() {
       {/* 04 · PRACTICAL GUIDES LIBRARY */}
       <section
         id="practical-guides"
-        className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#F5F5F7] py-16 sm:py-24"
+        className="scroll-mt-20 border-t border-[#D2D2D7] bg-[#F5F5F7] py-14 sm:py-20"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <span className="inline-block rounded-full bg-[#1D1D1F]/8 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1D1D1F]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
               Ads, Channels &amp; Conversion
             </span>
-            <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
+            <h2 className="font-editorial mt-2 text-[28px] font-bold text-[#1D1D1F] sm:text-[36px]">
               More guidance for your next marketing decision.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#6E6E73]">
+            <p className="mt-3 text-base leading-[1.6] text-[#6E6E73]">
               Focused breakdowns covering Facebook boosting, platform selection
               and stalled WhatsApp or website enquiries.
             </p>
@@ -381,7 +383,7 @@ export default function GuidesHubPage() {
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-[#F5F5F7] px-3 py-1 text-xs font-semibold text-[#1D1D1F]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
                       {guide.category}
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs font-medium text-[#6E6E73]">
@@ -390,13 +392,13 @@ export default function GuidesHubPage() {
                     </span>
                   </div>
 
-                  <h3 className="font-editorial mt-5 text-xl font-semibold leading-snug text-[#1D1D1F] sm:text-2xl">
-                    <a
+                  <h3 className="font-editorial mt-4 text-xl font-semibold leading-snug text-[#1D1D1F] sm:text-2xl">
+                    <Link
                       href={`/guides/${guide.slug}/`}
                       className="transition-colors group-hover:text-[#0071E3]"
                     >
                       {guide.title}
-                    </a>
+                    </Link>
                   </h3>
 
                   <p className="mt-3 text-sm leading-relaxed text-[#6E6E73] sm:text-base">
@@ -405,16 +407,16 @@ export default function GuidesHubPage() {
                 </div>
 
                 <div className="mt-6 border-t border-[#D2D2D7]/80 pt-5">
-                  <div className="text-[11px] font-medium text-[#86868B]">
+                  <div className="text-[11px] font-medium text-[#6E6E73]">
                     {guide.includesLabel}
                   </div>
-                  <a
+                  <Link
                     href={`/guides/${guide.slug}/`}
                     className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#0071E3] transition-colors hover:text-[#005BB5]"
                   >
                     {guide.cardCta}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </a>
+                  </Link>
                 </div>
               </article>
             ))}
@@ -423,35 +425,35 @@ export default function GuidesHubPage() {
       </section>
 
       {/* 05 · THINKING IN PRACTICE + CLOSING INVITATION */}
-      <section className="border-t border-[#D2D2D7] bg-[#FFFFFF] pb-24 pt-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section className="border-t border-[#D2D2D7] bg-[#FFFFFF] py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <span className="inline-block rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
                 Applied Experience
               </span>
-              <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
+              <h2 className="font-editorial mt-2 text-[28px] font-bold text-[#1D1D1F] sm:text-[36px]">
                 See how the thinking works in practice.
               </h2>
             </div>
-            <a
+            <Link
               href="/stories/"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071E3] hover:text-[#005BB5]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#0071E3] hover:text-[#005BB5]"
             >
               View all 5 client stories
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </Link>
           </div>
 
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             {PRACTICE_DECISIONS.map((item) => (
-              <a
+              <Link
                 key={item.client}
                 href={item.href}
                 className="group rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] p-7 transition-all hover:border-[#0071E3] hover:bg-[#FFFFFF]"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#0071E3]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
                     {item.client} · {item.category}
                   </span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-[#6E6E73] transition-transform group-hover:translate-x-1 group-hover:text-[#0071E3]" />
@@ -462,37 +464,37 @@ export default function GuidesHubPage() {
                 <p className="mt-2.5 text-sm leading-relaxed text-[#6E6E73]">
                   {item.summary}
                 </p>
-              </a>
+              </Link>
             ))}
           </div>
 
           {/* Closing Invitation Card */}
-          <div className="mt-14 rounded-[2rem] border border-[#D2D2D7] bg-[#F5F5F7] px-6 py-12 text-center sm:px-12">
-            <h2 className="font-editorial text-3xl font-semibold text-[#1D1D1F] sm:text-4xl">
+          <div className="mt-14 rounded-3xl border border-[#D2D2D7] bg-[#F5F5F7] px-6 py-12 text-center sm:px-12">
+            <h2 className="font-editorial text-[28px] font-bold text-[#1D1D1F] sm:text-[36px]">
               Need help applying this to your business?
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#6E6E73] sm:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-[1.6] text-[#6E6E73] sm:text-[17px]">
               Tell me what you sell, who you want to reach and where enquiries
               currently stall. We will diagnose the gap together and map out
               your practical next move.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-              <a
+              <Link
                 href="/#lets-talk"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-8 py-3.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#005BB5] sm:w-auto"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-8 py-3.5 text-base font-semibold text-white shadow-xs transition-colors hover:bg-[#005BB5] sm:w-auto"
               >
-                Talk to Tishan
+                Book a Free Call
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </Link>
 
               <a
                 href={WHATSAPP_HUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#D2D2D7] bg-[#FFFFFF] px-6 py-3.5 text-sm font-semibold text-[#1D1D1F] transition-colors hover:border-[#0071E3] hover:text-[#0071E3] sm:w-auto"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#D2D2D7] bg-[#FFFFFF] px-6 py-3.5 text-base font-semibold text-[#1D1D1F] transition-colors hover:border-[#0071E3] hover:text-[#0071E3] sm:w-auto"
               >
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="h-4 w-4 text-[#0071E3]" />
                 Prefer WhatsApp? Send your question
               </a>
             </div>

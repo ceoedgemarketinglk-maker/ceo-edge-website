@@ -21,8 +21,20 @@ export default function Navbar() {
         setSolutionsOpen(false);
       }
     }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setSolutionsOpen(false);
+        setMobileOpen(false);
+      }
+    }
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   function handleLetsTalkClick(e: React.MouseEvent<HTMLAnchorElement>) {
@@ -48,9 +60,9 @@ export default function Navbar() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/ceo-edge-logo.svg"
+            src="/images/ceo-edge-logo.png"
             alt={`${SITE_CONFIG.brandName} logo`}
-            className="h-10 w-auto max-w-[165px] object-contain object-left sm:h-11 sm:max-w-[220px] lg:h-12 lg:max-w-[250px]"
+            className="h-10 w-auto max-w-[165px] object-contain object-left mix-blend-multiply sm:h-11 sm:max-w-[220px] lg:h-12 lg:max-w-[250px]"
           />
         </Link>
 

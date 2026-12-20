@@ -72,9 +72,7 @@ export default function InquirySection({
     };
   }, []);
 
-  const isKeyConfigured =
-    WEB3FORMS_ACCESS_KEY &&
-    WEB3FORMS_ACCESS_KEY !== "YOUR_WEB3FORMS_ACCESS_KEY";
+  const isKeyConfigured = Boolean(WEB3FORMS_ACCESS_KEY.trim());
 
   const compiledMessage = `Hi Tishan, my name is ${name || "[Name]"} from ${
     business || "[Business]"

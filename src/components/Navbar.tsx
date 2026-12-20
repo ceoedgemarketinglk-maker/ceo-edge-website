@@ -38,27 +38,20 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#D2D2D7]/80 bg-[#FFFFFF]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-6 lg:px-8">
-        {/* Brand Logo */}
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-6 lg:px-8">
+        {/* Brand Logo (Wide/Horizontal) */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2 rounded-lg"
+          aria-label={`${SITE_CONFIG.brandName} — Home`}
+          className="flex min-w-0 shrink-0 items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2"
           onClick={() => setMobileOpen(false)}
         >
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1D1D1F] text-sm font-bold text-[#FFFFFF] shadow-xs transition-colors group-hover:bg-[#0071E3]"
-          >
-            CE
-          </span>
-          <div className="flex flex-col">
-            <span className="font-editorial text-lg font-semibold leading-tight tracking-tight text-[#1D1D1F]">
-              {SITE_CONFIG.brandName}
-            </span>
-            <span className="text-[11px] font-medium leading-tight text-[#6E6E73]">
-              Led by {SITE_CONFIG.founderName}
-            </span>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/ceo-edge-logo.svg"
+            alt={`${SITE_CONFIG.brandName} logo`}
+            className="h-10 w-auto max-w-[165px] object-contain object-left sm:h-11 sm:max-w-[220px] lg:h-12 lg:max-w-[250px]"
+          />
         </Link>
 
         {/* Desktop Navigation */}
@@ -150,7 +143,7 @@ export default function Navbar() {
         </nav>
 
         {/* Mobile Menu Button */}
-        <div className="flex items-center gap-2.5 lg:hidden">
+        <div className="flex shrink-0 items-center gap-2.5 lg:hidden">
           <Link
             href="/#lets-talk"
             onClick={handleLetsTalkClick}

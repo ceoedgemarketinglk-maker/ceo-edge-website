@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -8,6 +9,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { getAllGuideSlugs, getGuideBySlug } from "@/data/guides";
+import { SITE_CONFIG, SITE_URL, buildWhatsAppLink } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo";
 
 interface GuidePageProps {
@@ -26,7 +28,7 @@ export async function generateMetadata({
 
   if (!guide) {
     return createPageMetadata({
-      title: "Guide Not Found | CEO Edge Marketing",
+      title: `Guide Not Found | ${SITE_CONFIG.brandName}`,
       description: "Practical marketing guides for business owners.",
       path: "/guides/",
     });
@@ -36,6 +38,7 @@ export async function generateMetadata({
     title: guide.seoTitle,
     description: guide.description,
     path: `/guides/${guide.slug}/`,
+    type: "article",
   });
 }
 
@@ -47,30 +50,35 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
     notFound();
   }
 
-  const whatsappUrl = `https://wa.me/94771509042?text=${encodeURIComponent(
+  const whatsappUrl = buildWhatsAppLink(
     `Hi Tishan, I was reading your guide "${guide.title}" and would like to discuss my business.`
-  )}`;
+  );
 
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: guide.title,
     description: guide.description,
+    image: `${SITE_URL}/images/og-cover.png`,
     datePublished: guide.updatedAt,
     dateModified: guide.updatedAt,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://ceoedgemarketing.com/guides/${guide.slug}/`,
+      "@id": `${SITE_URL}/guides/${guide.slug}/`,
     },
     author: {
       "@type": "Person",
-      name: "Tishan Samaranayake",
-      url: "https://ceoedgemarketing.com/about/",
+      name: SITE_CONFIG.founderName,
+      url: `${SITE_URL}/about/`,
     },
     publisher: {
       "@type": "Organization",
-      name: "CEO Edge Marketing",
-      url: "https://ceoedgemarketing.com/",
+      name: SITE_CONFIG.brandName,
+      url: `${SITE_URL}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/images/ceo-edge-logo.png`,
+      },
     },
   };
 
@@ -82,19 +90,19 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://ceoedgemarketing.com/",
+        item: `${SITE_URL}/`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Guides",
-        item: "https://ceoedgemarketing.com/guides/",
+        item: `${SITE_URL}/guides/`,
       },
       {
         "@type": "ListItem",
         position: 3,
         name: guide.title,
-        item: `https://ceoedgemarketing.com/guides/${guide.slug}/`,
+        item: `${SITE_URL}/guides/${guide.slug}/`,
       },
     ],
   };
@@ -113,13 +121,13 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
       {/* ARTICLE HEADER */}
       <section className="bg-[#FFFFFF] pb-10 pt-10 sm:pb-14 sm:pt-14">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <a
+          <Link
             href="/guides/"
             className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#0071E3] hover:text-[#005BB5]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Guides &amp; Tools
-          </a>
+          </Link>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <span className="rounded-full bg-[#0071E3]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
@@ -137,13 +145,13 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
 
           <p className="mt-5 text-sm font-medium text-[#6E6E73]">
             By{" "}
-            <a
+            <Link
               href="/about/"
               className="font-semibold text-[#1D1D1F] underline-offset-4 hover:text-[#0071E3] hover:underline"
             >
-              Tishan Samaranayake
-            </a>{" "}
-            · Founder, CEO Edge Marketing
+              {SITE_CONFIG.founderName}
+            </Link>{" "}
+            · Founder, {SITE_CONFIG.brandName}
           </p>
         </div>
       </section>
@@ -275,13 +283,13 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
                 </div>
                 {section.relatedLink && (
                   <div className="mt-5">
-                    <a
+                    <Link
                       href={section.relatedLink.href}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071E3] hover:text-[#005BB5]"
                     >
                       {section.relatedLink.label}
                       <ArrowRight className="h-4 w-4 shrink-0" />
-                    </a>
+                    </Link>
                   </div>
                 )}
               </section>
@@ -318,13 +326,13 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
 
             {guide.stage === "foundational" && (
               <div className="mt-5">
-                <a
+                <Link
                   href="/guides/#planning-tools"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#0071E3] bg-[#FFFFFF] px-5 py-2.5 text-xs font-semibold text-[#0071E3] transition-colors hover:bg-[#0071E3] hover:text-white sm:text-sm"
                 >
                   Open the interactive worksheet
                   <ArrowRight className="h-4 w-4" />
-                </a>
+                </Link>
               </div>
             )}
           </div>
@@ -336,7 +344,7 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
             </div>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {guide.proofLinks.map((proof) => (
-                <a
+                <Link
                   key={proof.href}
                   href={proof.href}
                   className="group rounded-2xl border border-[#D2D2D7] bg-[#F5F5F7] p-5 transition-all hover:border-[#0071E3] hover:bg-[#FFFFFF]"
@@ -350,7 +358,7 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
                   <p className="mt-2 text-sm leading-relaxed text-[#6E6E73]">
                     {proof.context}
                   </p>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -365,7 +373,7 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
           </h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {guide.relatedLinks.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="group flex flex-col justify-between rounded-2xl border border-[#D2D2D7] bg-[#FFFFFF] p-5 transition-all hover:border-[#0071E3]"
@@ -381,7 +389,7 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
                     {item.description}
                   </p>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -398,13 +406,13 @@ export default async function GuideDetailPage({ params }: GuidePageProps) {
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-            <a
+            <Link
               href="/#lets-talk"
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-7 py-3.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#005BB5] sm:w-auto"
             >
               {guide.closing.ctaLabel}
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </Link>
 
             <a
               href={whatsappUrl}

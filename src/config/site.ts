@@ -1,8 +1,9 @@
 export const SITE_URL = "https://ceoedgemarketing.com";
 
-export const WEB3FORMS_ACCESS_KEY = "4d498c29-237b-476e-bf58-17e7fb494b10";
+export const WEB3FORMS_ACCESS_KEY: string =
+  "4d498c29-237b-476e-bf58-17e7fb494b10";
 
-export const GTM_ID = "GTM-MPZNDV26";
+export const GTM_ID: string = "GTM-MPZNDV26";
 
 export const SITE_CONFIG = {
   brandName: "CEO Edge Marketing",

@@ -150,7 +150,15 @@ export default function Footer() {
             © {new Date().getFullYear()} {SITE_CONFIG.brandName}. Led by{" "}
             {SITE_CONFIG.founderName} ({SITE_CONFIG.founderCredentials}).
           </p>
-          <p>Built on honest strategy, never empty buzzwords.</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link
+              href="/privacy/"
+              className="underline-offset-4 transition-colors hover:text-[#0071E3] hover:underline"
+            >
+              Privacy Policy
+            </Link>
+            <p>Built on honest strategy, never empty buzzwords.</p>
+          </div>
         </div>
       </div>
     </footer>

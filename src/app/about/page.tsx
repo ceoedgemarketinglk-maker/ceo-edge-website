@@ -21,10 +21,9 @@ import { SITE_CONFIG } from "@/config/site";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title:
-    "About Tishan Samaranayake | Founder of CEO Edge Marketing | Sri Lanka",
+  title: "About Tishan Samaranayake | CEO Edge Marketing | Colombo, Sri Lanka",
   description:
-    "Meet Tishan Samaranayake (MBA, BSc Marketing (Sp.), CIM, SLIM), founder of CEO Edge Marketing and Visiting Lecturer in Digital Marketing. Strategy before spending, clarity before scaling.",
+    "Meet Tishan Samaranayake (MBA, BSc Marketing (Sp.), CIM, SLIM), founder of CEO Edge Marketing & Visiting Lecturer. Strategy before spending, clarity before scaling.",
   path: "/about/",
 });
 

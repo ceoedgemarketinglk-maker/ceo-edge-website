@@ -11,18 +11,17 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand & Founder Positioning */}
           <div className="md:col-span-5">
-            <Link href="/" className="inline-flex items-center gap-2.5">
+            <Link
+              href="/"
+              aria-label={`${SITE_CONFIG.brandName} — Home`}
+              className="inline-flex items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/ceo-edge-logo.svg"
                 alt={`${SITE_CONFIG.brandName} logo`}
-                width={36}
-                height={36}
-                className="h-9 w-9 shrink-0 rounded-xl object-contain"
+                className="h-11 w-auto max-w-[220px] object-contain object-left sm:h-12 sm:max-w-[250px]"
               />
-              <span className="font-editorial text-xl font-semibold text-[#1D1D1F]">
-                {SITE_CONFIG.brandName}
-              </span>
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#6E6E73]">
               A founder-led marketing strategy and customer-acquisition

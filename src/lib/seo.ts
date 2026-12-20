@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG, SITE_URL } from "@/config/site";
 
-const OG_IMAGE_URL = `${SITE_URL}/images/og-cover.jpg`;
+const OG_IMAGE_URL = `${SITE_URL}/images/og-cover.png`;
 const LOGO_IMAGE_URL = `${SITE_URL}/images/ceo-edge-logo.png`;
 
 interface PageMetadataOptions {

@@ -1,28 +1,55 @@
 import type { MetadataRoute } from "next";
+import { SOLUTIONS_LIST } from "@/data/solutions";
+import { GUIDES } from "@/data/guides";
 import { SITE_URL } from "@/config/site";
 
 export const dynamic = "force-static";
 
-const routes = [
-  "",
-  "/solutions/customer-journey-strategy",
-  "/solutions/google-growth",
-  "/solutions/meta-growth",
-  "/solutions/linkedin-b2b",
-  "/stories",
-  "/about",
-  "/guides",
-  "/guides/why-boosting-facebook-posts-rarely-brings-sales",
-  "/guides/google-vs-meta-vs-linkedin",
-  "/guides/why-website-and-whatsapp-inquiries-stop-replying",
-];
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return routes.map((route) => ({
-    url: `${SITE_URL}${route === "" ? "/" : `${route}/`}`,
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE_URL}/`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${SITE_URL}/about/`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/stories/`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/guides/`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+  ];
+
+  const solutionRoutes: MetadataRoute.Sitemap = SOLUTIONS_LIST.map(
+    (solution) => ({
+      url: `${SITE_URL}/solutions/${solution.slug}/`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    })
+  );
+
+  const guideRoutes: MetadataRoute.Sitemap = GUIDES.map((guide) => ({
+    url: `${SITE_URL}/guides/${guide.slug}/`,
     lastModified: now,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1.0 : route.startsWith("/solutions/") ? 0.9 : 0.8,
+    changeFrequency: "monthly",
+    priority: 0.7,
   }));
+
+  return [...staticRoutes, ...solutionRoutes, ...guideRoutes];
 }

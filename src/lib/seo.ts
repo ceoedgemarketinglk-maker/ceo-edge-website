@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG, SITE_URL } from "@/config/site";
 
+const OG_IMAGE_URL = `${SITE_URL}/images/og-cover.jpg`;
+const LOGO_IMAGE_URL = `${SITE_URL}/images/ceo-edge-logo.png`;
+
 interface PageMetadataOptions {
   title: string;
   description: string;
@@ -29,13 +32,22 @@ export function createPageMetadata({
       description,
       url,
       siteName: SITE_CONFIG.brandName,
-      locale: "en_US",
+      locale: "en_GB",
       type,
+      images: [
+        {
+          url: OG_IMAGE_URL,
+          width: 1200,
+          height: 630,
+          alt: `${SITE_CONFIG.brandName} — ${SITE_CONFIG.founderName}`,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [OG_IMAGE_URL],
     },
   };
 }
@@ -49,6 +61,8 @@ export function getOrganizationAndPersonJsonLd() {
         "@id": `${SITE_URL}/#organization`,
         name: SITE_CONFIG.brandName,
         url: `${SITE_URL}/`,
+        logo: LOGO_IMAGE_URL,
+        image: OG_IMAGE_URL,
         description: SITE_CONFIG.description,
         email: SITE_CONFIG.email,
         telephone: SITE_CONFIG.phoneDisplay,
@@ -78,7 +92,7 @@ export function getOrganizationAndPersonJsonLd() {
         name: SITE_CONFIG.founderName,
         jobTitle: SITE_CONFIG.founderTitle,
         description:
-          "Founder & Lead Strategist at CEO Edge Marketing. MBA (University of Colombo), BSc Marketing (Special, USJ), CIM, SLIM.",
+          "Founder & Lead Strategist at CEO Edge Marketing. MBA (University of Colombo), BSc Marketing (Sp., USJ), CIM, SLIM.",
         url: `${SITE_URL}/about/`,
         email: SITE_CONFIG.email,
         sameAs: [SITE_CONFIG.linkedinUrl],
@@ -117,6 +131,7 @@ export function getArticleJsonLd(article: {
     "@type": "Article",
     headline: article.title,
     description: article.description,
+    image: OG_IMAGE_URL,
     datePublished: article.publishedAt,
     mainEntityOfPage: url,
     author: {
@@ -128,6 +143,10 @@ export function getArticleJsonLd(article: {
       "@type": "Organization",
       name: SITE_CONFIG.brandName,
       url: `${SITE_URL}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: LOGO_IMAGE_URL,
+      },
     },
   };
 }

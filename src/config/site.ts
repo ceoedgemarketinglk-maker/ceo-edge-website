@@ -15,14 +15,14 @@ export const SITE_CONFIG = {
   email: "ceoedgemarketinglk@gmail.com",
   phoneDisplay: "+94 77 150 9042",
   phoneHref: "tel:+94771509042",
-  locationLabel: "Sri Lanka · Serving clients globally",
+  locationLabel: "Colombo, Sri Lanka · Serving clients globally",
   whatsappNumber: "94771509042",
   whatsappUrl:
     "https://wa.me/94771509042?text=" +
     encodeURIComponent(
       "Hi Tishan, I visited CEO Edge Marketing and would like to discuss my business."
     ),
-  linkedinUrl: "https://www.linkedin.com/",
+  linkedinUrl: "https://www.linkedin.com/in/tishansamaranayake/",
 };
 
 export function buildWhatsAppLink(message: string): string {

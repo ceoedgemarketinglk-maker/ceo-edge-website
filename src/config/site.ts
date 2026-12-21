@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
   founderCredentials: "MBA · BSc Marketing (Sp.) · CIM · SLIM",
   description:
     "Marketing strategy and paid campaign management across Google, Facebook, Instagram and LinkedIn. Work directly with Tishan Samaranayake at CEO Edge Marketing.",
-  email: "ceoedgemarketinglk@gmail.com",
+  email: "tishan@ceoedgemarketing.com",
   phoneDisplay: "+94 77 150 9042",
   phoneHref: "tel:+94771509042",
   locationLabel: "Colombo, Sri Lanka · Serving clients globally",
